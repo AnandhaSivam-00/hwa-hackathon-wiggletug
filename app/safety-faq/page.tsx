@@ -6,7 +6,10 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "..
 
 export default function SafetyFaqPage() {
     return (
-        <section id="safety-faq" className="relative flex min-dvh w-full flex-col justify-center overflow-hidden bg-cream py-20 sm:py-24 lg:py-28py-20 lg:py-28">
+        <section 
+            id="safety-faq" 
+            className="container-hd relative flex min-dvh w-full flex-col justify-center overflow-hidden bg-cream py-20 sm:py-24 lg:py-28py-20 lg:py-28"
+        >
             <div className="u-container u-container--pad grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
                 <h2 className="mt-3 font-display text-[32px] leading-[1.15] text-forest sm:text-4xl lg:text-[42px]">
                     Safe Solo Play, <span className="text-tangerine">Zero Worries</span>

@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  allowedDevOrigins: ["fonts.googleapis.com"]
 };
 
 export default nextConfig;

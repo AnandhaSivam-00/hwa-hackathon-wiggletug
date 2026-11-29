@@ -13,9 +13,10 @@ import { Button } from "../ui/button";
 
 import useScroll from "@/lib/hooks/useScroll";
 import { useDependenciesCheck } from "@/lib/providers/DependenciesCheckProvider";
+import { usePathname } from "next/navigation";
 
 const NAV_LINKS = [
-    { label: "How It Works", href: "#how-it-works", target: "internal" },
+    { label: "How It Works", href: "/#how-it-works", target: "internal" },
     { label: "Shop", href: "/product/wiggletug-core", target: "external" },
     { label: "Safety & FAQ", href: "/safety-faq", target: "internal" },
 ];
@@ -27,6 +28,10 @@ const Header = () => {
     
     const { handleScroll } = useScroll();
     const { isFontLoaded } = useDependenciesCheck();
+
+    const pathname = usePathname();
+
+    console.log(pathname)
 
     const sectionIds = useMemo<string[]>(() => {
         const filtered = NAV_LINKS.filter((item) => item.target === 'internal')
@@ -117,8 +122,12 @@ const Header = () => {
                                 <li key={link.href}>
                                     <Link
                                         href={link.href}
-                                        onClick={(e) => link.href.startsWith("#") ? handleScroll(e, link.href) : undefined}
+                                        onClick={(e) => link.href.startsWith("/#") && pathname === "/" ? 
+                                            handleScroll(e, link.href.slice(1)) : 
+                                            undefined
+                                        }
                                         className="text-base font-medium text-forest transition-colors hover:text-olive nav-link-indicator"
+                                        // scroll={false}
                                     >
                                         <span className="hidden sm:inline">
                                             {link.label}

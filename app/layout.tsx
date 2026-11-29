@@ -68,7 +68,7 @@ export default function RootLayout({
                         />
 
                         <Header />
-                        <main className="w-auto h-auto relative overflow-x-hidden overflow-y-auto">
+                        <main className="w-auto h-auto relative overflow-x-clip">
                             {children}
                         </main>
                         <Footer />

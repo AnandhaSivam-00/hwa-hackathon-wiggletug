@@ -83,7 +83,7 @@ const TimelineSection = () => {
         const section = sectionRef.current;
         if(!section) return;
 
-        const query = window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
+        const query = window.matchMedia("(prefers-reduced-motion: no-preference)");
         let trigger: ScrollTrigger | null = null;
 
         /** Builds or tears down the pin to match the current media query */
@@ -135,7 +135,10 @@ const TimelineSection = () => {
             pinTriggerRef.current = null;
             gsap.set(section, { clearProps: "minHeight" });
         };
-    }, { scope: sectionRef, dependencies: [isFontLoaded] });
+    }, { 
+        scope: sectionRef, 
+        dependencies: [isFontLoaded] 
+    });
 
     /** Transitions the rail, label and detail copy whenever the active milestone changes */
     useGSAP(() => {
@@ -244,7 +247,7 @@ const TimelineSection = () => {
         <section
             id="day"
             ref={sectionRef}
-            className="relative isolate w-full overflow-hidden bg-cream-deep py-20 sm:py-24 lg:py-28"
+            className="relative isolate w-full overflow-hidden bg-cream-deep py-20 sm:py-24 lg:py-28 scrollbar-none"
         >
             <div
                 data-tl-panel
@@ -299,14 +302,14 @@ const TimelineSection = () => {
                     </div>
                 </div>
 
-                <div className="grid grid-cols-12 gap-10 lg:items-center">
-                    <div className="col-span-12 lg:col-span-6 container-title">
+                <div className="grid grid-cols-12 gap-10 lg:items-center max-lg:container-title">
+                    <div className="h-full col-span-12 md:col-span-6 lg:container-title flex items-end">
                         <h2 className="mt-3">What Your <span className="text-tangerine">Dog&apos;s Day</span> Looks Like While You Work</h2>
                     </div>
 
-                    <div className="col-span-1"></div>
+                    <div className="hidden lg:block md:col-span-1"></div>
 
-                    <div className="col-span-12 lg:col-span-5">
+                    <div className="col-span-12 md:col-span-5">
                         <div data-tl-detail>
                             <div data-tl-detail-item className="flex items-center gap-2">
                                 <span data-tl-current-icon className="grid size-7 place-items-center rounded-sm bg-honey/25 text-caramel">
