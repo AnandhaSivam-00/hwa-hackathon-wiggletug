@@ -9,6 +9,7 @@ import PluginProvider from "@/lib/providers/PluginProvider";
 import "./globals.css";
 import Header from "./_components/layout/header";
 import Footer from "./_components/layout/footer";
+import { ProgressiveBlur } from "./_components/progressive-blur";
 
 
 const opensans = Open_Sans({
@@ -53,6 +54,19 @@ export default function RootLayout({
             <body className="w-auto h-auto relative">
                 <DependenciesCheckProvider>
                     <PluginProvider>
+                        <ProgressiveBlur
+                            direction='bottom'
+                            className='fixed bottom-0 pointer-events-none w-full h-[10vh] z-50'
+                            blurIntensity={0.3}
+                            blurLayers={9}
+                        />
+                        <ProgressiveBlur
+                            direction='top'
+                            className='fixed top-0 pointer-events-none w-full h-[10vh] z-50'
+                            blurIntensity={0.3}
+                            blurLayers={9}
+                        />
+
                         <Header />
                         <main className="w-auto h-auto relative overflow-x-hidden overflow-y-auto">
                             {children}
