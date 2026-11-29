@@ -6,10 +6,13 @@ import { cn } from "@/lib/utils";
 import DependenciesCheckProvider from "@/lib/providers/DependenciesCheckProvider";
 import PluginProvider from "@/lib/providers/PluginProvider";
 
-import "./globals.css";
 import Header from "./_components/layout/header";
 import Footer from "./_components/layout/footer";
+import ScrollReset from "./_components/layout/scroll-reset";
+
 import { ProgressiveBlur } from "./_components/progressive-blur";
+
+import "./globals.css";
 
 
 const opensans = Open_Sans({
@@ -54,6 +57,8 @@ export default function RootLayout({
             <body className="w-auto h-auto relative">
                 <DependenciesCheckProvider>
                     <PluginProvider>
+                        <ScrollReset />
+                        
                         <ProgressiveBlur
                             direction='bottom'
                             className='fixed bottom-0 pointer-events-none w-full h-[10vh] z-50'
