@@ -1,14 +1,17 @@
 'use client'
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef } from "react";
 import { Button } from "../_components/ui/button";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon, ChevronDownIcon } from "@hugeicons/core-free-icons";
-import Link from "next/link";
+import useScroll from "@/lib/hooks/useScroll";
 
 const HeroSection = () => {
     const heroSectionRef = useRef<HTMLDivElement>(null);
+
+    const { handleScroll } = useScroll();
 
     return (
         <section
@@ -33,12 +36,6 @@ const HeroSection = () => {
                                 <HugeiconsIcon icon={ArrowRight01Icon} size={18} strokeWidth={2.2} />
                             </Link>
                         </Button>
-                        <button
-                            // onClick={() => scrollTo("#how-it-works")}
-                            className="cursor-pointer text-[15px] font-semibold text-caramel underline-offset-4 transition-colors hover:text-forest hover:underline"
-                        >
-                            See How It Works
-                        </button>
                     </div>
 
                     {/* 2 · Subheading */}
@@ -98,18 +95,19 @@ const HeroSection = () => {
             </div>
 
             {/* Scroll cue */}
-            <button
-                // onClick={() => scrollTo("#why")}
+            <Button
+                onClick={(e) => handleScroll(e, "#why")}
                 aria-label="Scroll to next section"
-                className="absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 cursor-pointer flex-col items-center gap-1 text-[11px] font-bold uppercase tracking-[0.2em] text-forest-soft/60 transition-colors hover:text-olive lg:flex"
+                variant="ghost"
+                className="group absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 cursor-pointer flex-col items-center gap-1 text-xs font-bold uppercase tracking-[0.2em] text-forest-soft/60 transition-colors hover:text-olive lg:flex hover:bg-transparent!"
             >
                 Scroll
                 <HugeiconsIcon
                     icon={ChevronDownIcon}
                     size={18}
-                    className="animate-bounce-soft"
+                    className="animate-bounce-soft group-hover:text-olive"
                 />
-            </button>
+            </Button>
         </section>
     )
 }

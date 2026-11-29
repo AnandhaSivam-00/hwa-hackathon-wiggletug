@@ -117,6 +117,7 @@ const Header = () => {
                                 <li key={link.href}>
                                     <Link
                                         href={link.href}
+                                        onClick={(e) => link.href.startsWith("#") ? handleScroll(e, link.href) : undefined}
                                         className="text-base font-medium text-forest transition-colors hover:text-olive nav-link-indicator"
                                     >
                                         <span className="hidden sm:inline">
