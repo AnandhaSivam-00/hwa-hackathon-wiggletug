@@ -1,3 +1,2 @@
-import type { BUTTONS } from "@/data/data";
-
-export type BtnId = (typeof BUTTONS)[number]["id"];
+/** Control-panel button ids used by the product demo. */
+export type BtnId = "power" | "lock" | "timer" | "spring" | "speed";

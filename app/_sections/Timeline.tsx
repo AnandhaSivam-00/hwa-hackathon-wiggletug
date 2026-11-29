@@ -15,7 +15,7 @@ import {
 } from "@hugeicons/core-free-icons";
 
 import { getLenis } from "@/lib/lenis";
-import { TIMELINE } from "@/data/data";
+import { TIMELINE } from "@/data/product";
 import useScroll from "@/lib/hooks/useScroll";
 import { useDependenciesCheck } from "@/lib/providers/DependenciesCheckProvider";
 import { cn } from "@/lib/utils";

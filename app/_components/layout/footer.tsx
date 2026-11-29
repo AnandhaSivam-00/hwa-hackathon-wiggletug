@@ -11,7 +11,7 @@ import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 import { Button } from "../ui/button";
 
 import { useDependenciesCheck } from "@/lib/providers/DependenciesCheckProvider";
-import { SHOP_LINKS, SOCIAL_LINKS, SUPPORT_LINKS } from "@/data/data";
+import { SHOP_LINKS, SOCIAL_LINKS, SUPPORT_LINKS } from "@/data/navigation";
 
 const Footer = () => {
     const footerRef = useRef<HTMLElement>(null);

@@ -15,11 +15,7 @@ import useScroll from "@/lib/hooks/useScroll";
 import { useDependenciesCheck } from "@/lib/providers/DependenciesCheckProvider";
 import { usePathname } from "next/navigation";
 
-const NAV_LINKS = [
-    { label: "How It Works", href: "/#how-it-works", target: "internal" },
-    { label: "Shop", href: "/product/wiggletug-core", target: "external" },
-    { label: "Safety & FAQ", href: "/safety-faq", target: "internal" },
-];
+import { NAV_LINKS } from "@/data/navigation";
 
 const TOP_THRESHOLD = 64;
 

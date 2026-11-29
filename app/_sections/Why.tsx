@@ -1,4 +1,4 @@
-import { WHY_CARDS } from '@/data/data'
+import { WHY_CARDS } from '@/data/product'
 import {
     ScheduledRhythmVisual,
     TensionSpringVisual,

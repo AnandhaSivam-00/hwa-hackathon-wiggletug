@@ -1,6 +1,6 @@
 'use client'
 
-import { FAQS, SAFETY } from "@/data/data"
+import { FAQS, SAFETY } from "@/data/query"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../_components/ui/accordion"
 
