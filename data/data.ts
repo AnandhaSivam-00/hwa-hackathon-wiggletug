@@ -6,12 +6,15 @@ import {
     DashboardSpeed01Icon,
     Facebook02Icon,
     InstagramIcon,
+    Leaf01Icon,
     LockKeyholeIcon,
     Magnet01Icon,
     NewTwitterIcon,
     PowerIcon,
     PuzzleIcon,
+    Shield01Icon,
     SpiralsIcon,
+    TimeScheduleIcon,
     YoutubeIcon,
 } from "@hugeicons/core-free-icons";
 
@@ -223,6 +226,24 @@ export const TIMELINE = [
         icon: "home",
     },
 ];
+
+export const SAFETY = [
+    {
+        icon: Shield01Icon,
+        title: "Triple-press paw lock",
+        desc: "Blocks accidental button presses from curious paws.",
+    },
+    {
+        icon: Leaf01Icon,
+        title: "BPA-free & washable",
+        desc: "Food-grade attachments and machine-washable cotton rope.",
+    },
+    {
+        icon: TimeScheduleIcon,
+        title: "Auto rest breaks",
+        desc: "Auto-Day pacing prevents overstimulation while you work.",
+    },
+] as const;
 
 export const FAQS = [
     {

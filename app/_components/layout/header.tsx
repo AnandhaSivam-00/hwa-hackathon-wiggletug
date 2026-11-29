@@ -17,7 +17,7 @@ import { useDependenciesCheck } from "@/lib/providers/DependenciesCheckProvider"
 const NAV_LINKS = [
     { label: "How It Works", href: "#how-it-works", target: "internal" },
     { label: "Shop", href: "/product/wiggletug-core", target: "external" },
-    { label: "Safety & FAQ", href: "#safety-faq", target: "internal" },
+    { label: "Safety & FAQ", href: "/safety-faq", target: "internal" },
 ];
 
 const TOP_THRESHOLD = 64;
@@ -60,6 +60,7 @@ const Header = () => {
             start: "top top",
             end: "max",
             markers: process.env.NEXT_PUBLIC_ENV === 'development' ? true : false,
+            id: "header",
             onUpdate: (self) => {
                 const y = self.scroll();
                 if(y <= TOP_THRESHOLD) {

@@ -36,8 +36,11 @@ const Footer = () => {
                 start: "top 50%",
                 end: "center 50%",
                 markers: process.env.NEXT_PUBLIC_ENV === 'development' ? true : false,
+                id: "footer",
                 scrub: true,
-                toggleActions: "play pause resume reset"
+                toggleActions: "play pause resume reset",
+                anticipatePin: 1,
+                invalidateOnRefresh: true,
             }
         })
 
@@ -74,7 +77,7 @@ const Footer = () => {
     return (
         <footer
             ref={footerRef}
-            className="relative min-h-dvh pb-6 pt-16 sm:pb-8 sm:pt-20 lg:pt-24"
+            className="relative min-dvh pb-6 pt-16 sm:pb-8 sm:pt-20 lg:pt-24 flex items-end"
         >
             <div className="u-container u-container--pad relative">
                 <p
