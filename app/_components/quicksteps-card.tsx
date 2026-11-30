@@ -1,6 +1,12 @@
-import sanitizeHtml from 'sanitize-html';
-import { QuickStepsCardType } from '@/lib/types';
+'use client'
+
 import { ReactNode } from 'react';
+import sanitizeHtml from 'sanitize-html';
+
+import { QuickStepsCardType } from '@/lib/types';
+
+import useScroll from '@/lib/hooks/useScroll';
+import { Button } from './ui/button';
 
 interface QuickStepsCardProps {
     className?: string;
@@ -17,6 +23,8 @@ const QuickStepsCard = ({
     data,
     infoComponent
 }: QuickStepsCardProps) => {
+    const { handleScroll } = useScroll();
+
     return (
         <aside className={`rounded-lg border border-sand bg-white/70 p-6 shadow-soft sm:p-8 ${className ? className : ""}`}>
             <p className="text-xs font-bold uppercase tracking-widest text-caramel">{cardTitle}</p>
@@ -27,9 +35,10 @@ const QuickStepsCard = ({
                 <ol className="grid grid-cols-2 gap-3">
                     {data.map((step) => (
                         <li key={step.number}>
-                            <a
-                                href={step.href}
-                                className="group flex min-h-14 items-center gap-3 rounded-md border border-sand/80 bg-cream/70 px-3 py-3 transition-colors hover:border-olive/40 hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive"
+                            <Button
+                                variant="ghost"
+                                className="group flex min-h-14 w-full! items-center gap-3 rounded-md border border-sand/80 bg-cream/70 px-3 py-3 transition-colors hover:border-olive/40 hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive"
+                                onClick={(e) => handleScroll(e, step.href)}
                             >
                                 <span className="font-display text-xl text-tangerine">
                                     {step.number}
@@ -37,7 +46,7 @@ const QuickStepsCard = ({
                                 <span className="text-sm font-semibold text-forest">
                                     {step.label}
                                 </span>
-                            </a>
+                            </Button>
                         </li>
                     ))}
                 </ol>
