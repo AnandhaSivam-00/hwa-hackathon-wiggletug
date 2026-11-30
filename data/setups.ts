@@ -6,6 +6,13 @@ export const STEPS = [
     { number: "04", label: "Set up play", href: "#play" },
 ] as const;
 
+export const LOCK_STEPS = [
+    { number: "01", label: "Lock the display", href: "#lock-display" },
+    { number: "02", label: "Paw-proof play", href: "#paw-proof" },
+    { number: "03", label: "Triple-press to unlock", href: "#unlock" },
+    { number: "04", label: "Adjust & re-lock", href: "#relock" },
+] as const;
+
 /** Surfaces the suction cups can and cannot seal to. */
 export const SURFACES = [
     {
@@ -34,27 +41,49 @@ export const SURFACES = [
 export const CONTROLS = [
     {
         name: "Power",
-        description:
-            "Press to turn WiggleTug on. The OLED screen lights up with a welcome message and live status icons.",
+        description: "Press to turn WiggleTug on. The OLED screen lights up with a welcome message and live status icons.",
     },
     {
         name: "Timer",
-        description:
-            "Cycle through play and rest intervals for paced sessions and calm nap breaks while you are away.",
+        description: "Cycle through play and rest intervals for paced sessions and calm nap breaks while you are away.",
     },
     {
         name: "Spring",
-        description:
-            "Spring ON lets the internal steel coil expand and contract with each tug. Spring OFF locks its travel for steady, fixed-length chase and chew sessions.",
+        description: "Spring ON lets the internal steel coil expand and contract with each tug. Spring OFF locks its travel for steady, fixed-length chase and chew sessions.",
     },
     {
         name: "Speed",
-        description:
-            "Choose how quickly the rope oscillates and vibrates across the sweep bay. Start on the lowest speed for first-time play.",
+        description: "Choose how quickly the rope oscillates and vibrates across the sweep bay. Start on the lowest speed for first-time play.",
     },
     {
         name: "Lock",
-        description:
-            "Press once to lock the OLED screen and all buttons against curious noses or paws. Press three times continuously to unlock.",
+        description: "Press once to lock the OLED screen and all buttons against curious noses or paws. Press three times continuously to unlock.",
+    },
+] as const;
+
+export const LOCK_STATES = [
+    {
+        state: "Locked",
+        indicator: "Solid white closed padlock icon",
+        response: "All five buttons are disabled; accidental paw presses are ignored.",
+        className: "text-tangerine",
+    },
+    {
+        state: "Unlocking",
+        indicator: "Padlock icon + 1, 2, then 3 white dots",
+        response: "Tracks continuous presses on the Lock button in real time.",
+        className: "text-honey",
+    },
+    {
+        state: "Unlocked",
+        indicator: "Open padlock icon + active mode icons",
+        response: "All five buttons respond immediately for normal control and adjustments.",
+        className: "text-olive",
+    },
+    {
+        state: "Charging",
+        indicator: "Animated battery icon; lock state preserved",
+        response: "To power on after unplugging, unlock with three continuous presses.",
+        className: "text-caramel",
     },
 ] as const;

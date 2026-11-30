@@ -23,7 +23,7 @@ export const SHOP_LINKS = [
 /** Footer support column. */
 export const SUPPORT_LINKS = [
     { label: "Setup & Suction Guide", href: "/guide/setups" },
-    { label: "Triple-Press Lock Manual", href: "#triple-press-lock" },
+    { label: "Triple-Press Lock Manual", href: "/guide/lock-manual" },
     { label: "Battery & USB-C Care", href: "#battery-care" },
     { label: "Warranty and Returns", href: "#warranty-returns" },
 ] as const;
