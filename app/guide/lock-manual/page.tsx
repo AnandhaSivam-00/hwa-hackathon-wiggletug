@@ -1,0 +1,23 @@
+import type { Metadata } from "next";
+
+import LockIntro from "@/app/guide/_sections/LockIntro";
+import LockReference from "@/app/guide/_sections/LockReference";
+import LockSteps from "@/app/guide/_sections/LockSteps";
+import LockTroubleshooting from "@/app/guide/_sections/LockTroubleshooting";
+
+export const metadata: Metadata = {
+    title: "Triple-Press Lock Manual",
+    description:
+        "Learn how to lock, unlock, and troubleshoot WiggleTug's paw-proof OLED and button guard.",
+};
+
+export default function LockManualPage() {
+    return (
+        <div className="relative">
+            <LockIntro />
+            <LockSteps />
+            <LockReference />
+            <LockTroubleshooting />
+        </div>
+    );
+}
