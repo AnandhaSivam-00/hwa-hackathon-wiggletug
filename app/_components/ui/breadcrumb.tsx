@@ -32,7 +32,7 @@ function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
   return (
     <li
       data-slot="breadcrumb-item"
-      className={cn("inline-flex items-center gap-1", className)}
+      className={cn("inline-flex items-center gap-2", className)}
       {...props}
     />
   )
@@ -82,7 +82,7 @@ function BreadcrumbSeparator({
       className={cn("[&>svg]:size-3.5", className)}
       {...props}
     >
-      {children ?? <HugeiconsIcon icon={ChevronRightIcon} className="cn-rtl-flip"/>}
+      {children ?? <HugeiconsIcon icon={ChevronRightIcon} strokeWidth={1.5} className="cn-rtl-flip"/>}
     </li>
   )
 }
