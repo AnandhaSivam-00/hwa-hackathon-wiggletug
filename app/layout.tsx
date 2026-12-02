@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Open_Sans, Bubblegum_Sans } from "next/font/google";
 
@@ -57,20 +58,9 @@ export default function RootLayout({
             <body className="w-auto h-auto relative">
                 <DependenciesCheckProvider>
                     <PluginProvider>
-                        <ScrollReset />
-                        
-                        <ProgressiveBlur
-                            direction='bottom'
-                            className='fixed bottom-0 pointer-events-none w-full h-[10vh] z-50'
-                            blurIntensity={0.3}
-                            blurLayers={9}
-                        />
-                        <ProgressiveBlur
-                            direction='top'
-                            className='fixed top-0 pointer-events-none w-full h-[10vh] z-50'
-                            blurIntensity={0.3}
-                            blurLayers={9}
-                        />
+                        <Suspense fallback={null}>
+                            <ScrollReset />
+                        </Suspense>
 
                         <Header />
                         <main className="w-auto h-auto relative overflow-x-clip">

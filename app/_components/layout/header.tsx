@@ -13,7 +13,6 @@ import { Button } from "../ui/button";
 
 import useScroll from "@/lib/hooks/useScroll";
 import { useDependenciesCheck } from "@/lib/providers/DependenciesCheckProvider";
-import { usePathname } from "next/navigation";
 
 import { NAV_LINKS } from "@/data/navigation";
 
@@ -24,10 +23,6 @@ const Header = () => {
     
     const { handleScroll } = useScroll();
     const { isFontLoaded } = useDependenciesCheck();
-
-    const pathname = usePathname();
-
-    console.log(pathname)
 
     const sectionIds = useMemo<string[]>(() => {
         const filtered = NAV_LINKS.filter((item) => item.target === 'internal')
@@ -118,7 +113,7 @@ const Header = () => {
                                 <li key={link.href}>
                                     <Link
                                         href={link.href}
-                                        onClick={(e) => link.href.startsWith("/#") && pathname === "/" ? 
+                                        onClick={(e) => link.href.startsWith("/#") && window.location.pathname === "/" ? 
                                             handleScroll(e, link.href.slice(1)) : 
                                             undefined
                                         }
