@@ -11,9 +11,8 @@ import Header from "./_components/layout/header";
 import Footer from "./_components/layout/footer";
 import ScrollReset from "./_components/layout/scroll-reset";
 
-import { ProgressiveBlur } from "./_components/progressive-blur";
-
 import "./globals.css";
+import StoreProvider from "@/lib/providers/StoreProvider";
 
 
 const opensans = Open_Sans({
@@ -52,21 +51,23 @@ export default function RootLayout({
     return (
         <html
             lang="en"
-            className={cn("h-full", "antialiased", opensans.variable, bubblegum.variable)}
+            className={cn("h-full scrollbar-gutter-stable scrollbar-thin scrollbar-thumb-accent", "antialiased", opensans.variable, bubblegum.variable)}
             suppressHydrationWarning
         >
-            <body className="w-auto h-auto relative">
+            <body className="w-auto h-auto relative ">
                 <DependenciesCheckProvider>
                     <PluginProvider>
-                        <Suspense fallback={null}>
-                            <ScrollReset />
-                        </Suspense>
+                        <StoreProvider>
+                            <Suspense fallback={null}>
+                                <ScrollReset />
+                            </Suspense>
 
-                        <Header />
-                        <main className="w-auto h-auto relative overflow-x-clip">
-                            {children}
-                        </main>
-                        <Footer />
+                            <Header />
+                            <main className="w-auto h-auto relative overflow-x-clip">
+                                {children}
+                            </main>
+                            <Footer />
+                        </StoreProvider>
                     </PluginProvider>
                 </DependenciesCheckProvider>
             </body>

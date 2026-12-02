@@ -6,13 +6,11 @@ import { useMemo, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { ShoppingBag01Icon } from "@hugeicons/core-free-icons";
-
-import { Button } from "../ui/button";
 
 import useScroll from "@/lib/hooks/useScroll";
 import { useDependenciesCheck } from "@/lib/providers/DependenciesCheckProvider";
+
+import CartButton from "../cart-button";
 
 import { NAV_LINKS } from "@/data/navigation";
 
@@ -130,16 +128,7 @@ const Header = () => {
                     </nav>
 
                     <div className="justify-self-end">
-                        <Button size="default" variant="secondary" className="p-2 sm:px-4 sm:py-2 hover:bg-cream-deep">
-                            <HugeiconsIcon
-                                icon={ShoppingBag01Icon}
-                                size={18}
-                                strokeWidth={1.9}
-                            />
-                            <span className="hidden text-sm font-semibold sm:inline">
-                                Cart
-                            </span>
-                        </Button>
+                        <CartButton />
                     </div>
                 </div>
             </div>

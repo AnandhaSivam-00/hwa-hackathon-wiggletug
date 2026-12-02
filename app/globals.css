@@ -349,21 +349,6 @@
   [id] {
     scroll-margin-top: 96px;
   }
-
-  ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: #d8cfaf;
-    border-radius: 8px;
-    border: 2px solid #fefae0;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
 }
 
 @layer components {
