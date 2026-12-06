@@ -30,7 +30,6 @@ export const cartSlice = createSlice({
             const item = state.find(item => item.id === id);
             if(item) {
                 if(itemAction === 'add') {
-                    item.price += price;
                     item.itemCount += 1;
                 } 
                 else {
@@ -38,7 +37,6 @@ export const cartSlice = createSlice({
                         return state.filter(item => item.id !== id)
                     }
                     else {
-                        item.price -= price;
                         item.itemCount -= 1;
                     }
                 }
