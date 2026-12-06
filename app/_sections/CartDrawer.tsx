@@ -1,6 +1,7 @@
 'use client'
 
 import { ReactNode, useEffect, useState } from 'react'
+import { useMediaQuery } from '@/lib/hooks/useMediaQuery'
 import {
     Drawer,
     DrawerClose,
@@ -25,6 +26,7 @@ const CartDrawer = ({ children }: { children: ReactNode }) => {
     const [isOpen, setIsOpen] = useState(false);
     const cartItems = useAppSelector((state) => state.cart);
     const dispatch = useAppDispatch();
+    const isDesktop = useMediaQuery('(min-width: 48rem)');
 
     useEffect(() => {
         const lenis = getLenis();
@@ -42,17 +44,17 @@ const CartDrawer = ({ children }: { children: ReactNode }) => {
 
     return (
         <aside className="w-auto h-auto">
-            <Drawer 
-                direction='right' 
-                open={isOpen} 
+            <Drawer
+                direction={isDesktop ? 'right' : 'bottom'}
+                open={isOpen}
                 onOpenChange={setIsOpen}
             >
                 <DrawerTrigger asChild>
                     {children}
                 </DrawerTrigger>
 
-                <DrawerContent className="bg-background rounded-md!">
-                    <DrawerClose className="hidden sm:block p-3 cursor-pointer ">
+                <DrawerContent className="bg-background">
+                    <DrawerClose className="hidden md:block p-3 cursor-pointer">
                         <HugeiconsIcon 
                             icon={Cancel01Icon} 
                             size={40} 

@@ -120,7 +120,7 @@ const CartItem = ({
                 <span
                     aria-live="polite"
                     aria-atomic="true"
-                    className="ms-2 self-center flex min-h-5 items-center justify-center text-sm font-bold text-forest tabular-nums sm:text-base"
+                    className="ms-0 sm:ms-2 self-center flex min-h-5 items-center justify-center text-sm font-bold text-forest tabular-nums sm:text-base"
                 >
                     <span className="sr-only">Quantity:</span>
                     {item.itemCount}
