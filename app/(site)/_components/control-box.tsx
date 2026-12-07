@@ -10,7 +10,7 @@ import { Button } from '@/app/_components/ui/button'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/app/_components/ui/tooltip'
 
 import { BAR_HEIGHTS, BUTTONS, INFO, SPEEDS, TIMERS } from '@/data/product'
-import { DogMark } from '@/app/_assets/Illustrations'
+import { DogMark } from '@/app/_assets/illustrations'
 import type { BtnId } from '@/lib/types'
 import { cn } from '@/lib/utils'
 

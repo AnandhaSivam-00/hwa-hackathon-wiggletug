@@ -5,7 +5,7 @@ import sanitizeHtml from 'sanitize-html';
 
 import { QuickStepsCardType } from '@/lib/types';
 
-import useScroll from '@/lib/hooks/useScroll';
+import useScroll from '@/lib/hooks/use-scroll';
 import { Button } from '../../_components/ui/button';
 
 interface QuickStepsCardProps {

@@ -4,8 +4,8 @@ import { HugeiconsIcon } from '@hugeicons/react'
 
 import { Button } from '../../_components/ui/button'
 
-import CartDrawer from '../_sections/CartDrawer'
-import { useAppSelector } from '@/lib/hooks/storehooks'
+import CartDrawer from '../_sections/cart-drawer'
+import { useAppSelector } from '@/lib/hooks/store-hooks'
 import { Badge } from '../../_components/ui/badge'
 
 const CartButton = () => {

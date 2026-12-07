@@ -10,7 +10,7 @@ import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 
 import { Button } from "../../../_components/ui/button";
 
-import { useDependenciesCheck } from "@/lib/providers/DependenciesCheckProvider";
+import { useDependenciesCheck } from "@/lib/providers/dependencies-check-provider";
 import { SHOP_LINKS, SOCIAL_LINKS, SUPPORT_LINKS } from "@/data/navigation";
 
 const Footer = () => {

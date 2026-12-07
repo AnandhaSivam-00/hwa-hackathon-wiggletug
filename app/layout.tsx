@@ -4,13 +4,13 @@ import { Open_Sans, Bubblegum_Sans } from "next/font/google";
 
 import { cn } from "@/lib/utils";
 
-import DependenciesCheckProvider from "@/lib/providers/DependenciesCheckProvider";
-import PluginProvider from "@/lib/providers/PluginProvider";
+import DependenciesCheckProvider from "@/lib/providers/dependencies-check-provider";
+import PluginProvider from "@/lib/providers/plugin-provider";
 
 import ScrollReset from "./_components/scroll-reset";
 
 import "./globals.css";
-import StoreProvider from "@/lib/providers/StoreProvider";
+import StoreProvider from "@/lib/providers/store-provider";
 
 
 const opensans = Open_Sans({

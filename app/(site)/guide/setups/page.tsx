@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
-import Care from "@/app/(site)/guide/_sections/Care";
-import Charge from "@/app/(site)/guide/_sections/Charge";
-import Customize from "@/app/(site)/guide/_sections/Customize";
-import Play from "@/app/(site)/guide/_sections/Play";
-import QuickSteps from "@/app/(site)/guide/_sections/QuickSteps";
-import Secure from "@/app/(site)/guide/_sections/Secure";
+import Care from "@/app/(site)/guide/_sections/care";
+import Charge from "@/app/(site)/guide/_sections/charge";
+import Customize from "@/app/(site)/guide/_sections/customize";
+import Play from "@/app/(site)/guide/_sections/play";
+import QuickSteps from "@/app/(site)/guide/_sections/quick-steps";
+import Secure from "@/app/(site)/guide/_sections/secure";
 
 export const metadata: Metadata = {
     title: "WiggleTug Setup Guide",

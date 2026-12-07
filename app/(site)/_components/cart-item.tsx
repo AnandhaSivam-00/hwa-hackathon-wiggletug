@@ -17,15 +17,17 @@ import { Badge } from '../../_components/ui/badge'
 export type CartItemData = RootState['cart'][number]
 
 interface CartItemProps {
-    item: CartItemData
-    className?: string
-    handleRemove: () => void
-    handleIncrease: () => void
-    handleDecrease: () => void
+    item: CartItemData;
+    isPending: boolean;
+    className?: string;
+    handleRemove: () => void;
+    handleIncrease: () => void;
+    handleDecrease: () => void;
 }
 
 const CartItem = ({ 
     item, 
+    isPending,
     className, 
     handleRemove, 
     handleIncrease, 
@@ -44,6 +46,7 @@ const CartItem = ({
                 type="button"
                 variant="ghost"
                 size="default"
+                disabled={isPending}
                 onClick={handleRemove}
                 aria-label={`Remove ${item.name} from cart`}
                 className="h-auto min-h-0 w-9 shrink-0 self-stretch rounded-lg bg-destructive/80 px-0 shadow-none hover:bg-destructive text-cream sm:w-10"
@@ -105,6 +108,7 @@ const CartItem = ({
                     type="button"
                     variant="ghost"
                     size="iconSm"
+                    disabled={isPending}
                     onClick={handleIncrease}
                     aria-label={`Increase quantity of ${item.name}`}
                     className="h-auto min-h-8 flex-1 rounded-sm bg-moss px-0 text-forest shadow-none hover:translate-y-0 hover:bg-olive hover:text-cream"
@@ -130,6 +134,7 @@ const CartItem = ({
                     type="button"
                     variant="ghost"
                     size="iconSm"
+                    disabled={isPending}
                     onClick={handleDecrease}
                     aria-label={item.itemCount <= 1
                         ? `Remove ${item.name} from cart`

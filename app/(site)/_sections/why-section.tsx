@@ -3,7 +3,7 @@ import {
     ScheduledRhythmVisual,
     TensionSpringVisual,
     ZigZagRopeVisual,
-} from '@/app/_assets/Illustrations'
+} from '@/app/_assets/illustrations'
 import { AudioWave01Icon, SpiralsIcon, TimeScheduleIcon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react'
 

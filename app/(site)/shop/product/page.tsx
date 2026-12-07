@@ -13,8 +13,8 @@ import {
 } from '@/app/_components/ui/card'
 import { PRODUCTS } from '@/data/product'
 
-import { addToCart, updateItemCount } from '@/lib/features/cart/cartSlice'
-import { useAppDispatch, useAppSelector } from '@/lib/hooks/storehooks'
+import { addToCart, updateItemCount } from '@/lib/features/cart/cart-slice'
+import { useAppDispatch, useAppSelector } from '@/lib/hooks/store-hooks'
 import { useMemo } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Add01Icon, MinusIcon } from '@hugeicons/core-free-icons'

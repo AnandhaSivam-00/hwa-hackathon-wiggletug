@@ -8,8 +8,8 @@ import { ArrowRight01Icon, ChevronDownIcon } from "@hugeicons/core-free-icons";
 
 import { Button } from "../../_components/ui/button";
 
-import useScroll from "@/lib/hooks/useScroll";
-import { ZigZagLineAnimated } from "../../_assets/Illustrations";
+import useScroll from "@/lib/hooks/use-scroll";
+import { ZigZagLineAnimated } from "../../_assets/illustrations";
 
 const HeroSection = () => {
     const heroSectionRef = useRef<HTMLDivElement>(null);

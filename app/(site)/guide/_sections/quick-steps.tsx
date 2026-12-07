@@ -1,4 +1,4 @@
-import { ZigZagLineAnimated } from "@/app/_assets/Illustrations";
+import { ZigZagLineAnimated } from "@/app/_assets/illustrations";
 import QuickStepsCard from "@/app/(site)/_components/quicksteps-card";
 import ZigZagDivider from "@/app/(site)/_components/zigzag-divider";
 import { STEPS } from "@/data/setups";

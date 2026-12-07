@@ -16,8 +16,8 @@ import {
 
 import { getLenis } from "@/lib/lenis";
 import { TIMELINE } from "@/data/product";
-import useScroll from "@/lib/hooks/useScroll";
-import { useDependenciesCheck } from "@/lib/providers/DependenciesCheckProvider";
+import useScroll from "@/lib/hooks/use-scroll";
+import { useDependenciesCheck } from "@/lib/providers/dependencies-check-provider";
 import { cn } from "@/lib/utils";
 
 /** Icon lookup for every milestone used in the day timeline */

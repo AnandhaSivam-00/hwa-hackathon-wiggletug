@@ -7,8 +7,8 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-import useScroll from "@/lib/hooks/useScroll";
-import { useDependenciesCheck } from "@/lib/providers/DependenciesCheckProvider";
+import useScroll from "@/lib/hooks/use-scroll";
+import { useDependenciesCheck } from "@/lib/providers/dependencies-check-provider";
 
 import CartButton from "../cart-button";
 

@@ -1,7 +1,8 @@
 'use client'
 
+import { usePathname, useRouter } from 'next/navigation'
 import { ReactNode, useEffect, useState } from 'react'
-import { useMediaQuery } from '@/lib/hooks/useMediaQuery'
+import { useMediaQuery } from '@/lib/hooks/use-media-query'
 import {
     Drawer,
     DrawerClose,
@@ -18,15 +19,20 @@ import { Cancel01Icon, PawPrintIcon, ShoppingCartRemove01Icon } from '@hugeicons
 import CartItem from '../_components/cart-item'
 import { Button } from '../../_components/ui/button'
 
-import { useAppDispatch, useAppSelector } from '@/lib/hooks/storehooks'
-import { removeFromCart, updateItemCount } from '@/lib/features/cart/cartSlice'
+import { useAppDispatch, useAppSelector } from '@/lib/hooks/store-hooks'
+import { removeFromCart, updateItemCount } from '@/lib/features/cart/cart-slice'
 import { getLenis } from '@/lib/lenis'
+import { useLinkStatus } from 'next/link'
 
 const CartDrawer = ({ children }: { children: ReactNode }) => {
     const [isOpen, setIsOpen] = useState(false);
     const cartItems = useAppSelector((state) => state.cart);
     const dispatch = useAppDispatch();
     const isDesktop = useMediaQuery('(min-width: 48rem)');
+
+    const pathname = usePathname();
+    const router = useRouter();
+    const { pending } = useLinkStatus();
 
     useEffect(() => {
         const lenis = getLenis();
@@ -54,7 +60,7 @@ const CartDrawer = ({ children }: { children: ReactNode }) => {
                 </DrawerTrigger>
 
                 <DrawerContent className="bg-background">
-                    <DrawerClose className="hidden md:block p-3 cursor-pointer">
+                    <DrawerClose className="hidden md:block p-3 cursor-pointer" disabled={pending}>
                         <HugeiconsIcon 
                             icon={Cancel01Icon} 
                             size={40} 
@@ -76,6 +82,7 @@ const CartDrawer = ({ children }: { children: ReactNode }) => {
                                 <CartItem 
                                     key={item.id}
                                     item={item}
+                                    isPending={pending}
                                     handleRemove={() => dispatch(removeFromCart(item.id))}
                                     handleIncrease={() => dispatch(updateItemCount({ 
                                         id: item.id, 
@@ -117,8 +124,8 @@ const CartDrawer = ({ children }: { children: ReactNode }) => {
                         <Button
                             variant='default'
                             className=''
-                            disabled={cartItems.length === 0}
-                            onClick={() => {}}
+                            disabled={cartItems.length === 0 || pending}
+                            onClick={() => router.push(`${"/" + pathname.split('/')[1]}/checkout?flow=1`)}
                         >
                             <HugeiconsIcon 
                                 icon={PawPrintIcon}

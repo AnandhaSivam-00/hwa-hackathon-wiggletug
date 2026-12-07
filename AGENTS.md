@@ -48,7 +48,21 @@ pnpm preview
  */
 ```
 
-- Use `PascalCase` for React components (`Component.tsx`) and `camelCase` for lib/hooks (`useHook.ts`).
+- File names are kebab-case and mirror the exported identifier (`HeroSection` -> `hero-section.tsx`). Exports stay `PascalCase` for components and `camelCase` for hooks/utilities:
+
+  | Thing | File name | Exported name |
+  |---|---|---|
+  | Component | `product-card.tsx` | `ProductCard` |
+  | Landing-page section | `hero-section.tsx` | `HeroSection` |
+  | Hook | `use-online-status.ts` | `useOnlineStatus` |
+  | Utility or helper | `format-date.ts` | `formatDate` |
+  | Shared utils | `utils.ts` | `cn`, etc. |
+  | Types | `definitions.ts` or `types.ts` | `Invoice` |
+  | Server data functions | `data.ts` | `getUser` |
+  | Tests | `product-card.test.tsx` | |
+
+- Route folders and reserved route files (`page.tsx`, `layout.tsx`, etc.) stay lowercase kebab-case exactly as Next.js requires; route segments become URL paths, so never use `PascalCase` there.
+- Use `.ts` unless the file returns JSX (then `.tsx`). Leave shadcn `ui/` file names exactly as generated.
 - Use the `useActionState` hook for data fetching and state management.
 - Avoid `any` must strict type, Prefer `interface` for component props and `type` for state and constants, use `as const` for literal types
 - Avoid the empty last line in the code file.
@@ -115,11 +129,11 @@ app
     |  utils.ts --> Utility functions
     |   
     +---hooks --> custom hooks
-    |      useScroll.tsx --> Handle the scroll events
+    |      use-scroll.ts --> Handle the scroll events
     |
     +---providers --> provider components
-    |   DependenciesCheckProvider.tsx --> Check the dependencies installation
-    |   PluginProvider.tsx --> Central GSAP Plugin register and lenis register
+    |   dependencies-check-provider.tsx --> Check the dependencies installation
+    |   plugin-provider.tsx --> Central GSAP Plugin register and lenis register
     |
     +---enums --> Application related enums
 ```
