@@ -1,5 +1,3 @@
-'use client'
-
 import { MouseEvent } from "react";
 import { getLenis } from "../lenis";
 

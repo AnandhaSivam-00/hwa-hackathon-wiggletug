@@ -3,10 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { Button } from "../_components/ui/button";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon, ChevronDownIcon } from "@hugeicons/core-free-icons";
+
+import { Button } from "../../_components/ui/button";
+
 import useScroll from "@/lib/hooks/useScroll";
+import { ZigZagLineAnimated } from "../../_assets/Illustrations";
 
 const HeroSection = () => {
     const heroSectionRef = useRef<HTMLDivElement>(null);
@@ -57,25 +60,7 @@ const HeroSection = () => {
                     </h1>
 
                     {/* Signature zig-zag accent */}
-                    <svg
-                        data-hero-zig
-                        width="210"
-                        height="12"
-                        viewBox="0 0 210 12"
-                        fill="none"
-                        aria-hidden="true"
-                        className="mt-6"
-                    >
-                        <path
-                            d="M2 9 L19 3 L36 9 L53 3 L70 9 L87 3 L104 9 L121 3 L138 9 L155 3 L172 9 L189 3 L206 9"
-                            stroke="#DDA15E"
-                            strokeWidth="3.5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeDasharray="12 10"
-                            className="animate-zig"
-                        />
-                    </svg>
+                    <ZigZagLineAnimated />
                 </div>
 
                 {/* Mobile / tablet visual */}

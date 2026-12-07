@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
 @import "tailwindcss";
+@import "shadcn/tailwind.css";
 @import "tw-animate-css";
 
 @theme {
@@ -270,6 +271,7 @@
     line-height: 1.125;
     color: var(--foreground);
     text-rendering: optimizeLegibility;
+    z-index: 0;
   }
 
   h1 {
@@ -348,21 +350,6 @@
 
   [id] {
     scroll-margin-top: 96px;
-  }
-
-  ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: #d8cfaf;
-    border-radius: 8px;
-    border: 2px solid #fefae0;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: transparent;
   }
 }
 
@@ -472,7 +459,7 @@
 }
 
 @utility container-padding {
-  @apply px-5 py-2 md:px-10 xl:px-20 md:py-5;
+  @apply px-5 py-2 md:px-10 md:py-10 xl:px-20;
 }
 
 /* Link hover underline effect */
@@ -503,6 +490,19 @@
 
   &::-webkit-scrollbar-track {
     background-color: var(--accent);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-fade {
+    animation-name: scroll-fade-reveal-t, scroll-fade-reveal-b;
+    animation-duration: 1ms;
+    animation-timing-function: ease-in-out;
+    animation-timeline: scroll(self y), scroll(self y);
+    animation-range:
+      0 var(--scroll-fade-reveal, calc(var(--spacing) * 24)),
+      calc(100% - var(--scroll-fade-reveal, calc(var(--spacing) * 24))) 100%;
+    animation-fill-mode: both;
   }
 }
 

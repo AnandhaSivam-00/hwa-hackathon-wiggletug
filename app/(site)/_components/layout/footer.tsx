@@ -8,7 +8,7 @@ import { useGSAP } from "@gsap/react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 
-import { Button } from "../ui/button";
+import { Button } from "../../../_components/ui/button";
 
 import { useDependenciesCheck } from "@/lib/providers/DependenciesCheckProvider";
 import { SHOP_LINKS, SOCIAL_LINKS, SUPPORT_LINKS } from "@/data/navigation";
@@ -77,7 +77,7 @@ const Footer = () => {
     return (
         <footer
             ref={footerRef}
-            className="relative min-dvh pb-6 pt-16 sm:pb-8 sm:pt-20 lg:pt-24 flex items-end"
+            className="relative min-dvh pb-6 pt-16 sm:pb-8 sm:pt-20 lg:pt-24 flex items-end z-0"
         >
             <div className="u-container u-container--pad relative">
                 <p
@@ -90,7 +90,7 @@ const Footer = () => {
 
                 <div
                     data-footer-card
-                    className="relative flex flex-col -mt-5 rounded-2xl border border-border/70 bg-sand/60 shadow-soft backdrop-blur-lg"
+                    className="relative flex flex-col -mt-5 rounded-2xl border border-border/70 bg-sand backdrop-blur-3xl z-1"
                 >
                     <div className="grid grid-cols-1 gap-8 px-5 pt-5 pb-3 sm:px-8 sm:pt-8 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:pt-12">
                         <div className="relative flex w-full flex-col items-center justify-center gap-5 lg:col-span-4">

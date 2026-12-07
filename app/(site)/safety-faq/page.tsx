@@ -2,7 +2,7 @@
 
 import { FAQS, SAFETY } from "@/data/query"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../_components/ui/accordion"
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../../_components/ui/accordion"
 
 export default function SafetyFaqPage() {
     return (

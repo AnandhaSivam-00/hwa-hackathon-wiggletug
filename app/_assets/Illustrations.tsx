@@ -18,6 +18,30 @@ export const DogMark = ({ className }: DogMarkProps) => {
     )
 }
 
+export const ZigZagLineAnimated = () => {
+    return (
+        <svg
+            data-hero-zig
+            width="210"
+            height="12"
+            viewBox="0 0 210 12"
+            fill="none"
+            aria-hidden="true"
+            className="mt-6"
+        >
+            <path
+                d="M2 9 L19 3 L36 9 L53 3 L70 9 L87 3 L104 9 L121 3 L138 9 L155 3 L172 9 L189 3 L206 9"
+                stroke="#DDA15E"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeDasharray="12 10"
+                className="animate-zig"
+            />
+        </svg>
+    )
+}
+
 export const ZigZagRopeVisual = () => {
     return (
         <div className="bg-cream-deep rounded-lg p-3 flex flex-col gap-2">

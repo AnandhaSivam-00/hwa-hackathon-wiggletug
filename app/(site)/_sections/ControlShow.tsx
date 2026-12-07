@@ -1,6 +1,6 @@
 'use client'
 
-import ControlBox from '@/app/_components/control-box'
+import ControlBox from '@/app/(site)/_components/control-box'
 
 const ControlShowSection = () => {
     return (

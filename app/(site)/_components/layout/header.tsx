@@ -6,14 +6,11 @@ import { useMemo, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { ShoppingBag01Icon } from "@hugeicons/core-free-icons";
-
-import { Button } from "../ui/button";
 
 import useScroll from "@/lib/hooks/useScroll";
 import { useDependenciesCheck } from "@/lib/providers/DependenciesCheckProvider";
-import { usePathname } from "next/navigation";
+
+import CartButton from "../cart-button";
 
 import { NAV_LINKS } from "@/data/navigation";
 
@@ -24,10 +21,6 @@ const Header = () => {
     
     const { handleScroll } = useScroll();
     const { isFontLoaded } = useDependenciesCheck();
-
-    const pathname = usePathname();
-
-    console.log(pathname)
 
     const sectionIds = useMemo<string[]>(() => {
         const filtered = NAV_LINKS.filter((item) => item.target === 'internal')
@@ -94,7 +87,7 @@ const Header = () => {
             className="fixed inset-x-0 top-0 z-50 will-change-transform"
         >
             <div className="container-hd pt-3 sm:pt-4">
-                <div className="grid grid-cols-[1fr_auto_1fr] rounded-md items-center gap-1.5 px-2.5 py-2 sm:gap-3 sm:px-4 sm:py-2.5 bg-white/50 shadow-soft backdrop-blur-xl backdrop-saturate-150 border border-border/50">
+                <div className="grid grid-cols-[1fr_auto_1fr] rounded-md items-center gap-1.5 px-2.5 py-2 sm:gap-3 sm:px-4 sm:py-2.5 bg-white/50 shadow-soft backdrop-blur-md border border-border/50">
                     <Link
                         href="/"
                         aria-label="WiggleTug home"
@@ -118,7 +111,7 @@ const Header = () => {
                                 <li key={link.href}>
                                     <Link
                                         href={link.href}
-                                        onClick={(e) => link.href.startsWith("/#") && pathname === "/" ? 
+                                        onClick={(e) => link.href.startsWith("/#") && window.location.pathname === "/" ? 
                                             handleScroll(e, link.href.slice(1)) : 
                                             undefined
                                         }
@@ -135,16 +128,7 @@ const Header = () => {
                     </nav>
 
                     <div className="justify-self-end">
-                        <Button size="default" variant="secondary" className="p-2 sm:px-4 sm:py-2 hover:bg-cream-deep">
-                            <HugeiconsIcon
-                                icon={ShoppingBag01Icon}
-                                size={18}
-                                strokeWidth={1.9}
-                            />
-                            <span className="hidden text-sm font-semibold sm:inline">
-                                Cart
-                            </span>
-                        </Button>
+                        <CartButton />
                     </div>
                 </div>
             </div>

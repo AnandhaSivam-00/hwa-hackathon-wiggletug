@@ -8,16 +8,16 @@ import {
 /** Primary header links. Internal targets scroll on the home page. */
 export const NAV_LINKS = [
     { label: "How It Works", href: "/#how-it-works", target: "internal" },
-    { label: "Shop", href: "/product/wiggletug-core", target: "external" },
+    { label: "Shop", href: "/shop/product", target: "external" },
     { label: "Safety & FAQ", href: "/safety-faq", target: "internal" },
 ] as const;
 
 /** Footer shop column. */
 export const SHOP_LINKS = [
-    { label: "WiggleTug Core", href: "/product/wiggletug-core" },
-    { label: "Chew Attachments", href: "/product/wiggletug-core#addons" },
-    { label: "Rope Extension Kits", href: "/product/wiggletug-core#addons" },
-    { label: "Replacement Suction Cups", href: "/product/wiggletug-core#addons" },
+    { label: "WiggleTug Core", href: "/shop/product/wiggletug-core" },
+    { label: "Chew Attachments", href: "/shop/product/wiggletug-core#addons" },
+    { label: "Rope Extension Kits", href: "/shop/product/wiggletug-core#addons" },
+    { label: "Replacement Suction Cups", href: "/shop/product/wiggletug-core#addons" },
 ] as const;
 
 /** Footer support column. */
