@@ -7,9 +7,7 @@ import { cn } from "@/lib/utils";
 import DependenciesCheckProvider from "@/lib/providers/DependenciesCheckProvider";
 import PluginProvider from "@/lib/providers/PluginProvider";
 
-import Header from "./_components/layout/header";
-import Footer from "./_components/layout/footer";
-import ScrollReset from "./_components/layout/scroll-reset";
+import ScrollReset from "./_components/scroll-reset";
 
 import "./globals.css";
 import StoreProvider from "@/lib/providers/StoreProvider";
@@ -54,20 +52,16 @@ export default function RootLayout({
             className={cn("h-full scrollbar-gutter-stable scrollbar-thin scrollbar-thumb-accent", "antialiased", opensans.variable, bubblegum.variable)}
             suppressHydrationWarning
         >
-            <body className="w-auto h-auto relative ">
+            <body className="w-auto h-auto relative">
                 <DependenciesCheckProvider>
                     <PluginProvider>
-                        <StoreProvider>
-                            <Suspense fallback={null}>
+                        <Suspense fallback={null}>
+                            <StoreProvider>
                                 <ScrollReset />
-                            </Suspense>
 
-                            <Header />
-                            <main className="w-auto h-auto relative overflow-x-clip">
                                 {children}
-                            </main>
-                            <Footer />
-                        </StoreProvider>
+                            </StoreProvider>
+                        </Suspense>
                     </PluginProvider>
                 </DependenciesCheckProvider>
             </body>
