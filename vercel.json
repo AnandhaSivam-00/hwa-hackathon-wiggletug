@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "pnpm build",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "images": {
+    "sizes": [256, 640, 1080, 2048, 3840],
+    "minimumCacheTTL": 100,
+    "qualities": [50, 75, 90],
+    "formats": ["image/webp"]
+  },
+  "git": {
+    "deploymentEnabled": {
+        "**": false,
+        "development": true,
+        "main": true
+    }
+  }
+}
