@@ -36,7 +36,7 @@ const elementOptions: SDKOptions = {
         },
         typography: {
             fontFamily: "'Open Sans', ui-sans-serif, system-ui, sans-serif",
-            fontSize: { base: '1.3rem' },
+            fontSize: { sm: '0.8rem', base: '1.3rem',  },
             fontWeight: { normal: '400' },
         },
         spacing: { xs: '4px', sm: '8px', md: '0px', lg: '24px', xl: '32px' },
