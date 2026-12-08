@@ -166,6 +166,9 @@ importers:
 
   .:
     dependencies:
+      '@basis-theory/react-elements':
+        specifier: ^3.7.2
+        version: 3.7.2(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@gsap/react':
         specifier: ^2.1.2
         version: 2.1.2(gsap@3.15.1)(react@19.3.0)
@@ -406,6 +409,15 @@ packages:
   '@babel/types@7.29.17':
     resolution: {integrity: sha512-kzo3lZUbI0gARA4QvhmOTH/aws2SrZ880ECQRIjPPSrdfBM0bZCkj1U7UN2fB0GNeXayqCiLVXa2+1jAhn377Q==}
     engines: {node: '>=6.9.0'}
+
+  '@basis-theory/react-elements@3.7.2':
+    resolution: {integrity: sha512-prSd4ZlNa3SyXlPHShOOyeGU/nJOnmm81aNpz8oYBSD6YJeJ6ecYMevepQnDvaSndXzDI5O4lt7Q5mqOVi3yHA==}
+    peerDependencies:
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+
+  '@basis-theory/web-elements@3.7.2':
+    resolution: {integrity: sha512-reoQMUDg6Dd5nsFmrz/Ch5xHvj4o762axge5qhv0hD3uRkF1ufisPFNfbiLKNSTakVQP8xnmGBaiC8c/6we2lA==}
 
   '@dotenvx/dotenvx@1.75.1':
     resolution: {integrity: sha512-/BITOC9dmS/edY2zQwZNicQ059O6RKabtQfyEafV0nGtfYRNHYy1DIPiYVcov40+tob9hfmBnbR963dS+EQ1DQ==}
@@ -4081,6 +4093,14 @@ snapshots:
     dependencies:
       '@babel/helper-string-parser': 7.29.17
       '@babel/helper-validator-identifier': 7.29.17
+
+  '@basis-theory/react-elements@3.7.2(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+    dependencies:
+      '@basis-theory/web-elements': 3.7.2
+      react: 19.3.0
+      react-dom: 19.3.0(react@19.3.0)
+
+  '@basis-theory/web-elements@3.7.2': {}
 
   '@dotenvx/dotenvx@1.75.1':
     dependencies:
