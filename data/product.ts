@@ -1,4 +1,4 @@
-import type { BtnId } from "@/lib/types";
+import type { BtnId, RopeId, StrengthId } from "@/lib/types";
 import {
     AlarmClockIcon,
     ArrowExpand01Icon,
@@ -12,16 +12,6 @@ import {
 } from "@hugeicons/core-free-icons";
 
 export const BASE_PRICE = 6500;
-export const FREE_EXPRESS_THRESHOLD = 7500;
-export const EXPRESS_FEE = 450;
-export const PROMO_CODES: Record<string, number> = {
-    GOODBOY10: 0.1,
-    HAPPY10: 0.1,
-};
-
-export type StrengthId = "standard" | "heavy";
-export type RopeId = "apartment" | "extended";
-export type AddonId = "chew-pack" | "rope-kit" | "suction-pack";
 
 export const STRENGTH_OPTIONS: {
     id: StrengthId;
@@ -65,36 +55,6 @@ export const ROPE_OPTIONS: {
         name: "Living Room Extended",
         detail: "2.0 m rope + extension coupler sleeve",
         delta: 600,
-    },
-];
-
-export const ADDONS: {
-    id: AddonId;
-    name: string;
-    detail: string;
-    price: number;
-    image: string;
-}[] = [
-    {
-        id: "chew-pack",
-        name: "Extra Chew Pack",
-        detail: "Mint Dental Bone + Ribbed Orange Ball",
-        price: 900,
-        image: "/images/addon-chew.jpg",
-    },
-    {
-        id: "rope-kit",
-        name: "Rope Extension Kit",
-        detail: "+1.0 m braided rope + connector sleeve",
-        price: 700,
-        image: "/images/addon-rope.jpg",
-    },
-    {
-        id: "suction-pack",
-        name: "Suction Cup 4-Pack",
-        detail: "Replacement floor & wall mounts",
-        price: 800,
-        image: "/images/addon-suction.jpg",
     },
 ];
 
@@ -220,29 +180,6 @@ export const PRODUCTS = [
     }
 ] as const;
 
-/** Formats a rupee amount for the storefront. */
-export const formatPrice = (value: number) => `₹${value.toLocaleString("en-IN")}`;
-
-/**
- * Price of the configured core unit before add-ons.
- * @param strength Selected tugger tier
- * @param rope Selected rope length
- * @returns Core price in rupees
- */
-export function corePrice(strength: StrengthId, rope: RopeId): number {
-    return (
-        BASE_PRICE +
-        (STRENGTH_OPTIONS.find((s) => s.id === strength)?.delta ?? 0) +
-        (ROPE_OPTIONS.find((r) => r.id === rope)?.delta ?? 0)
-    );
-}
-
-export const strengthName = (id: StrengthId) =>
-    STRENGTH_OPTIONS.find((s) => s.id === id)?.name ?? id;
-export const ropeName = (id: RopeId) =>
-    ROPE_OPTIONS.find((r) => r.id === id)?.name ?? id;
-export const addonById = (id: AddonId) => ADDONS.find((a) => a.id === id)!;
-
 export const GALLERY = [
     {
         src: "/images/gallery-studio.jpg",
@@ -266,14 +203,12 @@ export const GALLERY = [
     },
 ];
 
-export type WhyIcon = "wave" | "spring" | "timer";
-export type WhyIllustrationId = "zigzag" | "spring" | "rhythm";
-
+/** Base product features */
 export const WHY_CARDS: {
-    icon: WhyIcon;
+    icon: "wave" | "spring" | "timer";
     title: string;
     body: string;
-    illustration: WhyIllustrationId;
+    illustration: "zigzag" | "spring" | "rhythm";
 }[] = [
     {
         icon: "wave",

@@ -5,10 +5,8 @@ import { useState } from 'react'
 import { Add01Icon, Delete03Icon, ImageNotFound01Icon, MinusIcon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 
-import { formatPrice } from '@/data/product'
-
 import type { RootState } from '@/lib/store'
-import { cn } from '@/lib/utils'
+import { cn, formatPrice } from '@/lib/utils'
 
 import { Button } from '../../_components/ui/button'
 import { Badge } from '../../_components/ui/badge'
@@ -38,7 +36,7 @@ const CartItem = ({
     return (
         <li
             className={cn(
-                'group relative flex w-full shrink-0 list-none items-stretch gap-1.5 rounded-xl border border-sand bg-card p-1.5 shadow-soft transition-[box-shadow,border-color] duration-300 hover:border-olive/30 hover:shadow-lift sm:gap-2.5 sm:p-2',
+                'group relative flex w-full shrink-0 list-none items-stretch gap-1.5 rounded-xl border border-border bg-card p-1.5 shadow-soft transition-[box-shadow,border-color] duration-300 hover:border-ring/30 hover:shadow-lift sm:gap-2.5 sm:p-2',
                 className
             )}
         >
@@ -49,7 +47,7 @@ const CartItem = ({
                 disabled={isPending}
                 onClick={handleRemove}
                 aria-label={`Remove ${item.name} from cart`}
-                className="h-auto min-h-0 w-9 shrink-0 self-stretch rounded-lg bg-destructive/80 px-0 shadow-none hover:bg-destructive text-cream sm:w-10"
+                className="h-auto min-h-0 w-9 shrink-0 self-stretch rounded-lg bg-destructive/80 px-0 shadow-none hover:bg-destructive text-background sm:w-10"
             >
                 <HugeiconsIcon 
                     icon={Delete03Icon} 
@@ -60,7 +58,7 @@ const CartItem = ({
             </Button>
 
             {/* Thumbnail fills the card height so the segments stay flush like the sketch. */}
-            <div className="relative w-16 shrink-0 self-stretch overflow-hidden rounded-lg bg-cream-deep xs:w-20 sm:w-24">
+            <div className="relative w-16 shrink-0 self-stretch overflow-hidden rounded-lg bg-accent-soft xs:w-20 sm:w-24">
                 {item.image && !isImageBroken ? (
                     <Image
                         src={item.image}
@@ -71,7 +69,7 @@ const CartItem = ({
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                 ) : (
-                    <span className="flex h-full w-full flex-col items-center justify-center gap-1 px-1 text-forest-soft">
+                    <span className="flex h-full w-full flex-col items-center justify-center gap-1 px-1 text-muted-foreground">
                         <HugeiconsIcon 
                             icon={ImageNotFound01Icon} 
                             size={20} 
@@ -87,14 +85,14 @@ const CartItem = ({
                 <Badge variant="olive" className='px-2 inline-15 mb-auto'>
                     {item.isAttachement ? "Add-on" : "Core"}
                 </Badge>
-                <h5 className="text-forest">
+                <h5 className="text-foreground">
                     {item.name}
                 </h5>
 
                 <p className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                    <span className="text-sm font-semibold text-forest-soft sm:text-base">{formatPrice(item.price * item.itemCount)}</span>
+                    <span className="text-sm font-semibold text-muted-foreground sm:text-base">{formatPrice(item.price * item.itemCount)}</span>
                     {item.itemCount > 1 && (
-                        <span className="text-xs text-forest-soft/80 block! w-full mt-3">{formatPrice(item.price)} each</span>
+                        <span className="text-xs text-muted-foreground/80 block! w-full mt-3">{formatPrice(item.price)} each</span>
                     )}
                 </p>
             </div>
@@ -111,7 +109,7 @@ const CartItem = ({
                     disabled={isPending}
                     onClick={handleIncrease}
                     aria-label={`Increase quantity of ${item.name}`}
-                    className="h-auto min-h-8 flex-1 rounded-sm bg-moss px-0 text-forest shadow-none hover:translate-y-0 hover:bg-olive hover:text-cream"
+                    className="h-auto min-h-8 flex-1 rounded-sm bg-moss px-0 text-foreground shadow-none hover:translate-y-0 hover:bg-ring hover:text-background"
                 >
                     <HugeiconsIcon 
                         icon={Add01Icon} 
@@ -124,7 +122,7 @@ const CartItem = ({
                 <span
                     aria-live="polite"
                     aria-atomic="true"
-                    className="ms-0 sm:ms-2 self-center flex min-h-5 items-center justify-center text-sm font-bold text-forest tabular-nums sm:text-base"
+                    className="ms-0 sm:ms-2 self-center flex min-h-5 items-center justify-center text-sm font-bold text-foreground tabular-nums sm:text-base"
                 >
                     <span className="sr-only">Quantity:</span>
                     {item.itemCount}
@@ -139,7 +137,7 @@ const CartItem = ({
                     aria-label={item.itemCount <= 1
                         ? `Remove ${item.name} from cart`
                         : `Decrease quantity of ${item.name}`}
-                    className="h-auto min-h-8 flex-1 rounded-sm bg-moss px-0 text-forest shadow-none hover:translate-y-0 hover:bg-olive hover:text-cream"
+                    className="h-auto min-h-8 flex-1 rounded-sm bg-moss px-0 text-foreground shadow-none hover:translate-y-0 hover:bg-ring hover:text-background"
                 >
                     <HugeiconsIcon 
                         icon={MinusIcon} 

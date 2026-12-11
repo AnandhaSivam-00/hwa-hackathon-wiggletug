@@ -90,7 +90,7 @@ const Footer = () => {
 
                 <div
                     data-footer-card
-                    className="relative flex flex-col -mt-5 rounded-2xl border border-border/70 bg-sand backdrop-blur-3xl z-1"
+                    className="relative flex flex-col -mt-5 rounded-2xl border border-border/70 bg-secondary backdrop-blur-3xl z-1"
                 >
                     <div className="grid grid-cols-1 gap-8 px-5 pt-5 pb-3 sm:px-8 sm:pt-8 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:pt-12">
                         <div className="relative flex w-full flex-col items-center justify-center gap-5 lg:col-span-4">
@@ -110,7 +110,7 @@ const Footer = () => {
                                             size="default"
                                             variant="secondary"
                                             aria-label={item.label}
-                                            className="p-2 sm:px-3 sm:py-2 hover:bg-forest-soft hover:text-background transition-all duration-500 ease-in-out"
+                                            className="p-2 sm:px-3 sm:py-2 hover:bg-muted-foreground hover:text-background transition-all duration-500 ease-in-out"
                                         >
                                             <HugeiconsIcon
                                                 icon={item.icon}
@@ -129,7 +129,7 @@ const Footer = () => {
                             >
                                 <h2
                                     id="footer-shop-heading"
-                                    className="font-display text-2xl text-forest"
+                                    className="font-display text-2xl text-foreground"
                                 >
                                     Shop
                                 </h2>
@@ -138,7 +138,7 @@ const Footer = () => {
                                         <li key={link.label}>
                                             <Link
                                                 href={link.href}
-                                                className="nav-link-indicator text-base font-medium text-forest-soft transition-colors hover:text-olive"
+                                                className="nav-link-indicator text-base font-medium text-muted-foreground transition-colors hover:text-ring"
                                             >
                                                 {link.label}
                                             </Link>
@@ -153,7 +153,7 @@ const Footer = () => {
                             >
                                 <h2
                                     id="footer-support-heading"
-                                    className="font-display text-2xl text-forest"
+                                    className="font-display text-2xl text-foreground"
                                 >
                                     Support
                                 </h2>
@@ -162,7 +162,7 @@ const Footer = () => {
                                         <li key={link.label}>
                                             <Link
                                                 href={link.href}
-                                                className="nav-link-indicator text-base font-medium text-forest-soft transition-colors hover:text-olive"
+                                                className="nav-link-indicator text-base font-medium text-muted-foreground transition-colors hover:text-ring"
                                             >
                                                 {link.label}
                                             </Link>
@@ -189,10 +189,10 @@ const Footer = () => {
                         </div>
                     </div>
 
-                    <div className="border-t border-forest/10 h-0.5 w-8/10 self-center"></div>
+                    <div className="border-t border-foreground/10 h-0.5 w-8/10 self-center"></div>
 
                     <div className="px-5 py-5 sm:px-8 lg:px-12">
-                        <p className="text-center text-sm font-normal text-forest-soft/80">
+                        <p className="text-center text-sm font-normal text-muted-foreground/80">
                             &copy; {copyrightYear ? `${copyrightYear} ` : null}Happy Dogs Robotics - All rights reserved.
                         </p>
                     </div>

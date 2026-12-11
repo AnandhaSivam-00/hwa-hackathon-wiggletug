@@ -50,7 +50,6 @@ export default function RootLayout({
         <html
             lang="en"
             className={cn("h-full scrollbar-gutter-stable scrollbar-thin scrollbar-thumb-accent", "antialiased", opensans.variable, bubblegum.variable)}
-            suppressHydrationWarning
         >
             <body className="w-auto h-auto relative">
                 <DependenciesCheckProvider>

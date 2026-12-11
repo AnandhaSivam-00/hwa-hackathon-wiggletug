@@ -37,10 +37,10 @@ const GuideSteps = ({
     className = "",
     stepLabel = `Step ${number}`,
     imageSizes = "(max-width: 1023px) 100vw, 50vw",
-    imageFrameClassName = "bg-cream",
+    imageFrameClassName = "bg-background",
     figureClassName = "",
     imageAside,
-    introClassName = "mt-4 leading-7 text-forest-soft",
+    introClassName = "mt-4 leading-7 text-muted-foreground",
     contentClassName = "",
     imagePosition = "left",
     alignItems = "center",
@@ -71,7 +71,7 @@ const GuideSteps = ({
                 <figure className={cn(figureClassName, imageOrderClassName)}>
                     <div
                         className={cn(
-                            "overflow-hidden rounded-3xl border border-sand shadow-soft",
+                            "overflow-hidden rounded-3xl border border-border shadow-soft",
                             imageFrameClassName,
                         )}
                     >
@@ -85,7 +85,7 @@ const GuideSteps = ({
                             className="block aspect-square w-full object-cover"
                         />
                     </div>
-                    <figcaption className="mt-3 flex items-center justify-between gap-4 text-xs font-semibold uppercase tracking-wider text-forest-soft">
+                    <figcaption className="mt-3 flex items-center justify-between gap-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                         <span>{imageLabel}</span>
                         <span>Image {number}</span>
                     </figcaption>
@@ -98,7 +98,7 @@ const GuideSteps = ({
                     </p>
                     <h2
                         id={`${id}-title`}
-                        className="mt-3 font-display text-4xl leading-tight text-forest sm:text-5xl"
+                        className="mt-3 font-display text-4xl leading-tight text-foreground sm:text-5xl"
                     >
                         {title}
                     </h2>

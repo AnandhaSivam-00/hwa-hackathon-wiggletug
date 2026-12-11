@@ -41,7 +41,7 @@ function SignalBars({ level }: SignalBarsProps) {
                     data-signal-bar
                     style={{ height }}
                     className={cn(
-                        'w-1 rounded-xs bg-honey transition-opacity',
+                        'w-1 rounded-xs bg-accent transition-opacity',
                         index < level + 1 ? 'opacity-100' : 'opacity-25'
                     )}
                 />
@@ -383,22 +383,22 @@ const ControlBox = ({ className }: ControlBoxProps) => {
         <div ref={deviceRef} data-band className={cn('relative w-full max-w-4xl', className)}>
             <TooltipProvider delayDuration={0}>
                 {/* orange flip-lock levers */}
-                <span data-device-lever aria-hidden="true" className="absolute -top-2 left-10 h-4 w-11 -rotate-6 rounded-md bg-tangerine shadow-glow" />
-                <span data-device-lever aria-hidden="true" className="absolute -top-2 right-10 h-4 w-11 rotate-6 rounded-md bg-tangerine shadow-glow" />
+                <span data-device-lever aria-hidden="true" className="absolute -top-2 left-10 h-4 w-11 -rotate-6 rounded-md bg-primary shadow-glow" />
+                <span data-device-lever aria-hidden="true" className="absolute -top-2 right-10 h-4 w-11 rotate-6 rounded-md bg-primary shadow-glow" />
                 <span data-device-lever aria-hidden="true" className="absolute -bottom-2 left-14 h-4 w-11 rotate-3 rounded-md bg-tangerine-deep" />
                 <span data-device-lever aria-hidden="true" className="absolute -bottom-2 right-14 h-4 w-11 -rotate-3 rounded-md bg-tangerine-deep" />
 
-                <div className="rounded-4xl border border-cream/10 bg-graphite p-5 shadow-device sm:p-7 lg:p-9">
+                <div className="rounded-4xl border border-background/10 bg-graphite p-5 shadow-device sm:p-7 lg:p-9">
                     {/* OLED screen */}
                     <div className="oled-glass oled-scanlines relative min-h-54 overflow-hidden rounded-2xl border border-black/60 p-5 shadow-screen sm:min-h-57 sm:p-7">
                         {!power ? (
                             <div data-screen-panel className="grid min-h-48 place-items-center">
                                 <div className="flex flex-col items-center gap-3 text-center">
-                                    <HugeiconsIcon icon={PowerIcon} size={30} className="text-cream/20" />
-                                    <p className="text-2xs font-bold tracking-widest text-cream/30">
+                                    <HugeiconsIcon icon={PowerIcon} size={30} className="text-background/20" />
+                                    <p className="text-2xs font-bold tracking-widest text-background/30">
                                         STANDBY
                                     </p>
-                                    <p className="text-2xs text-cream/20">
+                                    <p className="text-2xs text-background/20">
                                         Press POWER to wake
                                     </p>
                                 </div>
@@ -406,8 +406,8 @@ const ControlBox = ({ className }: ControlBoxProps) => {
                         ) : locked ? (
                             <div data-screen-panel className="grid min-h-48 place-items-center">
                                 <div className="flex flex-col items-center gap-3 text-center">
-                                    <HugeiconsIcon icon={LockIcon} size={34} className="text-honey text-glow-honey" />
-                                    <p className="font-display text-xl tracking-wide text-cream text-glow-cream">
+                                    <HugeiconsIcon icon={LockIcon} size={34} className="text-accent text-glow-honey" />
+                                    <p className="font-display text-xl tracking-wide text-background text-glow-cream">
                                         PAW LOCK ON
                                     </p>
                                     <div className="flex gap-2">
@@ -417,12 +417,12 @@ const ControlBox = ({ className }: ControlBoxProps) => {
                                                 data-lock-dot
                                                 className={cn(
                                                     'size-2.5 rounded-full transition-colors',
-                                                    index < presses ? 'bg-tangerine' : 'bg-cream/20'
+                                                    index < presses ? 'bg-primary' : 'bg-background/20'
                                                 )}
                                             />
                                         ))}
                                     </div>
-                                    <p className="text-2xs text-cream/45">
+                                    <p className="text-2xs text-background/45">
                                         Press LOCK 3× to unlock
                                     </p>
                                 </div>
@@ -430,13 +430,13 @@ const ControlBox = ({ className }: ControlBoxProps) => {
                         ) : booting ? (
                             <div data-screen-panel className="grid min-h-48 place-items-center">
                                 <div className="flex flex-col items-center gap-3 text-center">
-                                    <span data-boot-mark className="inline-flex text-honey">
+                                    <span data-boot-mark className="inline-flex text-accent">
                                         <DogMark className="size-14" />
                                     </span>
-                                    <p className="font-display text-2xl tracking-wide text-honey text-glow-honey">
+                                    <p className="font-display text-2xl tracking-wide text-accent text-glow-honey">
                                         WOOF! HI BUDDY!
                                     </p>
-                                    <p className="text-2xs font-semibold tracking-widest text-cream/50">
+                                    <p className="text-2xs font-semibold tracking-widest text-background/50">
                                         SYSTEM READY · LET&apos;S PLAY
                                     </p>
                                 </div>
@@ -444,16 +444,16 @@ const ControlBox = ({ className }: ControlBoxProps) => {
                         ) : (
                             <div data-screen-panel className="flex gap-4 sm:gap-6">
                                 {/* Dog logo tile */}
-                                <div className="shrink-0 self-start rounded-xl border border-honey/40 bg-honey/10 p-2.5 text-honey sm:p-3">
+                                <div className="shrink-0 self-start rounded-xl border border-accent/40 bg-accent/10 p-2.5 text-accent sm:p-3">
                                     <DogMark className="size-12 sm:size-16" />
                                 </div>
 
                                 <div className="min-w-0 flex-1">
                                     <div className="flex items-center justify-between gap-2">
-                                        <span className="font-display text-lg tracking-wide text-cream text-glow-cream sm:text-2xl">
+                                        <span className="font-display text-lg tracking-wide text-background text-glow-cream sm:text-2xl">
                                             TUG MODE
                                         </span>
-                                        <span className="flex items-center gap-2 text-honey">
+                                        <span className="flex items-center gap-2 text-accent">
                                             <SignalBars level={speed.level} />
                                             <b className="text-xs font-bold tabular-nums text-glow-honey sm:text-sm">
                                                 LEVEL {speed.level}
@@ -469,31 +469,31 @@ const ControlBox = ({ className }: ControlBoxProps) => {
                                                     key={index}
                                                     data-eq-bar
                                                     style={{ height: `${height}%` }}
-                                                    className="w-2.5 origin-bottom rounded-t-xs bg-honey/90 sm:w-4"
+                                                    className="w-2.5 origin-bottom rounded-t-xs bg-accent/90 sm:w-4"
                                                 />
                                             ))}
                                         </div>
                                         <div className="space-y-2 text-right">
-                                            <div className="flex items-center justify-between gap-2 text-cream/90">
+                                            <div className="flex items-center justify-between gap-2 text-background/90">
                                                 <span className="text-xs font-bold tabular-nums sm:text-sm">
                                                     {timerLabel === 'AUTO' ? 'AUTO-DAY' : timerLabel}
                                                 </span>
-                                                <HugeiconsIcon icon={Timer01Icon} size={15} className="text-honey" />
+                                                <HugeiconsIcon icon={Timer01Icon} size={15} className="text-accent" />
                                             </div>
-                                            <div className="flex items-center justify-between gap-2 text-cream/90">
+                                            <div className="flex items-center justify-between gap-2 text-background/90">
                                                 <span className="text-xs font-bold sm:text-sm">
                                                     {timerLabel === 'AUTO' ? 'AUTO CYCLE' : 'CYCLE'}
                                                 </span>
-                                                <HugeiconsIcon icon={Infinity01Icon} size={15} className="text-honey" />
+                                                <HugeiconsIcon icon={Infinity01Icon} size={15} className="text-accent" />
                                             </div>
                                         </div>
                                     </div>
 
-                                    <div className="mt-5 flex items-center justify-between border-t border-cream/10 pt-3 text-2xs font-bold tracking-wider">
-                                        <span className={springOn ? 'text-honey text-glow-honey' : 'text-cream/40'}>
+                                    <div className="mt-5 flex items-center justify-between border-t border-background/10 pt-3 text-2xs font-bold tracking-wider">
+                                        <span className={springOn ? 'text-accent text-glow-honey' : 'text-background/40'}>
                                             SPRING {springOn ? 'ON' : 'OFF'}
                                         </span>
-                                        <span className="flex items-center gap-1.5 text-cream/50">
+                                        <span className="flex items-center gap-1.5 text-background/50">
                                             <HugeiconsIcon icon={BatteryFullIcon} size={18} />
                                             87%
                                         </span>
@@ -511,7 +511,7 @@ const ControlBox = ({ className }: ControlBoxProps) => {
                                 aria-live="polite"
                                 className="pointer-events-none absolute inset-0 z-10 grid place-items-center rounded-2xl bg-black/85 px-4 text-center"
                             >
-                                <span className="font-display text-xl tracking-wide text-honey text-glow-honey sm:text-2xl">
+                                <span className="font-display text-xl tracking-wide text-accent text-glow-honey sm:text-2xl">
                                     {flash.msg}
                                 </span>
                             </div>
@@ -546,9 +546,9 @@ const ControlBox = ({ className }: ControlBoxProps) => {
                                                 aria-label={`${INFO[button.id].title} button`}
                                                 onClick={() => handlePress(button.id)}
                                                 className={cn(
-                                                    'grid size-11 cursor-pointer place-items-center rounded-md border border-cream/10 bg-graphite-deep text-cream/85 shadow-key transition-colors duration-150 hover:bg-transparent hover:text-honey sm:size-12',
-                                                    highlighted && 'text-honey ring-2 ring-tangerine/70',
-                                                    button.id === 'lock' && locked && 'ring-honey/80',
+                                                    'grid size-11 cursor-pointer place-items-center rounded-md border border-background/10 bg-graphite-deep text-background/85 shadow-key transition-colors duration-150 hover:bg-transparent hover:text-accent sm:size-12',
+                                                    highlighted && 'text-accent ring-2 ring-primary/70',
+                                                    button.id === 'lock' && locked && 'ring-accent/80',
                                                     dimmed && 'opacity-50'
                                                 )}
                                             >
@@ -560,11 +560,11 @@ const ControlBox = ({ className }: ControlBoxProps) => {
                                     </TooltipTrigger>
                                     <TooltipContent side="top" sideOffset={10}>
                                         <span className="flex flex-col gap-1.5 text-left">
-                                            <span className="flex items-center gap-2 text-sm font-bold tracking-wide text-honey">
+                                            <span className="flex items-center gap-2 text-sm font-bold tracking-wide text-accent">
                                                 <HugeiconsIcon icon={button.icon} size={14} strokeWidth={2.1} />
                                                 {INFO[button.id].title}
                                             </span>
-                                            <span className="text-xs font-normal leading-relaxed text-cream/75">
+                                            <span className="text-xs font-normal leading-relaxed text-background/75">
                                                 {INFO[button.id].desc}
                                             </span>
                                         </span>
