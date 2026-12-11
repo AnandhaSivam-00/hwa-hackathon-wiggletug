@@ -1,6 +1,33 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { StrengthId, RopeId } from "./types";
+import { BASE_PRICE, STRENGTH_OPTIONS, ROPE_OPTIONS } from "@/data/product";
+import z from "zod";
+import { BILLING_COUNTRY, BILLING_STATES } from "@/data/checkout";
 
 export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
+    return twMerge(clsx(inputs));
 }
+
+/** Formats a rupee amount for the storefront. */
+export const formatPrice = (value: number) => `₹${value.toLocaleString("en-IN")}`;
+
+/**
+ * Price of the configured core unit before add-ons.
+ * @param strength Selected tugger tier
+ * @param rope Selected rope length
+ * @returns Core price in rupees
+ */
+export function corePrice(strength: StrengthId, rope: RopeId): number {
+    return (
+        BASE_PRICE +
+        (STRENGTH_OPTIONS.find((s) => s.id === strength)?.delta ?? 0) +
+        (ROPE_OPTIONS.find((r) => r.id === rope)?.delta ?? 0)
+    );
+}
+
+export const strengthName = (id: StrengthId) =>
+    STRENGTH_OPTIONS.find((s) => s.id === id)?.name ?? id;
+export const ropeName = (id: RopeId) =>
+    ROPE_OPTIONS.find((r) => r.id === id)?.name ?? id;
+// export const addonById = (id: AddonId) => ADDONS.find((a) => a.id === id)!;
