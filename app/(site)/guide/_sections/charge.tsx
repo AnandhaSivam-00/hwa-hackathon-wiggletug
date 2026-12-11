@@ -11,7 +11,7 @@ const Charge = () => {
             title="Give it a little charge."
             intro="A full battery keeps the fun on schedule, even when you&apos;re away from home."
             introClassName="mt-4 max-w-xl leading-7 text-muted-foreground"
-            image="/images/setup/usb-insert.png"
+            image="/images/setup/usb-insert.webp"
             imageAlt="USB-C cable being connected to the port on the WiggleTug base"
             imageLabel="Power up"
             priority
