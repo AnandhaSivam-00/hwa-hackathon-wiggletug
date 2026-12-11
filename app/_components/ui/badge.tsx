@@ -8,13 +8,13 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-tangerine text-white",
-        honey: "bg-honey/30 text-forest",
-        olive: "bg-olive/12 text-olive",
-        outline: "border border-sand bg-white text-forest-soft",
-        forest: "bg-forest text-cream",
-        cream: "bg-cream-deep text-forest-soft",
-        destructive: "bg-terracotta/10 text-terracotta",
+        default: "bg-primary text-primary-foreground",
+        honey: "bg-accent/30 text-accent-foreground",
+        olive: "bg-ring/12 text-ring",
+        outline: "border border-border bg-card text-muted-foreground",
+        forest: "bg-foreground text-background",
+        cream: "bg-accent-soft text-muted-foreground",
+        destructive: "bg-destructive/10 text-destructive",
       },
     },
     defaultVariants: { variant: "default" },

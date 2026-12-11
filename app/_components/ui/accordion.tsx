@@ -17,7 +17,7 @@ function AccordionItem({
     return (
         <AccordionPrimitive.Item
             data-slot="accordion-item"
-            className={cn("border-b border-sand last:border-b-0", className)}
+            className={cn("border-b border-border last:border-b-0", className)}
             {...props}
         />
     );
@@ -33,7 +33,7 @@ function AccordionTrigger({
             <AccordionPrimitive.Trigger
                 data-slot="accordion-trigger"
                 className={cn(
-                    "flex flex-1 items-center justify-between gap-4 py-5 text-left text-[15px] font-semibold text-forest transition-colors outline-none hover:text-olive focus-visible:ring-2 focus-visible:ring-olive/50 rounded-md cursor-pointer [&[data-state=open]>svg]:rotate-180",
+                    "flex flex-1 items-center justify-between gap-4 py-5 text-left text-[15px] font-semibold text-foreground transition-colors outline-none hover:text-ring focus-visible:ring-2 focus-visible:ring-ring/50 rounded-md cursor-pointer [&[data-state=open]>svg]:rotate-180",
                     className
                 )}
                 {...props}

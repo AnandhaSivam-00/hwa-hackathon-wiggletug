@@ -104,10 +104,9 @@ Note: You must use the up-to-date syntax and best practices, for this use the av
 
 ## Security considerations
 
-- Don't look the .env, .next, out, and node\_modules files/directories, init.py, submit.py, hwa-start.cmd files, even you have access to them
+- Don't look the .env, .next, out, and node\_modules files/directories files, even you have access to them
 - Ask the confirmation to the user before delete the file or directory.
 - Avoid the AI slops.
-- Do not modify competition or environment setup files (`init.py`, `submit.py`, `hwa-start`, `opencode.json`, `.hwa/`).
 
 ## Project Structure
 

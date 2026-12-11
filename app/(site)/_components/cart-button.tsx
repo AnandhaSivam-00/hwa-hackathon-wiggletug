@@ -18,7 +18,7 @@ const CartButton = () => {
 
     return (
         <CartDrawer>
-            <Button type="button" size="default" variant="secondary" className="p-2 sm:px-4 sm:py-2 hover:bg-cream-deep relative">
+            <Button type="button" size="default" variant="secondary" className="p-2 sm:px-4 sm:py-2 hover:bg-accent-soft relative">
                 <HugeiconsIcon
                     icon={ShoppingBag01Icon}
                     size={18}

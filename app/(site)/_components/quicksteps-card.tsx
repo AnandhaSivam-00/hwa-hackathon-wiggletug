@@ -26,7 +26,7 @@ const QuickStepsCard = ({
     const { handleScroll } = useScroll();
 
     return (
-        <aside className={`rounded-lg border border-sand bg-white/70 p-6 shadow-soft sm:p-8 ${className ? className : ""}`}>
+        <aside className={`rounded-lg border border-border bg-card/70 p-6 shadow-soft sm:p-8 ${className ? className : ""}`}>
             <p className="text-xs font-bold uppercase tracking-widest text-caramel">{cardTitle}</p>
             {infoComponent && (
                 infoComponent
@@ -37,13 +37,13 @@ const QuickStepsCard = ({
                         <li key={step.number}>
                             <Button
                                 variant="ghost"
-                                className="group flex min-h-14 w-full! items-center gap-3 rounded-md border border-sand/80 bg-cream/70 px-3 py-3 transition-colors hover:border-olive/40 hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive"
+                                className="group flex min-h-14 w-full! items-center gap-3 rounded-md border border-border/80 bg-background/70 px-3 py-3 transition-colors hover:border-ring/40 hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                                 onClick={(e) => handleScroll(e, step.href)}
                             >
-                                <span className="font-display text-xl text-tangerine">
+                                <span className="font-display text-xl text-primary">
                                     {step.number}
                                 </span>
-                                <span className="text-sm font-semibold text-forest">
+                                <span className="text-sm font-semibold text-foreground">
                                     {step.label}
                                 </span>
                             </Button>
@@ -53,7 +53,7 @@ const QuickStepsCard = ({
             </nav>
             {footerNote && (
                 <p 
-                    className="mt-5 border-t border-sand pt-4 text-sm leading-6 text-forest-soft"
+                    className="mt-5 border-t border-border pt-4 text-sm leading-6 text-muted-foreground"
                     dangerouslySetInnerHTML={{ __html: sanitizeHtml(footerNote, {
                         allowedTags: ["br", "strong", "b", "div", "i"]
                     }) }}
