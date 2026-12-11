@@ -66,19 +66,19 @@ export const LOCK_STATES = [
         state: "Locked",
         indicator: "Solid white closed padlock icon",
         response: "All five buttons are disabled; accidental paw presses are ignored.",
-        className: "text-tangerine",
+        className: "text-primary",
     },
     {
         state: "Unlocking",
         indicator: "Padlock icon + 1, 2, then 3 white dots",
         response: "Tracks continuous presses on the Lock button in real time.",
-        className: "text-honey",
+        className: "text-accent",
     },
     {
         state: "Unlocked",
         indicator: "Open padlock icon + active mode icons",
         response: "All five buttons respond immediately for normal control and adjustments.",
-        className: "text-olive",
+        className: "text-ring",
     },
     {
         state: "Charging",

@@ -5,23 +5,23 @@ import { Slot } from "radix-ui"
 
 
 const buttonVariants = cva(
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-[15px] font-bold transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-cream disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] [&_svg]:pointer-events-none [&_svg]:shrink-0 cursor-pointer",
+    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-[15px] font-bold transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] [&_svg]:pointer-events-none [&_svg]:shrink-0 cursor-pointer",
     {
         variants: {
             variant: {
                 default:
-                    "bg-tangerine text-white shadow-soft hover:bg-tangerine-deep hover:shadow-glow",
+                    "bg-primary text-primary-foreground shadow-soft hover:bg-tangerine-deep hover:shadow-glow",
                 secondary:
-                    "bg-white text-forest border border-sand shadow-soft hover:bg-cream hover:-translate-y-px",
+                    "bg-card text-foreground border border-border shadow-soft hover:bg-background hover:-translate-y-px",
                 outline:
-                    "border-[1.5px] border-olive bg-transparent text-forest hover:bg-cream",
+                    "border-[1.5px] border-ring bg-transparent text-foreground hover:bg-background",
                 caramel:
                     "border-[1.5px] border-caramel bg-transparent text-caramel hover:bg-caramel/10",
-                ghost: "text-forest hover:bg-forest/5",
+                ghost: "text-foreground hover:bg-foreground/5",
                 link: "text-caramel underline-offset-4 hover:underline rounded-md",
-                forest: "bg-forest text-cream hover:bg-forest/90",
+                forest: "bg-foreground text-background hover:bg-foreground/90",
                 destructive:
-                    "bg-terracotta text-white hover:bg-terracotta/90 shadow-soft",
+                    "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-soft",
             },
             size: {
                 default: "h-11 px-7",

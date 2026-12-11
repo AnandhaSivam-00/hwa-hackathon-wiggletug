@@ -65,7 +65,7 @@ const CartDrawer = ({ children }: { children: ReactNode }) => {
                             icon={Cancel01Icon} 
                             size={40} 
                             strokeWidth={1.5}
-                            className="hover:bg-sand p-2 rounded-sm" 
+                            className="hover:bg-secondary p-2 rounded-sm" 
                         />
                     </DrawerClose>
                     <DrawerHeader>
@@ -110,9 +110,9 @@ const CartDrawer = ({ children }: { children: ReactNode }) => {
                                         icon={ShoppingCartRemove01Icon} 
                                         size={40}
                                         strokeWidth={1.80}
-                                        className='text-forest-soft'
+                                        className='text-muted-foreground'
                                     />
-                                    <p className="text-sm font-medium text-forest-soft">
+                                    <p className="text-sm font-medium text-muted-foreground">
                                         Your cart is empty. Add a WiggleTug or an attachment to get started.
                                     </p>
                                 </div>

@@ -65,7 +65,7 @@ export default function BasisTheoryElementsProvider({ apiKey, children }: BasisT
             apiKey={apiKey}
             options={elementOptions}
             errorFallback={
-                <p role="alert" className="rounded-md bg-terracotta/10 px-4 py-3 text-xxx-small font-medium text-terracotta">
+                <p role="alert" className="rounded-md bg-destructive/10 px-4 py-3 text-xxx-small font-medium text-destructive">
                     The secure payment form could not load. Please refresh the page and try again.
                 </p>
             }

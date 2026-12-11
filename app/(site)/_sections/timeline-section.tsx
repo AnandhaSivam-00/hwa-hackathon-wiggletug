@@ -247,7 +247,7 @@ const TimelineSection = () => {
         <section
             id="day"
             ref={sectionRef}
-            className="relative isolate w-full overflow-hidden bg-cream-deep py-20 sm:py-24 lg:py-28 scrollbar-none"
+            className="relative isolate w-full overflow-hidden bg-accent-soft py-20 sm:py-24 lg:py-28 scrollbar-none"
         >
             <div
                 data-tl-panel
@@ -257,8 +257,8 @@ const TimelineSection = () => {
                     data-tl-active-label
                     className="text-center w-50 mx-auto"
                 >
-                    <p className="font-display text-lg leading-tight text-forest">{step.title}</p>
-                    <p className="mt-0.5 text-2xs font-semibold tabular-nums text-forest-soft">{step.time}</p>
+                    <p className="font-display text-lg leading-tight text-foreground">{step.title}</p>
+                    <p className="mt-0.5 text-2xs font-semibold tabular-nums text-muted-foreground">{step.time}</p>
                 </div>
 
                 {/* Horizontal milestone rail with the active label floating above it */}
@@ -270,11 +270,11 @@ const TimelineSection = () => {
                         className="relative h-full"
                         style={{ width: "200%" }}
                     >
-                        <div className="absolute inset-x-0 top-2 h-0.5 rounded-full bg-sand" />
+                        <div className="absolute inset-x-0 top-2 h-0.5 rounded-full bg-border" />
                         <div
                             data-tl-progress
                             ref={progressRef}
-                            className="absolute left-1/4 top-2 h-0.5 w-1/2 origin-left rounded-full bg-olive"
+                            className="absolute left-1/4 top-2 h-0.5 w-1/2 origin-left rounded-full bg-ring"
                         />
                         {TIMELINE.map((milestone, index) => {
                             const isActive = index === active;
@@ -288,13 +288,13 @@ const TimelineSection = () => {
                                     onClick={() => selectMilestone(index)}
                                     style={{ left: positionOf(index, TIMELINE.length) }}
                                     className={cn(
-                                        "absolute inset-0 z-10 grid size-4 place-items-center rounded-full border-2 transition-colors hover:border-tangerine focus-visible:ring-2 focus-visible:ring-tangerine focus-visible:ring-offset-2 focus-visible:ring-offset-cream-deep",
-                                        isActive ? "border-tangerine bg-tangerine shadow-glow" : "border-olive bg-cream"
+                                        "absolute inset-0 z-10 grid size-4 place-items-center rounded-full border-2 transition-colors hover:border-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-cream-deep",
+                                        isActive ? "border-primary bg-primary shadow-glow" : "border-ring bg-background"
                                     )}
                                 >
                                     <span
                                         data-tl-node-dot
-                                        className={cn("size-1.5 rounded-full bg-cream", !isActive && "opacity-0")}
+                                        className={cn("size-1.5 rounded-full bg-background", !isActive && "opacity-0")}
                                     />
                                 </button>
                             );
@@ -304,7 +304,7 @@ const TimelineSection = () => {
 
                 <div className="grid grid-cols-12 gap-10 lg:items-center max-lg:container-title">
                     <div className="h-full col-span-12 md:col-span-6 lg:container-title flex items-end">
-                        <h2 className="mt-3">What Your <span className="text-tangerine">Dog&apos;s Day</span> Looks Like While You Work</h2>
+                        <h2 className="mt-3">What Your <span className="text-primary">Dog&apos;s Day</span> Looks Like While You Work</h2>
                     </div>
 
                     <div className="hidden lg:block md:col-span-1"></div>
@@ -312,18 +312,18 @@ const TimelineSection = () => {
                     <div className="col-span-12 md:col-span-5">
                         <div data-tl-detail>
                             <div data-tl-detail-item className="flex items-center gap-2">
-                                <span data-tl-current-icon className="grid size-7 place-items-center rounded-sm bg-honey/25 text-caramel">
+                                <span data-tl-current-icon className="grid size-7 place-items-center rounded-sm bg-accent/25 text-caramel">
                                     <HugeiconsIcon icon={Icon} size={16} strokeWidth={2} />
                                 </span>
                                 <span className="text-label text-caramel">0{active + 1} / 0{TIMELINE.length}</span>
                             </div>
-                            <h3 data-tl-detail-item className="mt-4 font-display text-heading text-forest">{step.title}</h3>
-                            <p data-tl-detail-item className="mt-3 max-w-lg text-xx-small text-forest-soft">{step.desc}</p>
+                            <h3 data-tl-detail-item className="mt-4 font-display text-heading text-foreground">{step.title}</h3>
+                            <p data-tl-detail-item className="mt-3 max-w-lg text-xx-small text-muted-foreground">{step.desc}</p>
                             <Link
                                 data-tl-detail-item
                                 href="#how-it-works"
                                 onClick={(event) => handleScroll(event, "#how-it-works")}
-                                className="mt-6 inline-flex items-center gap-2 whitespace-nowrap font-semibold text-olive group"
+                                className="mt-6 inline-flex items-center gap-2 whitespace-nowrap font-semibold text-ring group"
                             >
                                 See How It Works
                                 <HugeiconsIcon icon={ArrowRight01Icon} size={16} strokeWidth={2.2} className="group-hover:ms-1 transition-all duration-500 ease-in-out" />

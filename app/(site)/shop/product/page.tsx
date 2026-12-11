@@ -32,14 +32,14 @@ const ProductPage = () => {
             <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div className="flex flex-col gap-3">
                     <h1>All Products</h1>
-                    <p className="max-w-xl text-base leading-relaxed text-forest-soft sm:text-lg">
+                    <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
                         Everyday enrichment, built around real dog instincts. Explore the core toy and
                         the add-ons that keep play fresh.
                     </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
-                    <span className="rounded-sm border border-sand bg-card px-4 py-2 text-sm font-medium text-forest shadow-soft">
+                    <span className="rounded-sm border border-border bg-card px-4 py-2 text-sm font-medium text-foreground shadow-soft">
                         {PRODUCTS.length} products
                     </span>
                 </div>
