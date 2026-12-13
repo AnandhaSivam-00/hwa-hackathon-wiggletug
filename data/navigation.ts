@@ -31,7 +31,7 @@ export const SUPPORT_LINKS = [
 /** Footer social destinations. */
 export const SOCIAL_LINKS = [
     { id: "facebook", label: "Facebook", href: "#facebook-link", icon: Facebook02Icon },
-    { id: "insta", label: "Instagran", href: "#instagram-link", icon: InstagramIcon },
+    { id: "insta", label: "Instagram", href: "#instagram-link", icon: InstagramIcon },
     { id: "x", label: "X", href: "#twitter-link", icon: NewTwitterIcon },
     { id: "youtube", label: "YouTube", href: "#youtube-link", icon: YoutubeIcon },
 ] as const;

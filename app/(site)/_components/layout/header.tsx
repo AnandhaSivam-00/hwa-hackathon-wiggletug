@@ -87,22 +87,19 @@ const Header = () => {
             className="fixed inset-x-0 top-0 z-50 will-change-transform"
         >
             <div className="container-hd pt-3 sm:pt-4">
-                <div className="grid grid-cols-[1fr_auto_1fr] rounded-md items-center gap-1.5 px-2.5 py-2 sm:gap-3 sm:px-4 sm:py-2.5 bg-card/50 shadow-soft backdrop-blur-md border border-border/50">
+                <div className="grid grid-cols-[1fr_auto_1fr] rounded-md items-center gap-1.5 px-2.5 py-2 sm:gap-3 sm:px-4 sm:py-2.5 bg-background/80 shadow-soft backdrop-blur-md border border-border/50">
                     <Link
                         href="/"
                         aria-label="WiggleTug home"
-                        className="flex min-w-0 items-center gap-2 justify-self-start rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background bg-primary-foreground px-2 py-1"
+                        className="flex min-w-0 items-center gap-2 justify-self-start rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                     >
                         <Image
-                            src="/wiggle-tug-icon.png"
+                            src="/happy-dogs-logo-text.svg"
                             alt=""
-                            width={36}
-                            height={36}
-                            className="size-8 shrink-0 sm:size-9"
+                            width={50}
+                            height={50}
+                            className="w-30 h-10 shrink-0"
                         />
-                        <span className="max-[380px]:hidden font-display text-base leading-none text-foreground sm:text-xl">
-                            WiggleTug
-                        </span>
                     </Link>
 
                     <nav aria-label="Primary" className="justify-self-center">

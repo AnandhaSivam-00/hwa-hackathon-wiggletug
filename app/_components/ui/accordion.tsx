@@ -43,7 +43,7 @@ function AccordionTrigger({
                     icon={ChevronDown}
                     size={18}
                     strokeWidth={2}
-                    className="shrink-0 text-caramel transition-transform duration-300"
+                    className="shrink-0 text-brand-500 transition-transform duration-300"
                 />
             </AccordionPrimitive.Trigger>
         </AccordionPrimitive.Header>

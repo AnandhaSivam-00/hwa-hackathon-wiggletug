@@ -82,7 +82,7 @@ const Secure = () => {
             <div className="mt-10">
                 <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4">
                     <div>
-                        <p className="text-xs font-bold uppercase tracking-widest text-caramel">
+                        <p className="text-xs font-bold uppercase tracking-widest text-brand-500">
                             Know your surface
                         </p>
                         <h3 className="mt-1 font-display text-2xl text-foreground">

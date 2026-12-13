@@ -27,7 +27,7 @@ const QuickStepsCard = ({
 
     return (
         <aside className={`rounded-lg border border-border bg-card/70 p-6 shadow-soft sm:p-8 ${className ? className : ""}`}>
-            <p className="text-xs font-bold uppercase tracking-widest text-caramel">{cardTitle}</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-brand-500">{cardTitle}</p>
             {infoComponent && (
                 infoComponent
             )}

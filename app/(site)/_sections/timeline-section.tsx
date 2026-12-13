@@ -312,10 +312,10 @@ const TimelineSection = () => {
                     <div className="col-span-12 md:col-span-5">
                         <div data-tl-detail>
                             <div data-tl-detail-item className="flex items-center gap-2">
-                                <span data-tl-current-icon className="grid size-7 place-items-center rounded-sm bg-accent/25 text-caramel">
+                                <span data-tl-current-icon className="grid size-7 place-items-center rounded-sm bg-accent/25 text-brand-500">
                                     <HugeiconsIcon icon={Icon} size={16} strokeWidth={2} />
                                 </span>
-                                <span className="text-label text-caramel">0{active + 1} / 0{TIMELINE.length}</span>
+                                <span className="text-label text-brand-500">0{active + 1} / 0{TIMELINE.length}</span>
                             </div>
                             <h3 data-tl-detail-item className="mt-4 font-display text-heading text-foreground">{step.title}</h3>
                             <p data-tl-detail-item className="mt-3 max-w-lg text-xx-small text-muted-foreground">{step.desc}</p>
