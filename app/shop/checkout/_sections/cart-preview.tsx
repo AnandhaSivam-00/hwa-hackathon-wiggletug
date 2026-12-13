@@ -14,30 +14,13 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { Button } from '@/app/_components/ui/button'
 import { Input } from '@/app/_components/ui/input'
 import { Separator } from '@/app/_components/ui/separator'
-import { PROMO_CODES, formatPrice } from '@/data/product'
+
 import { useAppSelector } from '@/lib/hooks/store-hooks'
-import { cn } from '@/lib/utils'
 
 import PreviewCard from '../_components/preview-card'
-
-/** GST applied on the discounted order value. */
-const GST_RATE = 0.18
-
-type PromoStatus = 'idle' | 'applied' | 'invalid'
-
-interface PromoState {
-    code: string | null
-    rate: number
-    status: PromoStatus
-    message: string
-}
-
-const EMPTY_PROMO: PromoState = {
-    code: null,
-    rate: 0,
-    status: 'idle',
-    message: '',
-}
+import { cn, formatPrice } from '@/lib/utils'
+import { emptyPromoState, PromoState } from '@/lib/types'
+import { PROMO_CODES } from '@/data/checkout'
 
 /**
  * Validates the submitted discount code against the storefront promo table.
@@ -45,14 +28,14 @@ const EMPTY_PROMO: PromoState = {
  */
 const applyPromoCode = (_previous: PromoState, formData: FormData): PromoState => {
     if(formData.get('remove') === 'true') {
-        return EMPTY_PROMO
+        return emptyPromoState
     }
 
     const code = String(formData.get('code') ?? '').trim().toUpperCase()
 
     if(!code) {
         return {
-            ...EMPTY_PROMO,
+            ...emptyPromoState,
             status: 'invalid',
             message: 'Enter a code to apply.',
         }
@@ -62,7 +45,7 @@ const applyPromoCode = (_previous: PromoState, formData: FormData): PromoState =
 
     if(!rate) {
         return {
-            ...EMPTY_PROMO,
+            ...emptyPromoState,
             status: 'invalid',
             message: 'That code is not valid. Try GOODBOY10.',
         }
@@ -86,13 +69,15 @@ interface CartPreviewProps {
  */
 const CartPreview = ({ className }: CartPreviewProps) => {
     const cartItems = useAppSelector((state) => state.cart)
-    const [promo, applyPromo, isApplying] = useActionState(applyPromoCode, EMPTY_PROMO)
+    const [promo, applyPromo, isApplying] = useActionState(applyPromoCode, emptyPromoState)
 
     const { itemCount, subtotal, discount, taxes, total } = useMemo(() => {
         const itemCount = cartItems.reduce((count, item) => count + item.itemCount, 0)
         const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.itemCount, 0)
         const discount = Math.round(subtotal * promo.rate)
-        const taxes = Math.round((subtotal - discount) * GST_RATE)
+
+        /** GST applied on the discounted order value. */
+        const taxes = Math.round((subtotal - discount) * 0.18)
 
         return {
             itemCount,
@@ -107,11 +92,12 @@ const CartPreview = ({ className }: CartPreviewProps) => {
 
     return (
         <section
+            id="cart-preview"
             aria-labelledby="cart-preview-title"
             className={cn('w-full lg:sticky lg:top-24', className)}
         >
             <div className="overflow-hidden">
-                <div className="px-5 py-3 sm:px-6 max-h-85 overflow-y-auto scroll-fade scrollbar-thin">
+                <div className="px-5 py-3 sm:px-1 lg:px-6 max-h-85 overflow-y-auto scroll-fade scrollbar-thin">
                     {hasItems ? (
                         <ul aria-label="Items in your order" className="flex flex-col gap-1">
                             {cartItems.map((item) => (
@@ -120,7 +106,7 @@ const CartPreview = ({ className }: CartPreviewProps) => {
                         </ul>
                     ) : (
                         <div className="flex flex-col items-center gap-4 py-10 text-center">
-                            <span className="grid size-12 place-items-center rounded-full bg-cream-deep text-forest-soft">
+                            <span className="grid size-12 place-items-center rounded-full bg-accent-soft text-muted-foreground">
                                 <HugeiconsIcon
                                     icon={PawPrintIcon}
                                     size={22}
@@ -129,10 +115,10 @@ const CartPreview = ({ className }: CartPreviewProps) => {
                                 />
                             </span>
                             <div className="max-w-xs">
-                                <p className="font-display text-lg leading-tight text-forest">
+                                <p className="font-display text-lg leading-tight text-foreground">
                                     Your cart is feeling light
                                 </p>
-                                <p className="mt-1.5 text-sm leading-6 text-forest-soft">
+                                <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
                                     Add the WiggleTug or an attachment to see your order summary.
                                 </p>
                             </div>
@@ -155,21 +141,21 @@ const CartPreview = ({ className }: CartPreviewProps) => {
                     <>
                         <Separator />
 
-                        <div className="px-5 py-4 sm:px-6 sticky bottom-0">
+                        <div className="px-5 py-3 sm:px-1 lg:px-6 sticky bottom-0">
                             {promo.status === 'applied' && promo.code ? (
-                                <div className="flex items-center justify-between gap-3 rounded-xl border border-olive/30 bg-olive/10 px-3 py-2">
+                                <div className="flex items-center justify-between gap-3 rounded-xl border border-ring/30 bg-ring/10 px-3 py-2">
                                     <div className="flex min-w-0 items-center gap-2">
                                         <HugeiconsIcon
                                             icon={Tick02Icon}
                                             size={16}
                                             strokeWidth={2.2}
                                             aria-hidden={true}
-                                            className="shrink-0 text-olive"
+                                            className="shrink-0 text-ring"
                                         />
-                                        <span className="truncate text-sm font-semibold text-olive">
+                                        <span className="truncate text-sm font-semibold text-ring">
                                             {promo.code}
                                         </span>
-                                        <span className="shrink-0 text-xs text-forest-soft">
+                                        <span className="shrink-0 text-xs text-muted-foreground">
                                             {Math.round(promo.rate * 100)}% off
                                         </span>
                                     </div>
@@ -180,7 +166,7 @@ const CartPreview = ({ className }: CartPreviewProps) => {
                                             variant="ghost"
                                             size="iconSm"
                                             aria-label={`Remove discount code ${promo.code}`}
-                                            className="text-forest-soft hover:text-terracotta"
+                                            className="text-muted-foreground hover:text-destructive"
                                         >
                                             <HugeiconsIcon
                                                 icon={Cancel01Icon}
@@ -203,7 +189,7 @@ const CartPreview = ({ className }: CartPreviewProps) => {
                                                 size={18}
                                                 strokeWidth={1.8}
                                                 aria-hidden={true}
-                                                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-forest-soft/70"
+                                                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground/70"
                                             />
                                             <Input
                                                 id="discount-code"
@@ -224,7 +210,7 @@ const CartPreview = ({ className }: CartPreviewProps) => {
                                             <p
                                                 id="discount-code-error"
                                                 role="status"
-                                                className="mt-1.5 text-xs font-medium text-terracotta"
+                                                className="mt-1.5 text-xs font-medium text-destructive"
                                             >
                                                 {promo.message}
                                             </p>
@@ -244,47 +230,47 @@ const CartPreview = ({ className }: CartPreviewProps) => {
 
                         <Separator />
 
-                        <dl className="flex flex-col gap-3 px-5 py-4 text-sm sm:px-6">
+                        <dl className="flex flex-col gap-3 text-sm px-5 py-3 sm:px-1 lg:px-6">
                             <div className="flex items-center justify-between gap-4">
-                                <dt className="text-forest-soft">Subtotal</dt>
-                                <dd className="font-medium tabular-nums text-forest">
+                                <dt className="text-muted-foreground">Subtotal</dt>
+                                <dd className="font-medium tabular-nums text-foreground">
                                     {formatPrice(subtotal)}
                                 </dd>
                             </div>
 
                             {discount > 0 && (
                                 <div className="flex items-center justify-between gap-4">
-                                    <dt className="text-olive">Discount</dt>
-                                    <dd className="font-medium tabular-nums text-olive">
+                                    <dt className="text-ring">Discount</dt>
+                                    <dd className="font-medium tabular-nums text-ring">
                                         -{formatPrice(discount)}
                                     </dd>
                                 </div>
                             )}
 
                             <div className="flex items-center justify-between gap-4">
-                                <dt className="flex items-center gap-2 text-forest-soft">
+                                <dt className="flex items-center gap-2 text-muted-foreground">
                                     Shipping
-                                    <span className="rounded-sm bg-cream-deep px-1.5 py-0.5 text-2xs font-semibold uppercase tracking-wide text-forest-soft">
+                                    <span className="rounded-sm bg-accent-soft px-1.5 py-0.5 text-2xs font-semibold uppercase tracking-wide text-muted-foreground">
                                         Standard
                                     </span>
                                 </dt>
-                                <dd className="font-semibold text-olive">Free</dd>
+                                <dd className="font-semibold text-ring">Free</dd>
                             </div>
 
                             <div className="flex items-center justify-between gap-4">
-                                <dt className="text-forest-soft">GST (18%)</dt>
-                                <dd className="font-medium tabular-nums text-forest">
+                                <dt className="text-muted-foreground">GST (18%)</dt>
+                                <dd className="font-medium tabular-nums text-foreground">
                                     {formatPrice(taxes)}
                                 </dd>
                             </div>
                         </dl>
 
-                        <div className="flex items-end justify-between gap-4 border-t border-sand bg-cream-deep/60 px-5 py-4 sm:px-6">
+                        <div className="flex items-end justify-between gap-4 border-t border-border bg-secondary/40 px-5 py-3 sm:px-1 lg:px-6">
                             <div>
-                                <p className="text-label text-forest-soft">Total</p>
-                                <p className="mt-1 text-xs text-forest-soft">Incl. all taxes</p>
+                                <p className="text-label text-muted-foreground">Total</p>
+                                <p className="mt-1 text-xs text-muted-foreground">Incl. all taxes</p>
                             </div>
-                            <p className="text-2xl font-bold tabular-nums leading-none text-forest sm:text-3xl">
+                            <p className="text-2xl font-bold tabular-nums leading-none text-foreground sm:text-3xl">
                                 {formatPrice(total)}
                             </p>
                         </div>
