@@ -44,7 +44,7 @@ const WhySection = () => {
                             className={`group bg-card p-5 rounded-lg transition-all shadow-[0_8px_24px_rgba(40,54,24,0.06)] hover:shadow-[0_12px_32px_rgba(40,54,24,0.10)] ${index === 2 ? "sm:col-span-2 lg:col-span-1 flex flex-col sm:flex-row lg:flex-col justify-between" : "flex flex-col justify-between"}`}
                         >
                             <div>
-                                <span className="grid size-12 place-items-center rounded-md bg-accent/25 text-caramel group-hover:scale-105 transition-transform">
+                                <span className="grid size-12 place-items-center rounded-md bg-accent/25 text-brand-500 group-hover:scale-105 transition-transform">
                                     <HugeiconsIcon
                                         icon={ICONS[card.icon]}
                                         size={24}

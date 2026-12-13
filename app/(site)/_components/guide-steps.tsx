@@ -93,7 +93,7 @@ const GuideSteps = ({
                 </figure>
 
                 <div className={cn(contentOrderClassName, contentClassName)}>
-                    <p className="text-sm font-bold uppercase tracking-widest text-caramel">
+                    <p className="text-sm font-bold uppercase tracking-widest text-brand-500">
                         {stepLabel}
                     </p>
                     <h2

@@ -10,15 +10,15 @@ const buttonVariants = cva(
         variants: {
             variant: {
                 default:
-                    "bg-primary text-primary-foreground shadow-soft hover:bg-tangerine-deep hover:shadow-glow",
+                    "bg-primary text-primary-foreground shadow-soft hover:bg-brand-600 hover:shadow-glow",
                 secondary:
                     "bg-card text-foreground border border-border shadow-soft hover:bg-background hover:-translate-y-px",
                 outline:
                     "border-[1.5px] border-ring bg-transparent text-foreground hover:bg-background",
                 caramel:
-                    "border-[1.5px] border-caramel bg-transparent text-caramel hover:bg-caramel/10",
+                    "border-[1.5px] border-brand-500 bg-transparent text-brand-500 hover:bg-brand-500/10",
                 ghost: "text-foreground hover:bg-foreground/5",
-                link: "text-caramel underline-offset-4 hover:underline rounded-md",
+                link: "text-brand-500 underline-offset-4 hover:underline rounded-md",
                 forest: "bg-foreground text-background hover:bg-foreground/90",
                 destructive:
                     "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-soft",

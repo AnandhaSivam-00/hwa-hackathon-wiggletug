@@ -11,7 +11,7 @@ const Secure = () => {
             stepLabel="Step 02 · make it stay put"
             title="Four cups. One solid seal."
             intro="WiggleTug uses four military-grade manual suction cups, engineered for heavy pulling, tugging, and sudden sideways pressure on a floor or smooth wall."
-            image="/images/setup/suction-cup-handling.png"
+            image="/images/setup/suction-cup-handling.webp"
             imageAlt="WiggleTug held firmly while an orange suction-cup lever is operated"
             imageLabel="Press, then lock"
             imageSizes="(max-width: 1023px) 100vw, 45vw"
@@ -82,7 +82,7 @@ const Secure = () => {
             <div className="mt-10">
                 <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4">
                     <div>
-                        <p className="text-xs font-bold uppercase tracking-widest text-caramel">
+                        <p className="text-xs font-bold uppercase tracking-widest text-brand-500">
                             Know your surface
                         </p>
                         <h3 className="mt-1 font-display text-2xl text-foreground">
