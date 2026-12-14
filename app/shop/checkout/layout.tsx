@@ -9,18 +9,15 @@ export default function CheckoutLayout({ children }: { children: ReactNode }) {
                 <Link
                     href="/"
                     aria-label="WiggleTug home"
-                    className="flex min-w-0 items-center gap-2 justify-self-start rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background bg-primary-foreground px-2 py-1"
+                    className="flex min-w-0 items-center gap-2 justify-self-start rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                     <Image
-                        src="/wiggle-tug-icon.png"
+                        src="/happy-dogs-logo-text.svg"
                         alt=""
-                        width={36}
-                        height={36}
-                        className="size-8 shrink-0 sm:size-9"
+                        width={50}
+                        height={50}
+                        className="w-30 h-10 shrink-0"
                     />
-                    <span className="max-[380px]:hidden font-display text-base leading-none text-foreground sm:text-xl">
-                        WiggleTug
-                    </span>
                 </Link>
             </nav>
 
