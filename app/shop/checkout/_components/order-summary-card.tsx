@@ -9,7 +9,6 @@ import { useOrderNumber } from '@/lib/hooks/use-order-number'
 
 import { useCheckoutCard } from './checkout-card-provider'
 import { PaymentCardVisual } from './payment-card-visual'
-import { PawGlyph } from './payment-icons'
 import { formatPrice } from '@/lib/utils'
 
 /**
@@ -58,9 +57,6 @@ export function OrderSummaryCard() {
                 <div className="flex items-center justify-between gap-4">
                     <span className="text-sm font-normal text-muted-foreground">Company</span>
                     <span className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                        <span className="flex size-5 items-center justify-center rounded-full bg-foreground text-background">
-                            <PawGlyph className="size-3" />
-                        </span>
                         Happy Dogs
                     </span>
                 </div>
