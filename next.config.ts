@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
     allowedDevOrigins: ["fonts.googleapis.com"],
     images: {
         formats: ['image/avif', 'image/webp'],
+        qualities: [100, 75]
     },
 };
 
