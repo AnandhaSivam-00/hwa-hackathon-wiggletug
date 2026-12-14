@@ -110,7 +110,7 @@ export const ScheduledRhythmVisual = () => {
             <div
                 className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
                 <span>Cadence Pacing</span>
-                <span className="text-caramel font-bold">Interval Routine</span>
+                <span className="text-brand-500 font-bold">Interval Routine</span>
             </div>
             <div className="h-28 w-full flex items-end justify-between px-3 pb-2 gap-2">
                 <div

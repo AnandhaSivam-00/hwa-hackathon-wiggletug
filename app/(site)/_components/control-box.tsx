@@ -385,8 +385,8 @@ const ControlBox = ({ className }: ControlBoxProps) => {
                 {/* orange flip-lock levers */}
                 <span data-device-lever aria-hidden="true" className="absolute -top-2 left-10 h-4 w-11 -rotate-6 rounded-md bg-primary shadow-glow" />
                 <span data-device-lever aria-hidden="true" className="absolute -top-2 right-10 h-4 w-11 rotate-6 rounded-md bg-primary shadow-glow" />
-                <span data-device-lever aria-hidden="true" className="absolute -bottom-2 left-14 h-4 w-11 rotate-3 rounded-md bg-tangerine-deep" />
-                <span data-device-lever aria-hidden="true" className="absolute -bottom-2 right-14 h-4 w-11 -rotate-3 rounded-md bg-tangerine-deep" />
+                <span data-device-lever aria-hidden="true" className="absolute -bottom-2 left-14 h-4 w-11 rotate-3 rounded-md bg-brand-600" />
+                <span data-device-lever aria-hidden="true" className="absolute -bottom-2 right-14 h-4 w-11 -rotate-3 rounded-md bg-brand-600" />
 
                 <div className="rounded-4xl border border-background/10 bg-graphite p-5 shadow-device sm:p-7 lg:p-9">
                     {/* OLED screen */}

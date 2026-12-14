@@ -9,7 +9,7 @@ const LockTroubleshooting = () => {
             <div className="u-container u-container--pad">
                 <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
                     <div>
-                        <p className="text-sm font-bold uppercase tracking-widest text-caramel">
+                        <p className="text-sm font-bold uppercase tracking-widest text-brand-500">
                             Troubleshooting &amp; care
                         </p>
                         <h2
@@ -46,7 +46,7 @@ const LockTroubleshooting = () => {
                             </p>
                         </article>
                         <article className="rounded-lg border border-border bg-card/70 p-5 sm:p-6">
-                            <p className="text-xs font-bold uppercase tracking-widest text-caramel">
+                            <p className="text-xs font-bold uppercase tracking-widest text-brand-500">
                                 Keep the buttons clean
                             </p>
                             <p className="mt-2 leading-7 text-muted-foreground">

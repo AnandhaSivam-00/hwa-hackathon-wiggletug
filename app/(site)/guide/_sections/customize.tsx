@@ -9,7 +9,7 @@ const Customize = () => {
             stepLabel="Step 03 · mix up the play"
             title="A little tug, a lot of texture."
             intro="The braided cotton safety rope comes with slide-on cylindrical rubber coupler sleeves. Add a new texture or extend the reach to suit your room and your dog."
-            image="/images/setup/attachments-placing.png"
+            image="/images/setup/attachments-placing.webp"
             imageAlt="A teal rubber chew toy being attached to the rope through a cylindrical coupler sleeve"
             imageLabel="Make it your dog&apos;s"
             imageFrameClassName="bg-accent-soft"
