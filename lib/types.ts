@@ -26,26 +26,29 @@ export interface PromoState {
     message: string
 }
 
-export const emptyPromoState: PromoState = {
-    code: null,
-    rate: 0,
-    status: 'idle',
-    message: '',
-}
-
 
 /** Order checkout payments */
-export type PaymentStatus = 'idle' | 'paid' | 'error'
+export type PaymentStatus = 'idle' | 'processing' | 'paid' | 'error'
 
-export type PaymentField = 'cardholderName' | 'cardNumber' | 'cvv' | 'expiry' | 'password'
+export type PaymentField = 'cardholderName' | 'cardNumber' | 'cvv' | 'expiry'
 
 export type CardBrand = 'mastercard' | 'visa' | 'american-express' | 'discover' | 'other'
 
-export interface PaymentState {
-    status: PaymentStatus
-    message?: string
-}
+export type PaymentMethod = 'card' | 'upi' | 'netbanking' | 'wallet' // No cash on delivery options
 
+export interface PaymentState {
+    method: PaymentMethod | null;
+    status: PaymentStatus;
+    error: string | null;
+    message?: string;
+    // PCI-safe card details
+    cardHolderName?: string;
+    lastFourDigits?: string;
+    cardBrand?: CardBrand;
+    upiId?: string;
+    selectedBank?: string;
+    otpExpiresAt?: number;
+}
 
 /** Billing address form */
 export type BillingState = 'Tamilnadu' | 'Keralam' | 'Pondicherry'
@@ -78,4 +81,12 @@ export interface BillingAddressFormState {
     errors: Partial<Record<BillingAddressField, string>>
     values: BillingAddressValues
     message: string
+}
+
+export interface CheckoutState {
+    stage: 'address' | 'review' | 'payment-method' | 'payment-details' | 'success' | 'failed';
+    promo: PromoState;
+    billingAddress: BillingAddressValues;
+    sameAsShipping: boolean;
+    shippingAddress: BillingAddressValues | null;
 }

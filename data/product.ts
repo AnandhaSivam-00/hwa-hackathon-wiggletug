@@ -298,11 +298,11 @@ export const SPECS: [string, string][] = [
 export const SHIPPING_COPY =
     "Free standard shipping across India (3-5 business days), with Express Next-Day available at checkout. Every order includes the 30-day “Happy Dog” return guarantee and a 1-year motor & spring warranty. Returns are free - we email a prepaid pickup label.";
 
-export const TIMERS = ["15M", "30M", "60M", "AUTO"] as const;
+export const TIMERS = ["15m", "30m", "60m", "Auto"] as const;
 export const SPEEDS = [
-    { name: "GENTLE", level: 1, dur: "1.7s" },
-    { name: "ACTIVE", level: 2, dur: "1.05s" },
-    { name: "PREY-CHASE", level: 3, dur: "0.6s" },
+    { name: "Gentle", level: 1, dur: "1.7s" },
+    { name: "Active", level: 2, dur: "1.05s" },
+    { name: "Prey-Chase", level: 3, dur: "0.6s" },
 ] as const;
 
 export const BUTTONS = [
@@ -343,4 +343,4 @@ export const HARDWARE_ICONS = {
     modular: PuzzleIcon,
 } as const;
 
-export const BAR_HEIGHTS = [45, 70, 100, 78, 58];
+export const BAR_HEIGHTS = [42, 21, 100, 81, 32, 91, 67, 78, 49];

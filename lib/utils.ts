@@ -1,6 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { StrengthId, RopeId } from "./types";
+import { StrengthId, RopeId, PromoState, BillingAddressValues } from "./types";
 import { BASE_PRICE, STRENGTH_OPTIONS, ROPE_OPTIONS } from "@/data/product";
 import z from "zod";
 import { BILLING_COUNTRY, BILLING_STATES } from "@/data/checkout";
@@ -78,3 +78,25 @@ export const billingAddressSchema = z.object({
                 })
         ),
 })
+
+
+/** Defining the empty states */
+
+export const emptyPromoState: PromoState = {
+    code: null,
+    rate: 0,
+    status: 'idle',
+    message: '',
+}
+
+export const emptyBillingAddress: BillingAddressValues = {
+    firstName: '',
+    lastName: '',
+    // email: '',
+    phoneNumber: '',
+    address: '',
+    city: '',
+    state: '',
+    zipCode: '',
+    country: '',
+}
