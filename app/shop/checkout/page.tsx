@@ -1,4 +1,4 @@
-import BasisTheoryElementsProvider from '@/lib/providers/basis-theory-elements-provider'
+import CashfreePaymentProvider from '@/lib/providers/cashfree-payment-provider'
 
 import { CheckoutCardProvider } from './_components/checkout-card-provider'
 import { OrderSummaryCard } from './_components/order-summary-card'
@@ -16,9 +16,9 @@ export default function CheckoutPage() {
             <CheckoutCardProvider>
                 {/* <div className="grid items-center grid-cols-5 gap-10">
                     <div className="flex flex-col gap-5 col-span-3 px-10">
-                        <BasisTheoryElementsProvider apiKey={process.env.BASIS_THEORY_TENANT_PUBLIC_API_KEY ?? ''}>
+                        <CashfreePaymentProvider>
                             <PaymentForm />
-                        </BasisTheoryElementsProvider>
+                        </CashfreePaymentProvider>
                     </div>
                     <div className="col-span-2">
                         <OrderSummaryCard />

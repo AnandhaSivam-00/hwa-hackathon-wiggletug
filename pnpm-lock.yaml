@@ -166,9 +166,9 @@ importers:
 
   .:
     dependencies:
-      '@basis-theory/react-elements':
-        specifier: ^3.7.2
-        version: 3.7.2(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@cashfreepayments/pg-react':
+        specifier: ^1.0.3
+        version: 1.0.3(@types/react@19.3.0)(redux@5.0.1)
       '@gsap/react':
         specifier: ^2.1.2
         version: 2.1.2(gsap@3.15.1)(react@19.3.0)
@@ -211,6 +211,9 @@ importers:
       react-redux:
         specifier: ^9.3.1
         version: 9.3.1(@types/react@19.3.0)(react@19.3.0)(redux@5.0.1)
+      redux-remember:
+        specifier: ^6.0.3
+        version: 6.0.3(redux@5.0.1)
       sanitize-html:
         specifier: ^2.18.2
         version: 2.18.2
@@ -413,14 +416,11 @@ packages:
     resolution: {integrity: sha512-kzo3lZUbI0gARA4QvhmOTH/aws2SrZ880ECQRIjPPSrdfBM0bZCkj1U7UN2fB0GNeXayqCiLVXa2+1jAhn377Q==}
     engines: {node: '>=6.9.0'}
 
-  '@basis-theory/react-elements@3.7.2':
-    resolution: {integrity: sha512-prSd4ZlNa3SyXlPHShOOyeGU/nJOnmm81aNpz8oYBSD6YJeJ6ecYMevepQnDvaSndXzDI5O4lt7Q5mqOVi3yHA==}
-    peerDependencies:
-      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+  '@cashfreepayments/cashfree-js@1.0.7':
+    resolution: {integrity: sha512-WRhjGdUgkPdWbq0YoMsi6hRqyT4XTIGUMNnATQsfz0GIDFP2sjtVon/kcihDVtO6pzEZrjded62Do9xK2VkjPQ==}
 
-  '@basis-theory/web-elements@3.7.2':
-    resolution: {integrity: sha512-reoQMUDg6Dd5nsFmrz/Ch5xHvj4o762axge5qhv0hD3uRkF1ufisPFNfbiLKNSTakVQP8xnmGBaiC8c/6we2lA==}
+  '@cashfreepayments/pg-react@1.0.3':
+    resolution: {integrity: sha512-qOT27MEA5GwQVC703aefUpEkyJjV7K/lML8jOmnu46HqarPOirFFgraKudoCQ8BOePkSwTBkgYkllsitC/ymyA==}
 
   '@dotenvx/dotenvx@1.75.1':
     resolution: {integrity: sha512-/BITOC9dmS/edY2zQwZNicQ059O6RKabtQfyEafV0nGtfYRNHYy1DIPiYVcov40+tob9hfmBnbR963dS+EQ1DQ==}
@@ -3432,6 +3432,11 @@ packages:
     resolution: {integrity: sha512-mFAyJq9vUbSTARLZUvAEf1z3YxlvAwswbmxMx2mPA/MSm4KmpwvwvhsH/NIrZhyOuwD60Lzyw2qh83uCbgTPYw==}
     engines: {node: '>= 4'}
 
+  redux-remember@6.0.3:
+    resolution: {integrity: sha512-usf4cX8FBel+1f7MZTEHv+Z5N6+FKvsvPu6FxImfSJY+4J3xUoMW/fdlPG17Apq7m5TO9Bd6WwNs8veiJRx9ig==}
+    peerDependencies:
+      redux: '>=5.0.0'
+
   redux-thunk@3.1.0:
     resolution: {integrity: sha512-NW2r5T6ksUKXCabzhL9z+h206HQw/NJkcLm1GPImRQ8IzfXwRGqjVhKJGauHirT0DAuyy6hjdnMZaRoAcy0Klw==}
     peerDependencies:
@@ -4097,13 +4102,18 @@ snapshots:
       '@babel/helper-string-parser': 7.29.17
       '@babel/helper-validator-identifier': 7.29.17
 
-  '@basis-theory/react-elements@3.7.2(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@cashfreepayments/cashfree-js@1.0.7': {}
+
+  '@cashfreepayments/pg-react@1.0.3(@types/react@19.3.0)(redux@5.0.1)':
     dependencies:
-      '@basis-theory/web-elements': 3.7.2
+      '@cashfreepayments/cashfree-js': 1.0.7
+      '@reduxjs/toolkit': 2.16.0(@types/react@19.3.0)(react-redux@9.3.1(@types/react@19.3.0)(react@19.3.0)(redux@5.0.1))(react@19.3.0)
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
-
-  '@basis-theory/web-elements@3.7.2': {}
+      react-redux: 9.3.1(@types/react@19.3.0)(react@19.3.0)(redux@5.0.1)
+    transitivePeerDependencies:
+      - '@types/react'
+      - redux
 
   '@dotenvx/dotenvx@1.75.1':
     dependencies:
@@ -7173,6 +7183,10 @@ snapshots:
       source-map: 0.6.1
       tiny-invariant: 1.3.3
       tslib: 2.9.1
+
+  redux-remember@6.0.3(redux@5.0.1):
+    dependencies:
+      redux: 5.0.1
 
   redux-thunk@3.1.0(redux@5.0.1):
     dependencies:
