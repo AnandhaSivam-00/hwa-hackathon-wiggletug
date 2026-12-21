@@ -2,10 +2,12 @@
 
 import Lenis from 'lenis'
 import gsap from 'gsap'
-import { ReactNode, useEffect } from 'react'
-import { setLenis } from '../lenis'
+import { useEffect } from 'react'
 import { useGSAP } from '@gsap/react'
 import { ScrollTrigger, MotionPathPlugin } from 'gsap/all'
+
+import { setLenis } from '../lenis'
+import { ContextProviderProps } from '../types'
 
 // Register all the GSAP plugins once
 if(typeof window !== 'undefined') {
@@ -17,7 +19,7 @@ if(typeof window !== 'undefined') {
 }
 
 // Adding the lenis instance with properties to the window object
-const PluginProvider = ({ children }: { children: ReactNode }) => {
+const PluginProvider = ({ children }: ContextProviderProps) => {
     useEffect(() => {
         const lenis = new Lenis({
             smoothWheel: true,

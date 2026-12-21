@@ -1,7 +1,8 @@
 'use client'
 
-import { createContext, useContext, useState, type ReactNode } from 'react'
+import { createContext, useContext, useState } from 'react'
 import { Cashfree, type CustomStyle } from '@cashfreepayments/pg-react'
+import { ContextProviderProps } from '../types'
 
 /**
  * Store palette and type tokens mirrored into the Cashfree secure card iframes.
@@ -37,15 +38,11 @@ type CashfreePaymentContextValue = {
 
 const CashfreePaymentContext = createContext<CashfreePaymentContextValue | null>(null)
 
-interface CashfreePaymentProviderProps {
-    children: ReactNode
-}
-
 /**
  * Authorizes the secure Cashfree card fields and shares their completion state
  * @returns The Cashfree provider wrapping the checkout payment content
  */
-export default function CashfreePaymentProvider({ children }: CashfreePaymentProviderProps) {
+export default function CashfreePaymentProvider({ children }: ContextProviderProps) {
     const [isComplete, setIsComplete] = useState(false)
 
     return (

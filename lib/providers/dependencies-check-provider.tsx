@@ -1,6 +1,7 @@
 'use client'
 
-import { createContext, ReactNode, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
+import { ContextProviderProps } from '../types';
 
 interface CheckContextType {
     isFontLoaded: boolean;
@@ -8,7 +9,7 @@ interface CheckContextType {
 
 const DependenciesCheckContext = createContext<CheckContextType | undefined>(undefined);
 
-const DependenciesCheckProvider = ({ children }: { children: ReactNode }) => {
+const DependenciesCheckProvider = ({ children }: ContextProviderProps) => {
     const [isFontLoaded, setIsFontLoaded] = useState<boolean>(false);
 
     useEffect(() => {

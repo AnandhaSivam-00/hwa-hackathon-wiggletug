@@ -1,3 +1,9 @@
+import { ReactNode } from "react";
+
+export interface ContextProviderProps {
+    children: ReactNode
+}
+
 /** Control-panel button ids used by the product demo. */
 export type BtnId = "power" | "lock" | "timer" | "spring" | "speed";
 
