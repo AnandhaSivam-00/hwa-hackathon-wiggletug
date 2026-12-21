@@ -1,6 +1,8 @@
 'use client'
 
 import Image from 'next/image'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Add01Icon, MinusIcon } from '@hugeicons/core-free-icons'
 
 import { ProgressiveBlur } from '@/app/_components/progressive-blur'
 import { Button } from '@/app/_components/ui/button'
@@ -13,19 +15,14 @@ import {
 } from '@/app/_components/ui/card'
 import { PRODUCTS } from '@/data/product'
 
-import { addToCart, updateItemCount } from '@/lib/features/cart/cart-slice'
+import { addToCart, cartSelectors, updateItemCount } from '@/lib/features/cart/cart-slice'
 import { useAppDispatch, useAppSelector } from '@/lib/hooks/store-hooks'
-import { useMemo } from 'react'
-import { HugeiconsIcon } from '@hugeicons/react'
-import { Add01Icon, MinusIcon } from '@hugeicons/core-free-icons'
+import { useMounted } from '@/lib/hooks/use-mounted'
 
 const ProductPage = () => {
     const dispatch = useAppDispatch();
-    const cart = useAppSelector((state) => state.cart);
-
-    const cartItemsId = useMemo(() => {
-        return cart.map((item) => item.id);
-    }, [cart])
+    const cartItems = useAppSelector(cartSelectors.selectEntities);
+    const isMounted = useMounted();
 
     return (
         <section className="u-container u-container--pad container-padding mt-5">
@@ -47,12 +44,13 @@ const ProductPage = () => {
 
             <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:gap-6">
                 {PRODUCTS.map((product) => {
-                    const isInCart = cartItemsId.includes(product.id);
+                    const cartItem = cartItems[product.id];
+                    const isInCart = Boolean(cartItem);
 
                     return (
                         <Card
                             key={product.id}
-                            className="mx-auto w-full max-w-sm h-100 rounded-lg relative group border border-transparent hover:border-accent transition-all duration-300 ease-in-out shadow-soft"
+                            className="mx-auto w-full max-w-sm h-100 rounded-lg relative group border border-transparent hover:border-accent/50 transition-all duration-300 ease-in-out shadow-lift"
                         >
                             <Image
                                 src={product.image}
@@ -60,6 +58,7 @@ const ProductPage = () => {
                                 placeholder='blur'
                                 blurDataURL='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAYAAADE6YVjAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAJJJREFUeAHtlMEKgCAMhjfz0jGo16xrj9CzmnT1ohkFEcRcejCI/I6T8f+/zqFSqofMCHiBIlJE8iEhkVbqCcHX97r3aLRrR6onOQklcNSRru+wSSjXs+2Go1G4uhHLBBGwSUKud+xaGYjkxyMswZFX6AFNuCeRRl6PfQ7BE2wSzh13dodNoi39uVIpC7KIfFxkA/PLJmR25FUoAAAAAElFTkSuQmCC'
                                 fill
+                                sizes="(max-width: 639px) calc(100vw - 3rem), (max-width: 1023px) 50vw, min(33vw, 24rem)"
                                 className="object-cover bg-origin-border absolute inset-0 z-0 w-full h-full"
                             />
 
@@ -83,7 +82,7 @@ const ProductPage = () => {
                             </CardContent>
                             <CardFooter className="bg-transparent border-t-0 z-5">
                                 <div className="w-full grid grid-cols-2 gap-3">
-                                    {isInCart ? (
+                                    {isMounted && isInCart ? (
                                         <div className='w-auto flex flex-row justify-start items-center gap-3'>
                                             <Button
                                                 variant="caramel"
@@ -102,7 +101,7 @@ const ProductPage = () => {
                                                 />
                                             </Button>
 
-                                            <span className='text-data font-semibold'>{cart.find((item) => item.id === product.id)?.itemCount}</span>
+                                            <span className='text-data font-semibold'>{cartItem?.itemCount}</span>
                                             
                                             <Button
                                                 variant="caramel"
@@ -125,7 +124,7 @@ const ProductPage = () => {
                                         <Button
                                             variant="caramel"
                                             className="w-auto"
-                                            onClick={() => dispatch(addToCart(product))}
+                                            onClick={() => dispatch(addToCart({ ...product, itemCount: 1 }))}
                                         >
                                             Add to Cart
                                         </Button>

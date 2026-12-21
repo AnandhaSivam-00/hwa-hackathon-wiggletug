@@ -1,24 +1,22 @@
-import { useEffect, useState } from 'react'
 import { ShoppingBag01Icon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 
 import { Button } from '../../_components/ui/button'
+import { Badge } from '../../_components/ui/badge'
 
 import CartDrawer from '../_sections/cart-drawer'
 import { useAppSelector } from '@/lib/hooks/store-hooks'
-import { Badge } from '../../_components/ui/badge'
+import { useMounted } from '@/lib/hooks/use-mounted'
+import { cartSelectors } from '@/lib/features/cart/cart-slice'
 
 const CartButton = () => {
-    const [count, setCount] = useState(0);
-    const cart = useAppSelector((state) => state.cart);
-
-    useEffect(() => {
-        setCount(cart.length);
-    }, [cart]);
+    const cart = useAppSelector(cartSelectors.selectEntities);
+    const isMounted = useMounted();
+    const count = isMounted ? Object.values(cart).length : 0;
 
     return (
         <CartDrawer>
-            <Button type="button" size="default" variant="secondary" className="p-2 sm:px-4 sm:py-2 hover:bg-accent-soft relative">
+            <Button type="button" size="default" variant="secondary" className="p-2 sm:px-4 sm:py-2 relative">
                 <HugeiconsIcon
                     icon={ShoppingBag01Icon}
                     size={18}

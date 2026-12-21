@@ -20,13 +20,18 @@ import CartItem from '../_components/cart-item'
 import { Button } from '../../_components/ui/button'
 
 import { useAppDispatch, useAppSelector } from '@/lib/hooks/store-hooks'
-import { removeFromCart, updateItemCount } from '@/lib/features/cart/cart-slice'
+import { useMounted } from '@/lib/hooks/use-mounted'
+import { cartSelectors, removeFromCart, updateItemCount } from '@/lib/features/cart/cart-slice'
 import { getLenis } from '@/lib/lenis'
 import { useLinkStatus } from 'next/link'
 
 const CartDrawer = ({ children }: { children: ReactNode }) => {
     const [isOpen, setIsOpen] = useState(false);
-    const cartItems = useAppSelector((state) => state.cart);
+    const cartItems = useAppSelector(cartSelectors.selectEntities);
+    const isMounted = useMounted();
+
+    // The persisted cart only exists after mount, so the server renders the empty state
+    const visibleItems = isMounted ? cartItems : {};
     const dispatch = useAppDispatch();
     const isDesktop = useMediaQuery('(min-width: 48rem)');
 
@@ -77,8 +82,8 @@ const CartDrawer = ({ children }: { children: ReactNode }) => {
                         data-lenis-prevent
                         className="scroll-fade flex min-h-0 w-full flex-1 flex-col justify-start gap-3 overflow-y-auto overscroll-contain scrollbar-thin px-4 py-2"
                     >
-                        {cartItems.length > 0 ? (
-                            cartItems.map((item) => (
+                        {Object.values(visibleItems).length > 0 ? (
+                            Object.entries(visibleItems).map(([_id, item]) => (
                                 <CartItem 
                                     key={item.id}
                                     item={item}
@@ -124,7 +129,7 @@ const CartDrawer = ({ children }: { children: ReactNode }) => {
                         <Button
                             variant='default'
                             className=''
-                            disabled={cartItems.length === 0 || pending}
+                            disabled={Object.values(visibleItems).length === 0 || pending}
                             onClick={() => router.push(`${"/" + pathname.split('/')[1]}/checkout?flow=1`)}
                         >
                             <HugeiconsIcon 

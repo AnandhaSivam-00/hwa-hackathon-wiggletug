@@ -42,12 +42,12 @@ const CartItem = ({
         >
             <Button
                 type="button"
-                variant="ghost"
+                variant="destructive"
                 size="default"
                 disabled={isPending}
                 onClick={handleRemove}
                 aria-label={`Remove ${item.name} from cart`}
-                className="h-auto min-h-0 w-9 shrink-0 self-stretch rounded-lg bg-destructive/80 px-0 shadow-none hover:bg-destructive text-background sm:w-10"
+                className="h-auto min-h-0 w-9 shrink-0 self-stretch px-0 sm:w-10"
             >
                 <HugeiconsIcon 
                     icon={Delete03Icon} 
@@ -104,12 +104,12 @@ const CartItem = ({
             >
                 <Button
                     type="button"
-                    variant="ghost"
+                    variant="forest"
                     size="iconSm"
                     disabled={isPending}
                     onClick={handleIncrease}
                     aria-label={`Increase quantity of ${item.name}`}
-                    className="h-auto min-h-8 flex-1 rounded-sm bg-moss px-0 text-foreground shadow-none hover:translate-y-0 hover:bg-ring hover:text-background"
+                    className="h-auto min-h-8 flex-1 rounded-sm px-0"
                 >
                     <HugeiconsIcon 
                         icon={Add01Icon} 
@@ -130,14 +130,14 @@ const CartItem = ({
 
                 <Button
                     type="button"
-                    variant="ghost"
+                    variant="forest"
                     size="iconSm"
                     disabled={isPending}
                     onClick={handleDecrease}
                     aria-label={item.itemCount <= 1
                         ? `Remove ${item.name} from cart`
                         : `Decrease quantity of ${item.name}`}
-                    className="h-auto min-h-8 flex-1 rounded-sm bg-moss px-0 text-foreground shadow-none hover:translate-y-0 hover:bg-ring hover:text-background"
+                    className="h-auto min-h-8 flex-1 rounded-sm px-0"
                 >
                     <HugeiconsIcon 
                         icon={MinusIcon} 
