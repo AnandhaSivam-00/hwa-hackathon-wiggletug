@@ -1,11 +1,11 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { CheckoutState, PaymentState, PreviewItem } from "@/lib/types";
+import { CartItem, CheckoutState, PaymentState } from "@/lib/types";
 import { emptyBillingAddress, emptyPromoState } from "@/lib/utils";
 
 interface OrderState extends Omit<CheckoutState, 'stage'>, Omit<PaymentState, 'status' | 'error'> {
     orderId: string;
     status: 'idle' | 'placed' | 'failed';
-    items: PreviewItem;
+    items: CartItem[];
     totals: {
         subtotal: number,
         discount: number,

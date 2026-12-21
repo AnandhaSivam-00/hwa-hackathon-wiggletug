@@ -1,5 +1,3 @@
-import { RootState } from "./store";
-
 /** Control-panel button ids used by the product demo. */
 export type BtnId = "power" | "lock" | "timer" | "spring" | "speed";
 
@@ -9,8 +7,19 @@ export type QuickStepsCardType = readonly {
     readonly href: string;
 }[]
 
-/** Redux store types */
-export type PreviewItem = RootState['cart'][number]
+/**
+ * A single normalized line stored in the Redux cart slice, where `price` is the unit price
+ * and the line total is `price * itemCount`.
+ */
+export interface CartItem {
+    id: string;
+    name: string;
+    image: string;
+    alt: string;
+    price: number;
+    isAttachement: boolean;
+    itemCount: number;
+}
 
 export type StrengthId = "standard" | "heavy";
 export type RopeId = "apartment" | "extended";

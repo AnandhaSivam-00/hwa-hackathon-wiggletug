@@ -1,18 +1,9 @@
 import { createEntityAdapter, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { RootState } from '@/lib/store';
-
-interface CartState {
-    id: string;
-    name: string;
-    image: string;
-    alt: string;
-    price: number;
-    isAttachement: boolean;
-    itemCount: number;
-}
+import type { CartItem } from '@/lib/types';
 
 // Normalizing the cart state
-const cartAdapter = createEntityAdapter<CartState>();
+const cartAdapter = createEntityAdapter<CartItem>();
 
 const initialState = cartAdapter.getInitialState();
 

@@ -17,7 +17,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/app/
 import { SectionHeader } from '@/app/_components/section-header'
 import BillingTextField from '../_components/billing-text-field'
 
-import { billingAddressSchema, cn } from '@/lib/utils'
+import { billingAddressSchema, cn, emptyBillingAddress } from '@/lib/utils'
 import type { 
     BillingAddressField, 
     BillingAddressFormState, 
@@ -26,17 +26,6 @@ import type {
 } from '@/lib/types'
 import { BILLING_COUNTRY, BILLING_STATES } from '@/data/checkout'
 
-/** Initial billing values with the country prefilled and every other field empty. */
-const emptyBillingValue: BillingAddressValues = {
-    country: BILLING_COUNTRY,
-    firstName: '',
-    lastName: '',
-    address: '',
-    city: '',
-    state: '',
-    zipCode: '',
-    phoneNumber: '',
-}
 
 type BillingFieldErrors = Partial<Record<BillingAddressField, string>>
 
@@ -136,12 +125,12 @@ const BillingAddress = ({ className }: BillingAddressProps) => {
         {
             status: 'idle',
             errors: {},
-            values: emptyBillingValue,
+            values: emptyBillingAddress,
             message: '',
         } as BillingAddressFormState
     )
 
-    const [values, setValues] = useState<BillingAddressValues>(emptyBillingValue)
+    const [values, setValues] = useState<BillingAddressValues>(emptyBillingAddress)
     const [fieldErrors, setFieldErrors] = useState<BillingFieldErrors>({})
     // Syncs the trimmed values and submit errors back into the controlled fields when the action state changes
     const [previousBillingState, setPreviousBillingState] = useState(billingState)
@@ -406,7 +395,7 @@ const BillingAddress = ({ className }: BillingAddressProps) => {
                         </Tooltip>
                     </TooltipProvider>
 
-                    <Button type="submit" size="lg" disabled={isSaving}>
+                    <Button type="submit" size="sm" disabled={isSaving}>
                         {isSaving ? 'Saving...' : 'Save'}
                     </Button>
                 </div>

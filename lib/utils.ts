@@ -1,9 +1,13 @@
+import z from "zod";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+
 import { StrengthId, RopeId, PromoState, BillingAddressValues } from "./types";
+
 import { BASE_PRICE, STRENGTH_OPTIONS, ROPE_OPTIONS } from "@/data/product";
-import z from "zod";
 import { BILLING_COUNTRY, BILLING_STATES } from "@/data/checkout";
+
+
 
 export function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs));
@@ -31,6 +35,7 @@ export const strengthName = (id: StrengthId) =>
 export const ropeName = (id: RopeId) =>
     ROPE_OPTIONS.find((r) => r.id === id)?.name ?? id;
 // export const addonById = (id: AddonId) => ADDONS.find((a) => a.id === id)!;
+
 
 // Zod form vaildations
 
@@ -90,13 +95,13 @@ export const emptyPromoState: PromoState = {
 }
 
 export const emptyBillingAddress: BillingAddressValues = {
+    country: BILLING_COUNTRY,
     firstName: '',
     lastName: '',
-    // email: '',
-    phoneNumber: '',
     address: '',
     city: '',
     state: '',
     zipCode: '',
-    country: '',
+    phoneNumber: '',
+    // email: ''
 }

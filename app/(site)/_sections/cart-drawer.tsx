@@ -83,7 +83,7 @@ const CartDrawer = ({ children }: { children: ReactNode }) => {
                         className="scroll-fade flex min-h-0 w-full flex-1 flex-col justify-start gap-3 overflow-y-auto overscroll-contain scrollbar-thin px-4 py-2"
                     >
                         {Object.values(visibleItems).length > 0 ? (
-                            Object.entries(visibleItems).map(([_id, item]) => (
+                            Object.values(visibleItems).map((item) => (
                                 <CartItem 
                                     key={item.id}
                                     item={item}

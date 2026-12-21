@@ -12,6 +12,4 @@ export const PROMO_CODES: Record<string, number> = {
 
 /** States offered in the billing state dropdown. */
 export const BILLING_STATES = ['Tamilnadu', 'Keralam', 'Pondicherry'] as const satisfies readonly BillingState[]
-
-/** Country locked to India for the storefront. */
 export const BILLING_COUNTRY = 'India'

@@ -5,14 +5,11 @@ import { useState } from 'react'
 import { Add01Icon, Delete03Icon, ImageNotFound01Icon, MinusIcon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 
-import type { RootState } from '@/lib/store'
+import type { CartItem as CartItemData } from '@/lib/types'
 import { cn, formatPrice } from '@/lib/utils'
 
 import { Button } from '../../_components/ui/button'
 import { Badge } from '../../_components/ui/badge'
-
-/** Single line stored in the Redux cart slice, where `price` is the line total. */
-export type CartItemData = RootState['cart'][number]
 
 interface CartItemProps {
     item: CartItemData;
