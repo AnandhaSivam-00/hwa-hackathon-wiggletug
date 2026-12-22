@@ -105,6 +105,7 @@ export const billingAddressSchema = z.object({
                     error: 'Enter a valid 10-digit Indian mobile number.',
                 })
         ),
+    email: z.email({ error: 'Please enter a valid email address.' }).optional()
 })
 
 
@@ -126,5 +127,5 @@ export const emptyBillingAddress: BillingAddressValues = {
     state: '',
     zipCode: '',
     phoneNumber: '',
-    // email: ''
+    email: ''
 }

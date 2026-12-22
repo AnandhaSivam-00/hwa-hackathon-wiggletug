@@ -1,31 +1,28 @@
-import CashfreePaymentProvider from '@/lib/providers/cashfree-payment-provider'
-
 import { CheckoutCardProvider } from './_components/checkout-card-provider'
-import { OrderSummaryCard } from './_components/order-summary-card'
-import { PaymentForm } from './_sections/payment-form'
-import BillingAddress from './_sections/billing-address'
-import CartPreview from './_sections/cart-preview'
+import { CheckoutFlow } from './checkout-flow'
+
+import type { CheckoutFlowStep } from '@/lib/types'
 
 /**
- * Checkout page pairing the timer/edit header and payment form with the compact card summary slip
- * @returns The responsive two-column checkout view sized to fit within a single viewport
+ * Normalizes the `step` query parameter into a valid checkout step.
+ * @param value - The raw `step` query value from the URL
+ * @returns The matching flow step, or the billing step for missing or invalid values
  */
-export default function CheckoutPage() {
+const parseCheckoutFlow = (value: string | string[] | undefined): CheckoutFlowStep => {
+    const rawValue = Array.isArray(value) ? value[0] : value
+    const step = Number(rawValue)
+    const flowSteps: readonly CheckoutFlowStep[] = [1, 2, 3, 4] as const
+
+    return flowSteps.includes(step as CheckoutFlowStep) ? (step as CheckoutFlowStep) : 1
+}
+
+export default async function CheckoutPage({ searchParams }: { searchParams: Promise<{ step?: string | string[] }> }) {
+    const { step } = await searchParams
+
     return (
-        <section className="container-hd px-5 py-2 lg:px-10 lg:py-4 xl:px-20">
+        <section className="container-hd px-5 pb-28 md:pb-4 lg:px-10 lg:pb-4 xl:px-20">
             <CheckoutCardProvider>
-                {/* <div className="grid items-center grid-cols-5 gap-10">
-                    <div className="flex flex-col gap-5 col-span-3 px-10">
-                        <CashfreePaymentProvider>
-                            <PaymentForm />
-                        </CashfreePaymentProvider>
-                    </div>
-                    <div className="col-span-2">
-                        <OrderSummaryCard />
-                        <CartPreview />
-                    </div>
-                </div> */}
-                        <BillingAddress />
+                <CheckoutFlow step={parseCheckoutFlow(step)} />
             </CheckoutCardProvider>
         </section>
     )

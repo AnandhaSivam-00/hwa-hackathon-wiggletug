@@ -60,6 +60,10 @@ export type CardBrand = 'mastercard' | 'visa' | 'american-express' | 'discover' 
 
 export type PaymentMethod = 'card' | 'upi' | 'netbanking' | 'wallet' // No cash on delivery options
 
+export type CheckoutPaymentMethod = 'upi' | 'netbanking' | 'credit-card' | 'debit-card'
+
+export type CheckoutFlowStep = 1 | 2 | 3 | 4
+
 export interface PaymentState {
     method: PaymentMethod | null;
     status: PaymentStatus;
@@ -86,6 +90,7 @@ export type BillingAddressField =
     | 'state'
     | 'zipCode'
     | 'phoneNumber'
+    | 'email'
 
 /** Editable billing address values, with `state` empty until a state is picked. */
 export interface BillingAddressValues {
@@ -97,6 +102,7 @@ export interface BillingAddressValues {
     state: BillingState | ''
     zipCode: string
     phoneNumber: string
+    email: string
 }
 
 /** Billing address form outcome reported by the submit action. */

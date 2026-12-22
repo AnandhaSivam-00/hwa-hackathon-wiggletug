@@ -11,10 +11,11 @@ interface BillingTextFieldProps {
     hint?: string  /** Optional hint shown beside the label */
     error?: string  /** Current validation error for the field */
     value: string  /** Controlled field value */
+    required?: boolean  /** Whether the field is required */
     placeholder: string  /** Input placeholder text */
-    type?: 'text' | 'tel'  /** HTML input type */
+    type?: 'text' | 'tel' | 'email'  /** HTML input type */
     autoComplete: string  /** Browser autofill token for the field */
-    inputMode?: 'text' | 'tel' | 'numeric'  /** Mobile keyboard and input mode hint */
+    inputMode?: 'text' | 'tel' | 'numeric' | 'email'  /** Mobile keyboard and input mode hint */
     maxLength?: number  /** Maximum accepted character length */
     onChange: (value: string) => void  /** Updates the controlled field value */
     onBlur: () => void  /** Runs field validation when the field loses focus */
@@ -32,6 +33,7 @@ const BillingTextField = ({
     hint,
     error,
     value,
+    required = false,
     placeholder,
     type = 'text',
     autoComplete,
@@ -50,9 +52,9 @@ const BillingTextField = ({
             <div className="flex flex-col md:flex-row flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
                 <Label htmlFor={id} className="font-semibold text-foreground">
                     {label}
-                    <span aria-hidden={true} className="text-primary">
+                    {required && (<span aria-hidden={true} className="text-primary">
                         {' *'}
-                    </span>
+                    </span>)}
                 </Label>
                 {hint && (
                     <p id={hintId} className="text-xxx-small text-muted-foreground">
@@ -75,7 +77,7 @@ const BillingTextField = ({
                 value={value}
                 onChange={(event) => onChange(event.target.value)}
                 onBlur={onBlur}
-                className="h-11 rounded-md bg-card"
+                className="h-11 rounded-md bg-card text-xxx-small"
                 disabled={pending}
             />
 

@@ -15,19 +15,20 @@ import {
     SelectValue,
 } from '@/app/_components/ui/select'
 
-import { SectionHeader } from '@/app/_components/section-header'
 import BillingTextField from '../_components/billing-text-field'
 import MobileActionBar from '../_components/mobile-action-bar'
 
 import { saveBillingAddress } from '@/lib/features/checkout/checkout-slice'
-import { useAppDispatch } from '@/lib/hooks/store-hooks'
-import { billingAddressSchema, cn, emptyBillingAddress } from '@/lib/utils'
+import { RootState } from '@/lib/store'
+import { useAppDispatch, useAppSelector } from '@/lib/hooks/store-hooks'
+import { billingAddressSchema, cn } from '@/lib/utils'
 import type { 
     BillingAddressField, 
     BillingAddressFormState, 
     BillingAddressValues, 
     BillingState 
 } from '@/lib/types'
+
 import { BILLING_COUNTRY, BILLING_STATES } from '@/data/checkout'
 
 
@@ -62,6 +63,7 @@ const submitBillingAddress = (
         state: (readFormValue(formData, 'state') as BillingAddressValues['state']),
         zipCode: readFormValue(formData, 'zipCode'),
         phoneNumber: readFormValue(formData, 'phoneNumber'),
+        email: readFormValue(formData, 'email'),
     }
 
     const result = billingAddressSchema.safeParse(values)
@@ -91,7 +93,8 @@ const submitBillingAddress = (
         errors: {},
         values: { 
             ...result.data, 
-            country: result.data.country ?? BILLING_COUNTRY 
+            country: result.data.country ?? BILLING_COUNTRY,
+            email: result.data.email ?? ''
         },
         message: 'Billing address saved.',
     }
@@ -113,33 +116,30 @@ const validateBillingField = (field: BillingAddressField, value: string): string
     return result.success ? null : (result.error.issues[0]?.message ?? 'Please complete this field.')
 }
 
-interface BillingAddressProps {
-    /** Extra classes for the billing address section wrapper */
-    className?: string
-}
-
 /**
  * Billing address section with Zod-validated country, name, address, city, state, PIN code, and phone fields.
  * @param props - Optional wrapper class overrides
  * @returns The required-fields billing address form with inline validation errors
  */
-const BillingAddress = ({ className }: BillingAddressProps) => {
+const BillingAddress = ({ className }: { className?: string }) => {
+    const router = useRouter()
+    const dispatch = useAppDispatch()
+    const storedBillingAddress = useAppSelector((state: RootState) => state.checkout.billingAddress)
+    
     const [billingState, submitBillingAddressForm, isSaving] = useActionState(
         submitBillingAddress,
         {
             status: 'idle',
             errors: {},
-            values: emptyBillingAddress,
+            values: storedBillingAddress,
             message: '',
         } as BillingAddressFormState
     )
 
-    const [values, setValues] = useState<BillingAddressValues>(emptyBillingAddress)
+    const [values, setValues] = useState<BillingAddressValues>(storedBillingAddress)
     const [fieldErrors, setFieldErrors] = useState<BillingFieldErrors>({})
     // Syncs the trimmed values and submit errors back into the controlled fields when the action state changes
     const [previousBillingState, setPreviousBillingState] = useState(billingState)
-    const router = useRouter()
-    const dispatch = useAppDispatch()
 
     // Showing the toast message based on the status
     useEffect(() => {
@@ -216,51 +216,23 @@ const BillingAddress = ({ className }: BillingAddressProps) => {
         })
     }
 
-    const selectTriggerClassName = cn(
-        'h-11! w-full text-foreground shadow-sm',
-        'focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/35',
-        'aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/25',
-        'disabled:cursor-not-allowed disabled:bg-secondary disabled:text-muted-foreground disabled:opacity-100'
-    )
-
     return (
         <section 
             aria-labelledby="billing-address-title" 
             className={cn('w-full', className)}
         >
-            <SectionHeader heading="Billing Address" />
-
             <form 
                 id="billing-address-form"
                 action={submitBillingAddressForm} 
                 noValidate 
                 className="mt-4 flex flex-col gap-2"
             >
-
-                <div className="flex flex-col gap-1.5 mb-2">
-                    <Label id="billing-country-label" htmlFor="billing-country" className="font-semibold text-foreground">
-                        Country/Region
-                    </Label>
-                    <Select value={BILLING_COUNTRY} disabled>
-                        <SelectTrigger
-                            id="billing-country"
-                            aria-labelledby="billing-country-label"
-                            className={selectTriggerClassName}
-                        >
-                            <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectItem value={BILLING_COUNTRY}>{BILLING_COUNTRY}</SelectItem>
-                        </SelectContent>
-                    </Select>
-                    <input type="hidden" name="country" value={BILLING_COUNTRY} />
-                </div>
-
                 <div className="grid grid-cols-2 gap-4">
                     <BillingTextField
                         id="billing-first-name"
                         name="firstName"
                         label="First Name"
+                        required={true}
                         error={fieldErrors.firstName}
                         value={values.firstName}
                         placeholder="Ananya"
@@ -273,6 +245,7 @@ const BillingAddress = ({ className }: BillingAddressProps) => {
                         id="billing-last-name"
                         name="lastName"
                         label="Last Name"
+                        required={true}
                         error={fieldErrors.lastName}
                         value={values.lastName}
                         placeholder="Sharma"
@@ -288,6 +261,7 @@ const BillingAddress = ({ className }: BillingAddressProps) => {
                     name="address"
                     label="Address"
                     hint="House number, street, and area"
+                    required={true}
                     error={fieldErrors.address}
                     value={values.address}
                     placeholder="42, Gandhi Nagar Main Road"
@@ -298,18 +272,24 @@ const BillingAddress = ({ className }: BillingAddressProps) => {
                 />
 
                 <div className="grid grid-cols-1 gap-4 xs:grid-cols-2">
-                    <BillingTextField
-                        id="billing-city"
-                        name="city"
-                        label="City"
-                        error={fieldErrors.city}
-                        value={values.city}
-                        placeholder="Chennai"
-                        autoComplete="address-level2"
-                        maxLength={50}
-                        onChange={(value) => handleFieldChange('city', value)}
-                        onBlur={() => handleFieldBlur('city')}
-                    />
+                    <div className="flex flex-col gap-1.5 mb-2">
+                        <Label id="billing-country-label" htmlFor="billing-country" className="font-semibold text-foreground">
+                            Country/Region
+                        </Label>
+                        <Select value={BILLING_COUNTRY} disabled>
+                            <SelectTrigger
+                                id="billing-country"
+                                aria-labelledby="billing-country-label"
+                                className="select-trigger-billing"
+                            >
+                                <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value={BILLING_COUNTRY}>{BILLING_COUNTRY}</SelectItem>
+                            </SelectContent>
+                        </Select>
+                        <input type="hidden" name="country" value={BILLING_COUNTRY} />
+                    </div>
 
                     <div className="flex flex-col gap-1.5">
                         <Label id="billing-state-label" htmlFor="billing-state" className="font-semibold text-foreground">
@@ -332,7 +312,7 @@ const BillingAddress = ({ className }: BillingAddressProps) => {
                                 aria-invalid={Boolean(fieldErrors.state)}
                                 aria-describedby={fieldErrors.state ? 'billing-state-error' : undefined}
                                 onBlur={() => handleFieldBlur('state')}
-                                className={selectTriggerClassName}
+                                className="select-trigger-billing"
                             >
                                 <SelectValue placeholder="Select state" />
                             </SelectTrigger>
@@ -352,10 +332,24 @@ const BillingAddress = ({ className }: BillingAddressProps) => {
 
                 <div className="grid grid-cols-2 gap-4">
                     <BillingTextField
+                        id="billing-city"
+                        name="city"
+                        label="City"
+                        required={true}
+                        error={fieldErrors.city}
+                        value={values.city}
+                        placeholder="Chennai"
+                        autoComplete="address-level2"
+                        maxLength={50}
+                        onChange={(value) => handleFieldChange('city', value)}
+                        onBlur={() => handleFieldBlur('city')}
+                    />
+                    <BillingTextField
                         id="billing-zip-code"
                         name="zipCode"
                         label="ZIP Code"
                         hint="6-digit PIN code"
+                        required={true}
                         error={fieldErrors.zipCode}
                         value={values.zipCode}
                         placeholder="600001"
@@ -365,11 +359,30 @@ const BillingAddress = ({ className }: BillingAddressProps) => {
                         onChange={(value) => handleFieldChange('zipCode', value.replace(/[^\d]/g, ''))}
                         onBlur={() => handleFieldBlur('zipCode')}
                     />
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                    <BillingTextField
+                        id="billing-email-id"
+                        name="email"
+                        label="Email"
+                        hint="Email address"
+                        error={fieldErrors.email}
+                        value={values.email}
+                        placeholder="example@email.com"
+                        type="email"
+                        autoComplete="email"
+                        inputMode="email"
+                        maxLength={100}
+                        onChange={(value) => handleFieldChange('email', value)}
+                        onBlur={() => handleFieldBlur('email')}
+                    />
                     <BillingTextField
                         id="billing-phone-number"
                         name="phoneNumber"
                         label="Phone Number"
                         hint="10-digit mobile number"
+                        required={true}
                         error={fieldErrors.phoneNumber}
                         value={values.phoneNumber}
                         placeholder="9876543210"

@@ -30,7 +30,10 @@ export const checkoutSlice = createSlice({
             state.sameAsShipping = !state.sameAsShipping;
         },
         saveBillingAddress: (state, action: { payload: BillingAddressValues }) => {
-            state.billingAddress = action.payload;
+            return {
+                ...state,
+                billingAddress: action.payload,
+            }
         },
         saveShippingAddress: (state, action: { payload: BillingAddressValues }) => {
             state.shippingAddress = action.payload;
