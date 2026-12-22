@@ -4,7 +4,7 @@ import { ReactNode } from "react"
 
 export default function CheckoutLayout({ children }: { children: ReactNode }) {
     return (
-        <main className="w-full min-h-screen">
+        <main className="w-full min-dvh">
             <nav className="w-full h-auto container-hd py-5">
                 <Link
                     href="/"

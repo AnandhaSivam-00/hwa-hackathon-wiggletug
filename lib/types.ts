@@ -27,6 +27,15 @@ export interface CartItem {
     itemCount: number;
 }
 
+/** Derived checkout totals shared by the cart preview and mobile action bar. */
+export interface CartSummary {
+    itemCount: number
+    subtotal: number
+    discount: number
+    taxes: number
+    total: number
+}
+
 export type StrengthId = "standard" | "heavy";
 export type RopeId = "apartment" | "extended";
 // export type AddonId = "chew-pack" | "rope-kit" | "suction-pack";

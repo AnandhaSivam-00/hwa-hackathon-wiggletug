@@ -2,7 +2,7 @@ import z from "zod";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
-import { StrengthId, RopeId, PromoState, BillingAddressValues } from "./types";
+import { CartItem, CartSummary, StrengthId, RopeId, PromoState, BillingAddressValues } from "./types";
 
 import { BASE_PRICE, STRENGTH_OPTIONS, ROPE_OPTIONS } from "@/data/product";
 import { BILLING_COUNTRY, BILLING_STATES } from "@/data/checkout";
@@ -15,6 +15,29 @@ export function cn(...inputs: ClassValue[]) {
 
 /** Formats a rupee amount for the storefront. */
 export const formatPrice = (value: number) => `₹${value.toLocaleString("en-IN")}`;
+
+/**
+ * Calculates the checkout line count, subtotal, promo discount, GST, and final total.
+ * @param cartItems - Normalized cart line items
+ * @param promoRate - Applied promo discount rate between 0 and 1
+ * @returns The derived cart totals shared by the preview and mobile bar
+ */
+export const calculateCartSummary = (cartItems: CartItem[], promoRate: number): CartSummary => {
+    const itemCount = cartItems.reduce((count, item) => count + item.itemCount, 0)
+    const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.itemCount, 0)
+    const discount = Math.round(subtotal * promoRate)
+
+    /** GST applied on the discounted order value. */
+    const taxes = Math.round((subtotal - discount) * 0.18)
+
+    return {
+        itemCount,
+        subtotal,
+        discount,
+        taxes,
+        total: subtotal - discount + taxes,
+    }
+}
 
 /**
  * Price of the configured core unit before add-ons.

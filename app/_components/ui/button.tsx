@@ -15,7 +15,7 @@ const buttonVariants = cva(
                 caramel: "border-[1.5px] border-brand-500 bg-transparent text-brand-500 hover:bg-brand-500/10",
                 ghost: "text-foreground hover:bg-foreground/5",
                 link: "text-brand-500 underline-offset-4 hover:underline rounded-md",
-                forest: "bg-forest-300 text-background hover:bg-forest-400 border-[0.8px] border-solid border-transparent [box-shadow:#FFFFFF33_0px_1px_0px_inset,#00000033_0px_1px_2px]",
+                forest: "bg-forest-300 text-primary-foreground hover:bg-forest-400 border-[0.8px] border-solid border-transparent [box-shadow:#FFFFFF33_0px_1px_0px_inset,#00000033_0px_1px_2px]",
                 destructive: "bg-destructive/80 text-destructive-foreground hover:bg-destructive/90 border-[0.8px] border-solid border-transparent [box-shadow:#FFFFFF33_0px_1px_0px_inset,#00000033_0px_1px_2px]",
             },
             size: {
