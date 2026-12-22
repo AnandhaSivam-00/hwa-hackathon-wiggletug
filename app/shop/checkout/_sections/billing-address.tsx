@@ -1,7 +1,9 @@
 'use client'
 
-import { useActionState, useState } from 'react'
+import { useActionState, useEffect, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { z } from 'zod'
+import { toast } from 'sonner'
 
 import { Button } from '@/app/_components/ui/button'
 import { Label } from '@/app/_components/ui/label'
@@ -17,6 +19,8 @@ import { SectionHeader } from '@/app/_components/section-header'
 import BillingTextField from '../_components/billing-text-field'
 import MobileActionBar from '../_components/mobile-action-bar'
 
+import { saveBillingAddress } from '@/lib/features/checkout/checkout-slice'
+import { useAppDispatch } from '@/lib/hooks/store-hooks'
 import { billingAddressSchema, cn, emptyBillingAddress } from '@/lib/utils'
 import type { 
     BillingAddressField, 
@@ -78,7 +82,7 @@ const submitBillingAddress = (
             status: 'error',
             errors,
             values,
-            message: 'Please fix the highlighted fields and try again.',
+            message: 'Please review the highlighted fields and try again.',
         }
     }
 
@@ -134,7 +138,26 @@ const BillingAddress = ({ className }: BillingAddressProps) => {
     const [fieldErrors, setFieldErrors] = useState<BillingFieldErrors>({})
     // Syncs the trimmed values and submit errors back into the controlled fields when the action state changes
     const [previousBillingState, setPreviousBillingState] = useState(billingState)
+    const router = useRouter()
+    const dispatch = useAppDispatch()
 
+    // Showing the toast message based on the status
+    useEffect(() => {
+        if(billingState.status === 'error') {
+            toast.error(billingState.message)
+        }
+        else if(billingState.status === 'success') {
+            toast.success(billingState.message)
+        }
+    }, [billingState.status, billingState.message])
+
+    // Saves a valid billing address and moves the checkout to the payment step
+    useEffect(() => {
+        if(billingState.status === 'success') {
+            dispatch(saveBillingAddress(billingState.values))
+            router.push('/shop/checkout?flow=2')
+        }
+    }, [billingState.status, billingState.values, dispatch, router])
 
     if(billingState !== previousBillingState) {
         setPreviousBillingState(billingState)
@@ -298,7 +321,7 @@ const BillingAddress = ({ className }: BillingAddressProps) => {
                         <Select
                             name="state"
                             required
-                            value={values.state === '' ? undefined : values.state}
+                            value={values.state}
                             onValueChange={(value) => handleFieldChange('state', value as BillingState)}
                             disabled={isSaving}
                         >
@@ -358,18 +381,6 @@ const BillingAddress = ({ className }: BillingAddressProps) => {
                         onBlur={() => handleFieldBlur('phoneNumber')}
                     />
                 </div>
-
-                {billingState.status === 'error' && billingState.message && (
-                    <p role="alert" className="text-xs font-medium text-destructive">
-                        {billingState.message}
-                    </p>
-                )}
-                {billingState.status === 'success' && (
-                    <p role="status" className="rounded-xl bg-ring/10 px-4 py-3 text-xs font-medium text-ring">
-                        {billingState.message}
-                    </p>
-                )}
-
             </form>
 
             <div className="mt-4 hidden items-center justify-end gap-3 md:flex">

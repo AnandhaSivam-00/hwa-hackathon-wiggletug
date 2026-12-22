@@ -2,6 +2,8 @@ import Link from "next/link"
 import Image from "next/image"
 import { ReactNode } from "react"
 
+import { Toaster } from "@/app/_components/ui/sonner"
+
 export default function CheckoutLayout({ children }: { children: ReactNode }) {
     return (
         <main className="w-full min-dvh">
@@ -22,6 +24,8 @@ export default function CheckoutLayout({ children }: { children: ReactNode }) {
             </nav>
 
             {children}
+
+            <Toaster />
         </main>
     )
 }

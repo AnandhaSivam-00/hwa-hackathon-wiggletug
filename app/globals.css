@@ -662,6 +662,34 @@
     padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
 }
 
+/** Sonner styles **/
+.cn-toast-success {
+    --normal-bg: color-mix(in srgb, var(--color-forest-200) 55%, transparent);
+    --normal-border: color-mix(in srgb, var(--popover-foreground) 20%, transparent);
+    --normal-text: var(--foreground);
+}
+
+.cn-toast-warning {
+    --normal-bg: color-mix(in srgb, var(--color-brand-200) 15%, transparent);
+    --normal-border: color-mix(in srgb, var(--color-brand-200) 50%, transparent);
+}
+
+.cn-toast-error {
+    --normal-bg: color-mix(in srgb, var(--destructive) 15%, transparent);
+    --normal-border: color-mix(in srgb, var(--destructive) 20%, transparent);
+    --error-svg: var(--destructive);
+}
+
+.cn-toast-info {
+    --normal-bg: color-mix(in srgb, var(--color-card-accent-top) 15%, transparent);
+    --normal-border: color-mix(in srgb, var(--color-card-accent-bottom) 20%, transparent);
+}
+
+.cn-toast-loading {
+    --normal-bg: color-mix(in srgb, var(--muted) 60%, transparent);
+    --normal-border: var(--border);
+}
+
 /* Lenis smooth scrolling */
 /* html.lenis,
 html.lenis body {
