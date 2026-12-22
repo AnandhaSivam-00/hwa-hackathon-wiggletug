@@ -662,6 +662,10 @@
     padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
 }
 
+@utility select-trigger-billing {
+    @apply h-11! w-full! text-foreground shadow-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/35 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/25 disabled:cursor-not-allowed disabled:bg-secondary disabled:text-muted-foreground disabled:opacity-100;
+}
+
 /** Sonner styles **/
 .cn-toast-success {
     --normal-bg: color-mix(in srgb, var(--color-forest-200) 55%, transparent);

@@ -130,7 +130,7 @@ const CartDrawer = ({ children }: { children: ReactNode }) => {
                             variant='default'
                             className=''
                             disabled={Object.values(visibleItems).length === 0 || pending}
-                            onClick={() => router.replace('/shop/checkout?flow=1', {
+                            onClick={() => router.replace('/shop/checkout?step=1', {
                                 scroll: false
                             })}
                         >

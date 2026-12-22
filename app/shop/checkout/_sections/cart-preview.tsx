@@ -215,7 +215,7 @@ const CartPreview = ({
                                                         ? 'discount-code-error'
                                                         : undefined
                                                 }
-                                                className="h-11 rounded-lg pl-10"
+                                                className="h-11 rounded-md pl-10 text-xxx-small"
                                             />
                                         </div>
                                         {promo.status === 'invalid' && (
