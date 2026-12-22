@@ -130,14 +130,16 @@ const CartDrawer = ({ children }: { children: ReactNode }) => {
                             variant='default'
                             className=''
                             disabled={Object.values(visibleItems).length === 0 || pending}
-                            onClick={() => router.push(`${"/" + pathname.split('/')[1]}/checkout?flow=1`)}
+                            onClick={() => router.replace('/shop/checkout?flow=1', {
+                                scroll: false
+                            })}
                         >
                             <HugeiconsIcon 
                                 icon={PawPrintIcon}
                                 size={20}
                                 strokeWidth={1.3}
                             />
-                            Place the Orders
+                            Place Orders
                         </Button>
                     </DrawerFooter>
                 </DrawerContent>
