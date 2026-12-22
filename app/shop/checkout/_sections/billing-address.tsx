@@ -12,10 +12,10 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/app/_components/ui/select'
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/app/_components/ui/tooltip'
 
 import { SectionHeader } from '@/app/_components/section-header'
 import BillingTextField from '../_components/billing-text-field'
+import MobileActionBar from '../_components/mobile-action-bar'
 
 import { billingAddressSchema, cn, emptyBillingAddress } from '@/lib/utils'
 import type { 
@@ -200,14 +200,6 @@ const BillingAddress = ({ className }: BillingAddressProps) => {
         'disabled:cursor-not-allowed disabled:bg-secondary disabled:text-muted-foreground disabled:opacity-100'
     )
 
-    /**
-     * Scrolls to the order summary so mobile shoppers can check the final price and ordered items.
-     * @returns Nothing; moves the viewport to the cart preview below the form
-     */
-    const handleDetailsClick = () => {
-        document.getElementById('cart-preview')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
-
     return (
         <section 
             aria-labelledby="billing-address-title" 
@@ -216,6 +208,7 @@ const BillingAddress = ({ className }: BillingAddressProps) => {
             <SectionHeader heading="Billing Address" />
 
             <form 
+                id="billing-address-form"
                 action={submitBillingAddressForm} 
                 noValidate 
                 className="mt-4 flex flex-col gap-2"
@@ -281,7 +274,7 @@ const BillingAddress = ({ className }: BillingAddressProps) => {
                     onBlur={() => handleFieldBlur('address')}
                 />
 
-                <div className="grid gap-4 grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 xs:grid-cols-2">
                     <BillingTextField
                         id="billing-city"
                         name="city"
@@ -307,6 +300,7 @@ const BillingAddress = ({ className }: BillingAddressProps) => {
                             required
                             value={values.state === '' ? undefined : values.state}
                             onValueChange={(value) => handleFieldChange('state', value as BillingState)}
+                            disabled={isSaving}
                         >
                             <SelectTrigger
                                 id="billing-state"
@@ -376,30 +370,21 @@ const BillingAddress = ({ className }: BillingAddressProps) => {
                     </p>
                 )}
 
-                <div className="flex items-center justify-end gap-3">
-                    <TooltipProvider delayDuration={150}>
-                        <Tooltip>
-                            <TooltipTrigger asChild>
-                                <Button
-                                    type="button"
-                                    size="lg"
-                                    onClick={handleDetailsClick}
-                                    className="bg-moss text-foreground shadow-soft hover:bg-ring hover:text-primary-foreground md:hidden"
-                                >
-                                    Details
-                                </Button>
-                            </TooltipTrigger>
-                            <TooltipContent side="top" sideOffset={6} className="bg-foreground text-background">
-                                Check the final price and the ordered product details
-                            </TooltipContent>
-                        </Tooltip>
-                    </TooltipProvider>
-
-                    <Button type="submit" size="sm" disabled={isSaving}>
-                        {isSaving ? 'Saving...' : 'Save'}
-                    </Button>
-                </div>
             </form>
+
+            <div className="mt-4 hidden items-center justify-end gap-3 md:flex">
+                <Button
+                    type="submit"
+                    form="billing-address-form"
+                    size="lg"
+                    disabled={isSaving}
+                    className="min-w-40"
+                >
+                    {isSaving ? 'Proceeding...' : 'Proceed to Pay'}
+                </Button>
+            </div>
+
+            <MobileActionBar formId="billing-address-form" isSaving={isSaving} />
         </section>
     )
 }

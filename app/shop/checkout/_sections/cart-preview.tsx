@@ -7,26 +7,30 @@ import {
     Cancel01Icon,
     PawPrintIcon,
     TicketPercentIcon,
-    Tick02Icon,
+    Check,
 } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 
 import { Button } from '@/app/_components/ui/button'
 import { Input } from '@/app/_components/ui/input'
 import { Separator } from '@/app/_components/ui/separator'
+import PreviewCard from '../_components/preview-card'
 
 import { useAppSelector } from '@/lib/hooks/store-hooks'
+import { useMounted } from '@/lib/hooks/use-mounted'
+import { cartSelectors } from '@/lib/features/cart/cart-slice'
 
-import PreviewCard from '../_components/preview-card'
-import { cn, formatPrice } from '@/lib/utils'
-import { emptyPromoState, PromoState } from '@/lib/types'
+import { calculateCartSummary, cn, emptyPromoState, formatPrice } from '@/lib/utils'
+import type { PromoState, CartItem } from '@/lib/types'
+
 import { PROMO_CODES } from '@/data/checkout'
 
 /**
  * Validates the submitted discount code against the storefront promo table.
+ * This is shared between the mobile cart drawer and the desktop cart summary.
  * @returns Applied rate, or an inline error message for the form
  */
-const applyPromoCode = (_previous: PromoState, formData: FormData): PromoState => {
+export const applyPromoCode = (_previous: PromoState, formData: FormData): PromoState => {
     if(formData.get('remove') === 'true') {
         return emptyPromoState
     }
@@ -61,32 +65,38 @@ const applyPromoCode = (_previous: PromoState, formData: FormData): PromoState =
 
 interface CartPreviewProps {
     className?: string
+    promoState?: PromoState
+    promoAction?: (formData: FormData) => void
+    isPromoPending?: boolean
 }
 
 /**
  * Checkout order summary built from the Redux cart.
  * Groups line items, discount code entry, totals and the free-shipping note.
  */
-const CartPreview = ({ className }: CartPreviewProps) => {
-    const cartItems = useAppSelector((state) => state.cart)
-    const [promo, applyPromo, isApplying] = useActionState(applyPromoCode, emptyPromoState)
+const CartPreview = ({
+    className,
+    promoState,
+    promoAction,
+    isPromoPending,
+}: CartPreviewProps) => {
+    const cart = useAppSelector(cartSelectors.selectAll)
+    const isMounted = useMounted()
 
-    const { itemCount, subtotal, discount, taxes, total } = useMemo(() => {
-        const itemCount = cartItems.reduce((count, item) => count + item.itemCount, 0)
-        const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.itemCount, 0)
-        const discount = Math.round(subtotal * promo.rate)
+    // The persisted cart only exists after mount, so the server renders the empty summary
+    const cartItems = useMemo<CartItem[]>(() => isMounted ? cart : [], [isMounted, cart])
+    const [internalPromo, internalApplyPromo, internalIsApplying] = useActionState(
+        applyPromoCode,
+        emptyPromoState
+    )
+    const promo = promoState ?? internalPromo
+    const applyPromo = promoAction ?? internalApplyPromo
+    const isApplying = isPromoPending ?? internalIsApplying
 
-        /** GST applied on the discounted order value. */
-        const taxes = Math.round((subtotal - discount) * 0.18)
-
-        return {
-            itemCount,
-            subtotal,
-            discount,
-            taxes,
-            total: subtotal - discount + taxes,
-        }
-    }, [cartItems, promo.rate])
+    const { subtotal, discount, taxes, total } = useMemo(
+        () => calculateCartSummary(cartItems, promo.rate),
+        [cartItems, promo.rate]
+    )
 
     const hasItems = cartItems.length > 0
 
@@ -96,8 +106,10 @@ const CartPreview = ({ className }: CartPreviewProps) => {
             aria-labelledby="cart-preview-title"
             className={cn('w-full lg:sticky lg:top-24', className)}
         >
+            <h2 id="cart-preview-title" className="sr-only">Order summary</h2>
+
             <div className="overflow-hidden">
-                <div className="px-5 py-3 sm:px-1 lg:px-6 max-h-85 overflow-y-auto scroll-fade scrollbar-thin">
+                <div className="px-5 sm:px-1 py-3 lg:px-6 max-h-50 md:max-h-85 overflow-y-auto overscroll-contain scroll-fade scrollbar-thin">
                     {hasItems ? (
                         <ul aria-label="Items in your order" className="flex flex-col gap-1">
                             {cartItems.map((item) => (
@@ -143,10 +155,10 @@ const CartPreview = ({ className }: CartPreviewProps) => {
 
                         <div className="px-5 py-3 sm:px-1 lg:px-6 sticky bottom-0">
                             {promo.status === 'applied' && promo.code ? (
-                                <div className="flex items-center justify-between gap-3 rounded-xl border border-ring/30 bg-ring/10 px-3 py-2">
+                                <div className="flex items-center justify-between gap-3 rounded-md border border-ring/30 bg-ring/10 px-3 py-2">
                                     <div className="flex min-w-0 items-center gap-2">
                                         <HugeiconsIcon
-                                            icon={Tick02Icon}
+                                            icon={Check}
                                             size={16}
                                             strokeWidth={2.2}
                                             aria-hidden={true}
@@ -219,7 +231,7 @@ const CartPreview = ({ className }: CartPreviewProps) => {
                                     <Button
                                         type="submit"
                                         variant="forest"
-                                        className="h-11 shrink-0 px-5"
+                                        className="h-11 shrink-0 px-5 tracking-wide font-semibold"
                                         disabled={isApplying}
                                     >
                                         {isApplying ? 'Applying' : 'Apply'}

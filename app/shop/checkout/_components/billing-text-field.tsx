@@ -2,6 +2,7 @@ import { Input } from "@/app/_components/ui/input"
 import { Label } from "@/app/_components/ui/label"
 
 import { BillingAddressField } from "@/lib/types"
+import { useFormStatus } from "react-dom"
 
 interface BillingTextFieldProps {
     id: string  /** Unique field id linking the label, input, hint, and error */
@@ -42,6 +43,8 @@ const BillingTextField = ({
     const hintId = hint ? `${id}-hint` : undefined
     const errorId = `${id}-error`
 
+    const { pending } = useFormStatus();
+
     return (
         <div className="flex flex-col justify-between gap-1.5">
             <div className="flex flex-col md:flex-row flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
@@ -73,6 +76,7 @@ const BillingTextField = ({
                 onChange={(event) => onChange(event.target.value)}
                 onBlur={onBlur}
                 className="h-11 rounded-md bg-card"
+                disabled={pending}
             />
 
             <p id={errorId} role="alert" className="min-h-5 text-xs font-medium leading-4 text-destructive">

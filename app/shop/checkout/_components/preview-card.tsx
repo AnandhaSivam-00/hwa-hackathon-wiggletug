@@ -8,10 +8,10 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { Badge } from '@/app/_components/ui/badge'
 
 import { cn, formatPrice } from '@/lib/utils'
-import { PreviewItem } from '@/lib/types'
+import { CartItem } from '@/lib/types'
 
 interface PreviewCardProps {
-    item: PreviewItem
+    item: CartItem
     className?: string
 }
 
@@ -53,7 +53,7 @@ const PreviewCard = ({ item, className }: PreviewCardProps) => {
                     )}
                 </div>
 
-                <Badge variant="forest" className='absolute -right-1.5 -top-1.5 grid min-w-6 place-items-center rounded-full border-2 border-background px-1 py-0.5 font-semibold tabular-nums text-background sm:min-w-7'>
+                <Badge variant="forest" className='absolute -right-1.5 -top-1.5 grid min-w-6 place-items-center rounded-md border-2 border-background px-1 py-0.5 font-semibold tabular-nums text-background sm:min-w-7 group-hover:border-secondary'>
                     {item.itemCount}
                 </Badge>
                 <span className="sr-only">Quantity: {item.itemCount}</span>
