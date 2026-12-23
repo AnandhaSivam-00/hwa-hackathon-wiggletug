@@ -57,7 +57,7 @@ const BillingTextField = ({
                     </span>)}
                 </Label>
                 {hint && (
-                    <p id={hintId} className="text-xxx-small text-muted-foreground">
+                    <p id={hintId} className="text-xs text-muted-foreground">
                         {hint}
                     </p>
                 )}

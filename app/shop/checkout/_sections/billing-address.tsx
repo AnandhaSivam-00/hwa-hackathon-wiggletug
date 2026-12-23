@@ -1,6 +1,6 @@
 'use client'
 
-import { useActionState, useEffect, useState } from 'react'
+import { startTransition, useActionState, useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { z } from 'zod'
 import { toast } from 'sonner'
@@ -155,7 +155,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
     useEffect(() => {
         if(billingState.status === 'success') {
             dispatch(saveBillingAddress(billingState.values))
-            router.push('/shop/checkout?flow=2')
+            router.push('/shop/checkout?step=2')
         }
     }, [billingState.status, billingState.values, dispatch, router])
 
@@ -216,6 +216,20 @@ const BillingAddress = ({ className }: { className?: string }) => {
         })
     }
 
+    /**
+     * Handles the form submission with preventing the default behavior
+     * Redirecting the flow to the form submission action hook
+     * @param e Submit event
+     */
+    const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault()
+        const formData = new FormData(e.currentTarget)
+        
+        startTransition(() => {
+            submitBillingAddressForm(formData)
+        })
+    }
+
     return (
         <section 
             aria-labelledby="billing-address-title" 
@@ -223,7 +237,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
         >
             <form 
                 id="billing-address-form"
-                action={submitBillingAddressForm} 
+                onSubmit={handleSubmit}
                 noValidate 
                 className="mt-4 flex flex-col gap-2"
             >
@@ -299,8 +313,6 @@ const BillingAddress = ({ className }: { className?: string }) => {
                             </span>
                         </Label>
                         <Select
-                            name="state"
-                            required
                             value={values.state}
                             onValueChange={(value) => handleFieldChange('state', value as BillingState)}
                             disabled={isSaving}
@@ -324,6 +336,8 @@ const BillingAddress = ({ className }: { className?: string }) => {
                                 ))}
                             </SelectContent>
                         </Select>
+                        {/* Submits the controlled state value so form resets cannot clear it */}
+                        <input type="hidden" name="state" value={values.state} />
                         <p id="billing-state-error" role="alert" className="min-h-5 text-xs font-medium leading-4 text-destructive">
                             {fieldErrors.state}
                         </p>
@@ -335,6 +349,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
                         id="billing-city"
                         name="city"
                         label="City"
+                        hint="Name of the District or Taluk"
                         required={true}
                         error={fieldErrors.city}
                         value={values.city}
@@ -366,10 +381,10 @@ const BillingAddress = ({ className }: { className?: string }) => {
                         id="billing-email-id"
                         name="email"
                         label="Email"
-                        hint="Email address"
+                        hint="Valid email id (currently in use)"
                         error={fieldErrors.email}
                         value={values.email}
-                        placeholder="example@email.com"
+                        placeholder="example@gmail.com"
                         type="email"
                         autoComplete="email"
                         inputMode="email"

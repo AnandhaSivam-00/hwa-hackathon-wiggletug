@@ -63,6 +63,7 @@ export function CheckoutFlow({ step }: { step: CheckoutFlowStep }) {
     if(step === 2 || step === 3) {
         return (
             <>
+                <SectionHeader heading="Payments" />
                 <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-5 xl:gap-10">
                     <div
                         className={cn(
@@ -80,9 +81,6 @@ export function CheckoutFlow({ step }: { step: CheckoutFlowStep }) {
                         )}
                     >
                         <PaymentMethods selected={method} onSelect={handleSelectMethod} />
-                        <div className="hidden md:block">
-                            <CartPreview />
-                        </div>
                     </div>
                 </div>
 
