@@ -52,7 +52,13 @@ export interface PromoState {
 
 
 /** Order checkout payments */
-export type PaymentStatus = 'idle' | 'processing' | 'paid' | 'error'
+export type PaymentStatus =
+    | "idle" // Initial state
+    | "creating_order" // Creating order with payment gateway
+    | "processing" // Payment processing
+    | "pending" // Payment pending
+    | "paid" // Paid successful
+    | "failed"; // Payment failed
 
 export type PaymentField = 'cardholderName' | 'cardNumber' | 'cvv' | 'expiry'
 
@@ -60,7 +66,13 @@ export type CardBrand = 'mastercard' | 'visa' | 'american-express' | 'discover' 
 
 export type PaymentMethod = 'card' | 'upi' | 'netbanking' | 'wallet' // No cash on delivery options
 
-export type CheckoutPaymentMethod = 'upi' | 'netbanking' | 'credit-card' | 'debit-card'
+// export type CheckoutPaymentMethod = 'upi' | 'netbanking' | 'credit-card' | 'debit-card'
+export type PaymentSelection =
+    | { method: "card"; saveCard: boolean }
+    | { method: "upi"; flow: "qr" }
+    | { method: "upi"; flow: "app"; app: string }
+    | { method: "netbanking"; bankCode: string }
+    | { method: "wallet" | "paylater" | "cardlessEMI"; provider: string };
 
 export type CheckoutFlowStep = 1 | 2 | 3 | 4
 
@@ -113,10 +125,17 @@ export interface BillingAddressFormState {
     message: string
 }
 
+export type ContactInfoType = Pick<BillingAddressValues, 'phoneNumber' | 'email'> & { name: string };
+export type BillingAddressDrivedType = Omit<BillingAddressValues, 'phoneNumber' | 'email' | 'firstName' | 'lastName'>;
+
 export interface CheckoutState {
     stage: 'address' | 'review' | 'payment-method' | 'payment-details' | 'success' | 'failed';
     promo: PromoState;
     billingAddress: BillingAddressValues;
     sameAsShipping: boolean;
-    shippingAddress: BillingAddressValues | null;
+    shippingAddress: BillingAddressDrivedType | null;
+    orderId: string | null;
+    payment: null;
+    status: PaymentStatus;
+    error: string | null;
 }

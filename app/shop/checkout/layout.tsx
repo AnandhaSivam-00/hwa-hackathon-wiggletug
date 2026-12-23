@@ -6,7 +6,7 @@ import { Toaster } from "@/app/_components/ui/sonner"
 
 export default function CheckoutLayout({ children }: { children: ReactNode }) {
     return (
-        <main className="w-full min-dvh">
+        <main className="w-full min-dvh flex flex-col">
             <nav className="w-full h-auto container-hd py-5">
                 <Link
                     href="/"
@@ -22,7 +22,7 @@ export default function CheckoutLayout({ children }: { children: ReactNode }) {
                     />
                 </Link>
             </nav>
-
+            
             {children}
 
             <Toaster />

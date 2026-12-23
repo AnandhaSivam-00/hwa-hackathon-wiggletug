@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { 
-    BillingAddressValues, 
+import {
+    BillingAddressValues,
     CheckoutState,
 } from "@/lib/types";
 import { emptyPromoState, emptyBillingAddress } from "@/lib/utils";
@@ -9,8 +9,13 @@ const initialState: CheckoutState = {
     stage: 'address',
     promo: emptyPromoState,
     billingAddress: emptyBillingAddress,
+    // contact: emptyContactInfo,
     sameAsShipping: true,
     shippingAddress: null,
+    orderId: null,
+    payment: null,
+    status: 'idle',
+    error: null
 }
 
 export const checkoutSlice = createSlice({
@@ -41,12 +46,12 @@ export const checkoutSlice = createSlice({
     }
 })
 
-export const { 
-    clearPromo, 
-    resetCheckout, 
-    setStage, 
-    toggleSameAsShipping, 
-    saveBillingAddress, 
-    saveShippingAddress 
+export const {
+    clearPromo,
+    resetCheckout,
+    setStage,
+    toggleSameAsShipping,
+    saveBillingAddress,
+    saveShippingAddress
 } = checkoutSlice.actions;
 export const checkoutReducer = checkoutSlice.reducer;

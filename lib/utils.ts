@@ -2,7 +2,15 @@ import z from "zod";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
-import { CartItem, CartSummary, StrengthId, RopeId, PromoState, BillingAddressValues } from "./types";
+import { 
+    CartItem, 
+    CartSummary, 
+    StrengthId, 
+    RopeId, 
+    PromoState, 
+    BillingAddressValues, 
+    ContactInfoType 
+} from "./types";
 
 import { BASE_PRICE, STRENGTH_OPTIONS, ROPE_OPTIONS } from "@/data/product";
 import { BILLING_COUNTRY, BILLING_STATES } from "@/data/checkout";
@@ -128,4 +136,10 @@ export const emptyBillingAddress: BillingAddressValues = {
     zipCode: '',
     phoneNumber: '',
     email: ''
+}
+
+export const emptyContactInfo: ContactInfoType = {
+    name: '',
+    email: '',
+    phoneNumber: ''
 }
