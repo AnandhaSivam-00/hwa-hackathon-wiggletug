@@ -4,8 +4,11 @@ import { Invoice03Icon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 
 import { BASE_PRICE } from '@/data/product'
+import { cartSelectors } from '@/lib/features/cart/cart-slice'
 import { useAppSelector } from '@/lib/hooks/store-hooks'
+import { useMounted } from '@/lib/hooks/use-mounted'
 import { useOrderNumber } from '@/lib/hooks/use-order-number'
+import type { CartItem } from '@/lib/types'
 
 import { useCheckoutCard } from './checkout-card-provider'
 import { PaymentCardVisual } from './payment-card-visual'
@@ -16,17 +19,21 @@ import { formatPrice } from '@/lib/utils'
  * @returns The order summary slip sized to fit cleanly within a single desktop viewport
  */
 export function OrderSummaryCard() {
-    const cart = useAppSelector((state) => state.cart)
+    const cart = useAppSelector(cartSelectors.selectAll)
+    const isMounted = useMounted()
+
+    // The persisted cart only exists after mount, so the server renders the base order summary
+    const visibleCart: CartItem[] = isMounted ? cart : []
     const checkoutCard = useCheckoutCard()
 
     const orderNumber = useOrderNumber()
-    const subtotal = cart.length > 0
-        ? cart.reduce((sum, item) => sum + item.price * item.itemCount, 0)
+    const subtotal = visibleCart.length > 0
+        ? visibleCart.reduce((sum, item) => sum + item.price * item.itemCount, 0)
         : BASE_PRICE
     const vat = Math.round(subtotal * 0.2)
     const total = subtotal + vat
-    const productName = cart.length > 0
-        ? cart.map((item) => item.name).join(', ')
+    const productName = visibleCart.length > 0
+        ? visibleCart.map((item) => item.name).join(', ')
         : 'WiggleTug Core'
 
     const summaryRows = [
