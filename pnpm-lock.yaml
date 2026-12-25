@@ -166,9 +166,9 @@ importers:
 
   .:
     dependencies:
-      '@cashfreepayments/pg-react':
-        specifier: ^1.0.3
-        version: 1.0.3(@types/react@19.3.0)(redux@5.0.1)
+      '@cashfreepayments/cashfree-js':
+        specifier: ^1.0.7
+        version: 1.0.7
       '@gsap/react':
         specifier: ^2.1.2
         version: 2.1.2(gsap@3.15.1)(react@19.3.0)
@@ -424,9 +424,6 @@ packages:
 
   '@cashfreepayments/cashfree-js@1.0.7':
     resolution: {integrity: sha512-WRhjGdUgkPdWbq0YoMsi6hRqyT4XTIGUMNnATQsfz0GIDFP2sjtVon/kcihDVtO6pzEZrjded62Do9xK2VkjPQ==}
-
-  '@cashfreepayments/pg-react@1.0.3':
-    resolution: {integrity: sha512-qOT27MEA5GwQVC703aefUpEkyJjV7K/lML8jOmnu46HqarPOirFFgraKudoCQ8BOePkSwTBkgYkllsitC/ymyA==}
 
   '@dotenvx/dotenvx@1.75.1':
     resolution: {integrity: sha512-/BITOC9dmS/edY2zQwZNicQ059O6RKabtQfyEafV0nGtfYRNHYy1DIPiYVcov40+tob9hfmBnbR963dS+EQ1DQ==}
@@ -4125,17 +4122,6 @@ snapshots:
       '@babel/helper-validator-identifier': 7.29.17
 
   '@cashfreepayments/cashfree-js@1.0.7': {}
-
-  '@cashfreepayments/pg-react@1.0.3(@types/react@19.3.0)(redux@5.0.1)':
-    dependencies:
-      '@cashfreepayments/cashfree-js': 1.0.7
-      '@reduxjs/toolkit': 2.16.0(@types/react@19.3.0)(react-redux@9.3.1(@types/react@19.3.0)(react@19.3.0)(redux@5.0.1))(react@19.3.0)
-      react: 19.3.0
-      react-dom: 19.3.0(react@19.3.0)
-      react-redux: 9.3.1(@types/react@19.3.0)(react@19.3.0)(redux@5.0.1)
-    transitivePeerDependencies:
-      - '@types/react'
-      - redux
 
   '@dotenvx/dotenvx@1.75.1':
     dependencies:
