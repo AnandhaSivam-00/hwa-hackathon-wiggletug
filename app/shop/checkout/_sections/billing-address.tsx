@@ -21,7 +21,8 @@ import MobileActionBar from '../_components/mobile-action-bar'
 import { saveBillingAddress } from '@/lib/features/checkout/checkout-slice'
 import { RootState } from '@/lib/store'
 import { useAppDispatch, useAppSelector } from '@/lib/hooks/store-hooks'
-import { billingAddressSchema, cn } from '@/lib/utils'
+import { cn } from '@/lib/utils'
+import { billingAddressSchema } from '@/lib/validations'
 import type { 
     BillingAddressField, 
     BillingAddressFormState, 
@@ -313,6 +314,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
                             </span>
                         </Label>
                         <Select
+                            required
                             value={values.state}
                             onValueChange={(value) => handleFieldChange('state', value as BillingState)}
                             disabled={isSaving}

@@ -1,4 +1,6 @@
 import { ReactNode } from "react";
+import { z } from "zod";
+import { checkoutRequestSchema } from "./validations";
 
 export interface ContextProviderProps {
     children: ReactNode
@@ -15,7 +17,7 @@ export type QuickStepsCardType = readonly {
 
 /**
  * A single normalized line stored in the Redux cart slice, where `price` is the unit price
- * and the line total is `price * itemCount`.
+ * and the line total is `price * quantity`.
  */
 export interface CartItem {
     id: string;
@@ -24,12 +26,12 @@ export interface CartItem {
     alt: string;
     price: number;
     isAttachement: boolean;
-    itemCount: number;
+    quantity: number;
 }
 
 /** Derived checkout totals shared by the cart preview and mobile action bar. */
 export interface CartSummary {
-    itemCount: number
+    quantity: number
     subtotal: number
     discount: number
     taxes: number
@@ -64,15 +66,23 @@ export type PaymentField = 'cardholderName' | 'cardNumber' | 'cvv' | 'expiry'
 
 export type CardBrand = 'mastercard' | 'visa' | 'american-express' | 'discover' | 'other'
 
-export type PaymentMethod = 'card' | 'upi' | 'netbanking' | 'wallet' // No cash on delivery options
+/** Payment options shown in the custom checkout. */
+export type CheckoutPaymentMethod =
+    | 'upi-id'
+    | 'upi-qr'
+    | 'upi-mobile'
+    | 'credit-card'
+    | 'debit-card'
+    | 'netbanking'
 
-// export type CheckoutPaymentMethod = 'upi' | 'netbanking' | 'credit-card' | 'debit-card'
+export type PaymentMethod = CheckoutPaymentMethod // No cash on delivery options
+
 export type PaymentSelection =
-    | { method: "card"; saveCard: boolean }
-    | { method: "upi"; flow: "qr" }
-    | { method: "upi"; flow: "app"; app: string }
-    | { method: "netbanking"; bankCode: string }
-    | { method: "wallet" | "paylater" | "cardlessEMI"; provider: string };
+    | { method: "upi-id"; upiId: string }
+    | { method: "upi-qr" }
+    | { method: "upi-mobile"; app: string }
+    | { method: "credit-card" | "debit-card"; saveCard: boolean }
+    | { method: "netbanking"; bankCode: string };
 
 export type CheckoutFlowStep = 1 | 2 | 3 | 4
 
@@ -138,4 +148,10 @@ export interface CheckoutState {
     payment: null;
     status: PaymentStatus;
     error: string | null;
+}
+
+export type CheckoutRequest = z.infer<typeof checkoutRequestSchema>
+export type CheckoutResponse = {
+    paymentSessionId: string;
+    orderId: string;
 }
