@@ -87,8 +87,8 @@ const CartItem = ({
                 </h5>
 
                 <p className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                    <span className="text-sm font-semibold text-muted-foreground sm:text-base">{formatPrice(item.price * item.itemCount)}</span>
-                    {item.itemCount > 1 && (
+                    <span className="text-sm font-semibold text-muted-foreground sm:text-base">{formatPrice(item.price * item.quantity)}</span>
+                    {item.quantity > 1 && (
                         <span className="text-xs text-muted-foreground/80 block! w-full mt-3">{formatPrice(item.price)} each</span>
                     )}
                 </p>
@@ -122,7 +122,7 @@ const CartItem = ({
                     className="ms-0 sm:ms-2 self-center flex min-h-5 items-center justify-center text-sm font-bold text-foreground tabular-nums sm:text-base"
                 >
                     <span className="sr-only">Quantity:</span>
-                    {item.itemCount}
+                    {item.quantity}
                 </span>
 
                 <Button
@@ -131,7 +131,7 @@ const CartItem = ({
                     size="iconSm"
                     disabled={isPending}
                     onClick={handleDecrease}
-                    aria-label={item.itemCount <= 1
+                    aria-label={item.quantity <= 1
                         ? `Remove ${item.name} from cart`
                         : `Decrease quantity of ${item.name}`}
                     className="h-auto min-h-8 flex-1 rounded-sm px-0"

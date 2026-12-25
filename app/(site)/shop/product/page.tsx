@@ -15,7 +15,7 @@ import {
 } from '@/app/_components/ui/card'
 import { PRODUCTS } from '@/data/product'
 
-import { addToCart, cartSelectors, updateItemCount } from '@/lib/features/cart/cart-slice'
+import { addToCart, cartSelectors, updateQuantity } from '@/lib/features/cart/cart-slice'
 import { useAppDispatch, useAppSelector } from '@/lib/hooks/store-hooks'
 import { useMounted } from '@/lib/hooks/use-mounted'
 
@@ -87,7 +87,7 @@ const ProductPage = () => {
                                             <Button
                                                 variant="caramel"
                                                 className="flex-1 px-0"
-                                                onClick={() => dispatch(updateItemCount({
+                                                onClick={() => dispatch(updateQuantity({
                                                     id: product.id,
                                                     price: product.price,
                                                     action: 'add'
@@ -101,12 +101,12 @@ const ProductPage = () => {
                                                 />
                                             </Button>
 
-                                            <span className='text-data font-semibold'>{cartItem?.itemCount}</span>
+                                            <span className='text-data font-semibold'>{cartItem?.quantity}</span>
                                             
                                             <Button
                                                 variant="caramel"
                                                 className="flex-1 px-0"
-                                                onClick={() => dispatch(updateItemCount({
+                                                onClick={() => dispatch(updateQuantity({
                                                     id: product.id,
                                                     price: product.price,
                                                     action: 'remove'
@@ -124,7 +124,7 @@ const ProductPage = () => {
                                         <Button
                                             variant="caramel"
                                             className="w-auto"
-                                            onClick={() => dispatch(addToCart({ ...product, itemCount: 1 }))}
+                                            onClick={() => dispatch(addToCart({ ...product, quantity: 1 }))}
                                         >
                                             Add to Cart
                                         </Button>

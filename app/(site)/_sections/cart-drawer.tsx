@@ -21,7 +21,7 @@ import { Button } from '../../_components/ui/button'
 
 import { useAppDispatch, useAppSelector } from '@/lib/hooks/store-hooks'
 import { useMounted } from '@/lib/hooks/use-mounted'
-import { cartSelectors, removeFromCart, updateItemCount } from '@/lib/features/cart/cart-slice'
+import { cartSelectors, removeFromCart, updateQuantity } from '@/lib/features/cart/cart-slice'
 import { getLenis } from '@/lib/lenis'
 import { useLinkStatus } from 'next/link'
 
@@ -89,17 +89,17 @@ const CartDrawer = ({ children }: { children: ReactNode }) => {
                                     item={item}
                                     isPending={pending}
                                     handleRemove={() => dispatch(removeFromCart(item.id))}
-                                    handleIncrease={() => dispatch(updateItemCount({ 
+                                    handleIncrease={() => dispatch(updateQuantity({ 
                                         id: item.id, 
                                         price: item.price, 
                                         action: 'add' 
                                     }))}
                                     handleDecrease={() => {
-                                        if(item.itemCount <= 1) {
+                                        if(item.quantity <= 1) {
                                             dispatch(removeFromCart(item.id))
                                         }
                                         else {
-                                            dispatch(updateItemCount({ 
+                                            dispatch(updateQuantity({ 
                                                 id: item.id, 
                                                 price: item.price, 
                                                 action: 'remove' 

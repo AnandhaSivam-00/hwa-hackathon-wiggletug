@@ -3,7 +3,7 @@ import { createSelector } from "@reduxjs/toolkit";
 import { cartSelectors } from "./cart-slice";
 
 export const selectSubTotal = (state: RootState) => {
-    return cartSelectors.selectAll(state).reduce((acc, item) => acc + item.price * item.itemCount, 0);
+    return cartSelectors.selectAll(state).reduce((acc, item) => acc + item.price * item.quantity, 0);
 }
 
 export const selectTotals = createSelector(selectSubTotal, (state) => state.checkout.promo, (subtotal, promo) => {
