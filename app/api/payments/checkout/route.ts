@@ -79,7 +79,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
                 },
                 cart_details: {
                     customer_shipping_address: {
-                        full_name: !shippingAddress ? billingAddress.firstName + " " + billingAddress.lastName : shippingAddress.firstName + " " + shippingAddress.lastName,
+                        full_name: !shippingAddress ? contactInfo.name : shippingAddress.firstName + " " + shippingAddress.lastName,
                         country: !shippingAddress ? billingAddress.country : shippingAddress.country,
                         city: !shippingAddress ? billingAddress.city : shippingAddress.city,
                         state: !shippingAddress ? billingAddress.state : shippingAddress.state,
@@ -87,7 +87,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
                         address_1: !shippingAddress ? billingAddress.address : shippingAddress.address
                     },
                     customer_billing_address: {
-                        full_name: billingAddress.firstName + " " + billingAddress.lastName,
+                        full_name: contactInfo.name,
                         country: billingAddress.country,
                         city: billingAddress.city,
                         state: billingAddress.state,

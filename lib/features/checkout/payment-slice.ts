@@ -1,6 +1,8 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { 
     CardBrand, 
+    CheckoutRequestType, 
+    CheckoutResponseType, 
     PaymentMethod, 
     PaymentState, 
     PaymentStatus 
@@ -11,6 +13,39 @@ const initialState: PaymentState = {
     status: 'idle',
     error: null,
 }
+
+export const createOrder = createAsyncThunk<
+    CheckoutResponseType,
+    CheckoutRequestType,
+    { rejectValue: string, state: { payment: PaymentState }}
+>(
+    'payment/createOrder',
+    async (body, { rejectWithValue }) => {
+        try {
+            const response = await fetch('/api/payments/checkout', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(body),
+            })
+
+            const data = await response.json()
+
+            if(!response.ok) {
+                return rejectWithValue(data.message);
+            }
+
+            return data;
+        } 
+        catch(error: any) {
+            return rejectWithValue(error.message || 'An unknown error occured');
+        }
+    },
+    {
+        
+    }
+)
 
 export const paymentSlice = createSlice({
     name: 'payment',
@@ -40,6 +75,19 @@ export const paymentSlice = createSlice({
         setOtpExpiresAt: (state, action: { payload: number }) => {
             state.otpExpiresAt = action.payload;
         },
+    },
+    extraReducers: (builder) => {
+        builder
+            .addCase(createOrder.pending, (state) => {
+                state.status = 'creating_order';
+            })
+            .addCase(createOrder.fulfilled, (state, action) => {
+                state.status = 'processing';
+            })
+            .addCase(createOrder.rejected, (state, action) => {
+                state.status = 'failed';
+                state.error = action.payload as string | null;
+            });
     }
 })
 

@@ -98,9 +98,11 @@ declare module '@cashfreepayments/cashfree-js' {
         }
         cardExpiry: {
             cardExpiry?: string
+            placeholder?: string
         }
         cardCvv: {
             cvvLength?: string | number
+            placeholder?: string
         }
         savePaymentInstrument: {
             label?: string

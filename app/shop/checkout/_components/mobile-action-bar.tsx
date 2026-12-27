@@ -1,13 +1,13 @@
 'use client'
 
+import Link from 'next/link'
 import { useActionState, useEffect, useMemo, useState } from 'react'
-import { Cancel01Icon, ChevronUp, ShoppingBag01Icon } from '@hugeicons/core-free-icons'
+import { ChevronUp, ShoppingBag01Icon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 
 import { Button } from '@/app/_components/ui/button'
 import {
     Drawer,
-    DrawerClose,
     DrawerContent,
     DrawerDescription,
     DrawerHeader,
@@ -28,18 +28,33 @@ import { getLenis } from '@/lib/lenis'
 import { calculateCartSummary, cn, emptyPromoState, formatPrice } from '@/lib/utils'
 
 interface MobileActionBarProps {
+    /** Form submitted by the action button when it acts as a submit button */
     formId?: string
+    /** Action button label */
+    label?: string
+    /** Action button label while the form is pending */
+    pendingLabel?: string
     isSaving?: boolean
+    disabled?: boolean
+    /** Click handler for button actions that are not form submits */
+    onAction?: () => void
+    /** Destination for link actions such as the confirmation step */
+    href?: string
     className?: string
 }
 
 /**
- * Fixed mobile checkout bar with the order total drawer trigger and the form save action.
- * Hidden from the md breakpoint upward where the form renders its own save button.
+ * Fixed mobile checkout bar with the order total drawer trigger and the current step action.
+ * Hidden from the md breakpoint upward where each step renders its own desktop button.
  */
 const MobileActionBar = ({
     formId = 'billing-address-form',
+    label = 'Pay',
+    pendingLabel = 'Proceeding...',
     isSaving = false,
+    disabled = false,
+    onAction,
+    href,
     className,
 }: MobileActionBarProps) => {
     const [isCartOpen, setIsCartOpen] = useState(false)
@@ -60,7 +75,7 @@ const MobileActionBar = ({
     // The persisted cart only exists after mount, so the server renders the empty total
     const cartItems = useMemo<CartItem[]>(() => isMounted ? cart : [], [isMounted, cart])
     const [promo, applyPromo, isApplyingPromo] = useActionState(applyPromoCode, emptyPromoState)
-    const { itemCount, total } = useMemo(
+    const { quantity, total } = useMemo(
         () => calculateCartSummary(cartItems, promo.rate),
         [cartItems, promo.rate]
     )
@@ -86,7 +101,7 @@ const MobileActionBar = ({
         return null
     }
 
-    const totalLabel = `Open order summary. Total ${formatPrice(total)}${itemCount > 0 ? ` for ${itemCount} ${itemCount === 1 ? 'item' : 'items'}` : ''}`
+    const totalLabel = `Open order summary. Total ${formatPrice(total)}${quantity > 0 ? ` for ${quantity} ${quantity === 1 ? 'item' : 'items'}` : ''}`
 
     return (
         <>
@@ -176,15 +191,22 @@ const MobileActionBar = ({
                         </DrawerContent>
                     </Drawer>
 
-                    <Button
-                        type="submit"
-                        form={formId}
-                        size="lg"
-                        disabled={isSaving}
-                        className="min-w-28 shrink-0 px-6 active:scale-100"
-                    >
-                        {isSaving ? 'Proceeding...' : 'Pay'}
-                    </Button>
+                    {href ? (
+                        <Button asChild size="lg" className="min-w-28 shrink-0 px-6 active:scale-100">
+                            <Link href={href}>{label}</Link>
+                        </Button>
+                    ) : (
+                        <Button
+                            type={onAction ? 'button' : 'submit'}
+                            form={onAction ? undefined : formId}
+                            onClick={onAction}
+                            size="lg"
+                            disabled={isSaving || disabled}
+                            className="min-w-28 shrink-0 px-6 active:scale-100"
+                        >
+                            {isSaving ? pendingLabel : label}
+                        </Button>
+                    )}
                 </div>
             </nav>
         </>

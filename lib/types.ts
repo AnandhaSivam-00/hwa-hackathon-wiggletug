@@ -1,6 +1,15 @@
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 import { z } from "zod";
-import { checkoutRequestSchema } from "./validations";
+
+import type { BILLING_COUNTRY, BillingState } from "@/data/checkout";
+
+import type {
+    checkoutRequestSchema,
+    contactInfoSchema,
+    shippingAddressPayloadSchema,
+} from "./validations";
+
+export type { BillingState } from "@/data/checkout";
 
 export interface ContextProviderProps {
     children: ReactNode
@@ -101,8 +110,6 @@ export interface PaymentState {
 }
 
 /** Billing address form */
-export type BillingState = 'Tamilnadu' | 'Keralam' | 'Pondicherry'
-
 export type BillingAddressField =
     | 'country'
     | 'firstName'
@@ -116,15 +123,15 @@ export type BillingAddressField =
 
 /** Editable billing address values, with `state` empty until a state is picked. */
 export interface BillingAddressValues {
-    country: string
-    firstName: string
-    lastName: string
-    address: string
-    city: string
-    state: BillingState | ''
-    zipCode: string
-    phoneNumber: string
-    email: string
+    country: typeof BILLING_COUNTRY;
+    firstName: string;
+    lastName: string;
+    address: string;
+    city: string;
+    state: BillingState;
+    zipCode: string;
+    phoneNumber: string;
+    email: string;
 }
 
 /** Billing address form outcome reported by the submit action. */
@@ -135,23 +142,23 @@ export interface BillingAddressFormState {
     message: string
 }
 
-export type ContactInfoType = Pick<BillingAddressValues, 'phoneNumber' | 'email'> & { name: string };
-export type BillingAddressDrivedType = Omit<BillingAddressValues, 'phoneNumber' | 'email' | 'firstName' | 'lastName'>;
+export type ContactInfo = z.infer<typeof contactInfoSchema>;
+export type ShippingAddress = z.infer<typeof shippingAddressPayloadSchema>;
 
 export interface CheckoutState {
     stage: 'address' | 'review' | 'payment-method' | 'payment-details' | 'success' | 'failed';
     promo: PromoState;
     billingAddress: BillingAddressValues;
     sameAsShipping: boolean;
-    shippingAddress: BillingAddressDrivedType | null;
+    shippingAddress: ShippingAddress | null;
     orderId: string | null;
     payment: null;
     status: PaymentStatus;
     error: string | null;
 }
 
-export type CheckoutRequest = z.infer<typeof checkoutRequestSchema>
-export type CheckoutResponse = {
+export type CheckoutRequestType = z.infer<typeof checkoutRequestSchema>
+export type CheckoutResponseType = {
     paymentSessionId: string;
     orderId: string;
 }

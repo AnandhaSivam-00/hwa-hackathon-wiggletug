@@ -8,7 +8,7 @@ import {
     RopeId, 
     PromoState, 
     BillingAddressValues, 
-    ContactInfoType 
+    ContactInfo 
 } from "./types";
 
 import { BASE_PRICE, STRENGTH_OPTIONS, ROPE_OPTIONS } from "@/data/product";
@@ -81,13 +81,13 @@ export const emptyBillingAddress: BillingAddressValues = {
     lastName: '',
     address: '',
     city: '',
-    state: '',
+    state: 'Tamilnadu',
     zipCode: '',
     phoneNumber: '',
     email: ''
 }
 
-export const emptyContactInfo: ContactInfoType = {
+export const emptyContactInfo: ContactInfo = {
     name: '',
     email: '',
     phoneNumber: ''

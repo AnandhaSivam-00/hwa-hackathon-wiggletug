@@ -81,13 +81,22 @@ export const billingAddressSchema = z.object({
 })
 
 export const billingAddressPayloadSchema = z.strictObject({
-    ...addressFieldSchema.shape,
+    ...addressFieldSchema.omit({ 
+        firstName: true,
+        lastName: true,
+        phoneNumber: true, 
+        email: true 
+    }).shape,
+})
+
+export const shippingAddressPayloadSchema = z.strictObject({
+    ...addressFieldSchema.omit({ phoneNumber: true, email: true }).shape,
 })
 
 // Customer contact details attached to the order.
 export const contactInfoSchema = z.object({
     name: nameFieldSchema('name'),
-    email: emailFieldSchema,
+    email: emailFieldSchema.optional(),
     phoneNumber: phoneNumberFieldSchema,
 })
 
@@ -123,7 +132,7 @@ export const checkoutRequestSchema = z.strictObject({
     cartItems: cartItemPayloadSchema,
     contactInfo: contactInfoSchema,
     billingAddress: billingAddressPayloadSchema,
-    shippingAddress: billingAddressPayloadSchema.optional(),
+    shippingAddress: shippingAddressPayloadSchema.optional(),
     promo: z.strictObject({
         code: z.string().trim().min(1).max(32),
     }).optional(),

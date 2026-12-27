@@ -56,7 +56,7 @@ const submitBillingAddress = (
     formData: FormData
 ): BillingAddressFormState => {
     const values: BillingAddressValues = {
-        country: readFormValue(formData, 'country') || BILLING_COUNTRY,
+        country: BILLING_COUNTRY,
         firstName: readFormValue(formData, 'firstName'),
         lastName: readFormValue(formData, 'lastName'),
         address: readFormValue(formData, 'address'),
@@ -233,7 +233,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
 
     return (
         <section 
-            aria-labelledby="billing-address-title" 
+            aria-labelledby="billing-address" 
             className={cn('w-full', className)}
         >
             <form 

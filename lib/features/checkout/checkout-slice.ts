@@ -1,7 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
-import {
+import type {
     BillingAddressValues,
     CheckoutState,
+    ShippingAddress,
 } from "@/lib/types";
 import { emptyPromoState, emptyBillingAddress } from "@/lib/utils";
 
@@ -40,7 +41,7 @@ export const checkoutSlice = createSlice({
                 billingAddress: action.payload,
             }
         },
-        saveShippingAddress: (state, action: { payload: BillingAddressValues }) => {
+        saveShippingAddress: (state, action: { payload: ShippingAddress }) => {
             state.shippingAddress = action.payload;
         },
     }

@@ -442,26 +442,18 @@
         will-change: transform, opacity;
     }
 
-    /* Cashfree injects a fixed-width layout and field mounts, so match the checkout form geometry */
-    .cashfree-checkout #cashfree {
+    .cashfree-field-host > div,
+    .cashfree-field-host iframe {
         width: 100% !important;
-        padding: 0 !important;
-        background: transparent !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box;
     }
 
-    .cashfree-checkout :is(#cardNumber, #cardHolder, #cardExpiry, #cardCvv, #save) {
-        width: 100% !important;
-        min-width: 0;
-    }
-
-    .cashfree-checkout #cardNumber {
-        flex: 1 1 auto;
-    }
-
-    .cashfree-checkout :is(#cardNumber, #cardHolder, #cardExpiry, #cardCvv, #save) > div,
-    .cashfree-checkout :is(#cardNumber, #cardHolder, #cardExpiry, #cardCvv, #save) iframe {
-        width: 100% !important;
-        min-width: 0;
+    .cashfree-field-host iframe {
+        display: block;
+        border: 0;
+        background: transparent;
     }
 }
 
