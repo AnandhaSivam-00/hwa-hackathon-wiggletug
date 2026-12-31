@@ -16,7 +16,7 @@ export async function GET(
             }, { status: 400 });
         }
         
-        const result = await fetch(`${getCashfreeBaseUrl()}/pg/orders/${orderId}`, {
+        const result = await fetch(`${getCashfreeBaseUrl()}/orders/${orderId}`, {
             method: 'GET',
             headers: {
                 "x-client-id": process.env.CASHFREE_APP_ID!,
@@ -55,7 +55,7 @@ export async function GET(
 
         return NextResponse.json({
             cfOrderId: data.cf_order_id,
-            currentOrderStatus: data.order_status,
+            currentOrderStatus: orderStatus,
             orderExpiredAt: data.order_expiry_time
         });
     }

@@ -19,7 +19,7 @@ import { useAppDispatch, useAppSelector } from '@/lib/hooks/store-hooks'
 
 import { cn } from '@/lib/utils'
 
-import { createOrder, setPaymentError, setStatus } from '@/lib/features/checkout/payment-slice'
+import { createOrder, setPaymentError, setStatus, verifyOrder } from '@/lib/features/checkout/payment-slice'
 import { selectCheckoutPayload } from '@/lib/features/checkout/checkout-selector'
 
 const cardNumberOptions: CashfreeCreateOptions<'cardNumber'> = {
@@ -100,10 +100,10 @@ const PaymentForm = ({ className }: { className?: string }) => {
 
     const handleSubmitCardDetailsForm = async (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
-        if(!cashfree || isPaying || !checkoutPayload) return;
+        if(!cashfree || !checkoutPayload) return;
 
         try{
-            const { paymentSessionId } = await dispatch(createOrder(checkoutPayload)).unwrap()
+            const { paymentSessionId, orderId } = await dispatch(createOrder(checkoutPayload)).unwrap()
 
             const result = await cashfree.pay({
                 paymentMethod: cardNumber.componentRef.current!,
@@ -118,9 +118,13 @@ const PaymentForm = ({ className }: { className?: string }) => {
                 dispatch(setStatus('pending'))
                 return;
             }
+            else {
+                await dispatch(verifyOrder(orderId))
+            }
         }
         catch(error: unknown) {
             console.error('Payment error:', error);
+            dispatch(setPaymentError(error instanceof Error ? error.message : 'Payment failed'))
         }
     }
 

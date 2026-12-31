@@ -63,7 +63,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         }
 
 
-        const result = await fetch(`${getCashfreeBaseUrl()}/pg/orders`, {
+        const result = await fetch(`${getCashfreeBaseUrl()}/orders`, {
             method: 'POST',
             headers: {
                 "x-client-id": process.env.CASHFREE_APP_ID!,

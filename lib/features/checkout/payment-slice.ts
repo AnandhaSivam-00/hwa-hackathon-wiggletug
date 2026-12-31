@@ -133,6 +133,7 @@ export const paymentSlice = createSlice({
                 state.status = action.payload.currentOrderStatus;
             })
             .addCase(verifyOrder.rejected, (state, action) => {
+                state.status = 'pending';
                 state.error = action.payload ?? action.error.message ?? 'An unknown error occurred';
             })
     }
