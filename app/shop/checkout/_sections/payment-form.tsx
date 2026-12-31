@@ -18,7 +18,7 @@ import CashfreeInputElement from '../_components/cashfree-input-element'
 import MobileActionBar from '../_components/mobile-action-bar'
 
 import { cn } from '@/lib/utils'
-import { createOrder } from '@/lib/features/checkout/payment-slice'
+import { createOrder, paymentFailed } from '@/lib/features/checkout/payment-slice'
 import { selectCheckoutPayload } from '@/lib/features/checkout/checkout-selector'
 
 const cardNumberOptions: CashfreeCreateOptions<'cardNumber'> = {
@@ -90,11 +90,6 @@ const PaymentForm = ({ className }: { className?: string }) => {
         options: cardHolderOptions
     })
 
-    const isAllCompleted = cardNumber.isComplete && 
-        cardCvv.isComplete && 
-        cardExpiry.isComplete && 
-        cardHolderName.isComplete
-
     useEffect(() => {
         if(!cardCvv.componentRef.current || !cardNumber.value?.cvvLength) return;
 
@@ -110,12 +105,20 @@ const PaymentForm = ({ className }: { className?: string }) => {
         try{
             const { paymentSessionId } = await dispatch(createOrder(checkoutPayload)).unwrap()
 
-            cashfree.pay({
+            const result = await cashfree.pay({
                 paymentMethod: cardNumber.componentRef.current!,
-                paymentSessionId
+                paymentSessionId,
+                redirect: 'if_required'
             })
+
+            if('error' in result) {
+                dispatch(paymentFailed(result.error?.message || 'Payment failed unconditionally'))
+            }
+            else if(result.redirect) {
+                return;
+            }
         }
-        catch {
+        catch(error: unknown) {
             // The failure message is stored in payment state by the thunk.
         }
     }
@@ -172,7 +175,7 @@ const PaymentForm = ({ className }: { className?: string }) => {
                     type="submit"
                     form="card-details-form"
                     size="lg"
-                    disabled={isPaying || isAllCompleted}
+                    disabled={isPaying}
                     className="min-w-40"
                 >
                     {isPaying ? "Processing" : "Pay Now"}
@@ -182,6 +185,7 @@ const PaymentForm = ({ className }: { className?: string }) => {
             <MobileActionBar 
                 formId="card-details-form" 
                 isSaving={isPaying}
+                disabled={isPaying}
             />
         </section>
     )

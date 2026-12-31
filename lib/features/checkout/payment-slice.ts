@@ -1,4 +1,4 @@
-import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { 
     CardBrand, 
     CheckoutRequestType, 
@@ -12,6 +12,8 @@ const initialState: PaymentState = {
     method: null,
     status: 'idle',
     error: null,
+    paymentSessionId: null,
+    orderId: null,
 }
 
 export const createOrder = createAsyncThunk<
@@ -33,17 +35,20 @@ export const createOrder = createAsyncThunk<
             const data = await response.json()
 
             if(!response.ok) {
-                return rejectWithValue(data.message);
+                return rejectWithValue(data.message ?? 'Request Failed');
             }
 
             return data;
         } 
-        catch(error: any) {
-            return rejectWithValue(error.message || 'An unknown error occured');
+        catch(error: unknown) {
+            return rejectWithValue(error instanceof Error ? error.message : 'An unknown error occured');
         }
     },
     {
-        
+        condition: (_, { getState }) => {
+            const status = getState().payment.status;
+            return status !== 'creating_order' && status !== 'processing';
+        },
     }
 )
 
@@ -58,35 +63,46 @@ export const paymentSlice = createSlice({
             return initialState;
         },
         clearPaymentError: (state) => {
-            state.error = null; // It only cleared the error but doesn't reset anything, and also the payment status is still in error. 
+            state.error = null;
+            state.status = 'idle';
         },
-        selectPaymentMethod: (state, action: { payload: PaymentMethod }) => {
+        selectPaymentMethod: (state, action: PayloadAction<PaymentMethod>) => {
             state.method = action.payload;
         },
-        setCardDetails: (state, action: { payload: { holderName: string; lastFour: string; brand: CardBrand } }) => {
+        setCardDetails: (state, action: PayloadAction<{ holderName: string; lastFour: string; brand: CardBrand }>) => {
             state.cardHolderName = action.payload.holderName;
             state.lastFourDigits = action.payload.lastFour;
             state.cardBrand = action.payload.brand;
         },
-        setUpiDetails: (state, action: { payload: { upiId: string; bank: string } }) => {
+        setUpiDetails: (state, action: PayloadAction<{ upiId: string; bank: string }>) => {
             state.upiId = action.payload.upiId;
             state.selectedBank = action.payload.bank;
         },
-        setOtpExpiresAt: (state, action: { payload: number }) => {
+        setOtpExpiresAt: (state, action: PayloadAction<number>) => {
             state.otpExpiresAt = action.payload;
         },
+        paymentFailed: (state, action: PayloadAction<string>) => {
+            state.status = 'failed';
+            state.error = action.payload;
+        }
     },
     extraReducers: (builder) => {
         builder
             .addCase(createOrder.pending, (state) => {
+                state.error = null;
+                state.paymentSessionId = null;
+                state.orderId = null;
                 state.status = 'creating_order';
             })
             .addCase(createOrder.fulfilled, (state, action) => {
                 state.status = 'processing';
+                state.paymentSessionId = action.payload.paymentSessionId;
+                state.orderId = action.payload.orderId;
+
             })
             .addCase(createOrder.rejected, (state, action) => {
                 state.status = 'failed';
-                state.error = action.payload as string | null;
+                state.error = action.payload ?? action.error.message ?? 'An unknown error occurred';
             });
     }
 })
@@ -98,6 +114,7 @@ export const {
     selectPaymentMethod, 
     setCardDetails, 
     setUpiDetails, 
-    setOtpExpiresAt 
+    setOtpExpiresAt,
+    paymentFailed
 } = paymentSlice.actions;
 export const paymentReducer = paymentSlice.reducer;

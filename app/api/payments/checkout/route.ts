@@ -35,7 +35,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         } = parsed.data;
 
         let currentPriceAndQuantity: { price: number; quantity: number }[];
-        const customerId = `cust_${createHmac('sha256', process.env.CUSTOMER_ID_SECRET!)
+        const customerId = `cust_${createHmac('sha256', process.env.CASHFREE_APP_ID!)
             .update(contactInfo.phoneNumber.slice(-10))
             .digest('hex')
             .slice(0, 32)}`;
@@ -117,7 +117,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
                 ).total,
                 order_currency: "INR",
                 order_meta: {
-                    return_url: "******"
+                    return_url: "http://localhost:3000/shop/checkout/confirmed"
                 },
                 // order_expiry_time: "2025-10-15T10:30:00Z"
             })
@@ -130,7 +130,6 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
             return NextResponse.json({ 
                 type: errorData.type,
                 error: 'Failed to create order',
-
             }, { status: 500 });
         }
 
@@ -140,7 +139,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
             orderId: data.order_id
         });
     }
-    catch(error) {
+    catch(error: unknown) {
         return NextResponse.json({
             type: 'api_error',
             error: 'Internal Server Error' 
