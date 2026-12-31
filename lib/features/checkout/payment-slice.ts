@@ -55,7 +55,7 @@ export const createOrder = createAsyncThunk<
 
 export const verifyOrder = createAsyncThunk<
     VerifyOrderResponseType,
-    { orderId: string },
+    string,
     { rejectValue: string }
 >(
     'payment/verifyOrder',
@@ -96,15 +96,15 @@ export const paymentSlice = createSlice({
             state.error = null;
             state.status = 'idle';
         },
+        setPaymentError: (state, action: PayloadAction<string>) => {
+            state.error = action.payload;
+            state.status = 'failed';
+        },
         selectPaymentMethod: (state, action: PayloadAction<PaymentMethod>) => {
             state.method = action.payload;
         },
         setOtpExpiresAt: (state, action: PayloadAction<number>) => {
             state.otpExpiresAt = action.payload;
-        },
-        paymentFailed: (state, action: PayloadAction<string>) => {
-            state.status = 'failed';
-            state.error = action.payload;
         }
     },
     extraReducers: (builder) => {
@@ -144,6 +144,6 @@ export const {
     clearPaymentError, 
     selectPaymentMethod,  
     setOtpExpiresAt,
-    paymentFailed
+    setPaymentError
 } = paymentSlice.actions;
 export const paymentReducer = paymentSlice.reducer;

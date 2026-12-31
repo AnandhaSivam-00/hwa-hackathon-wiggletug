@@ -3,6 +3,11 @@
 import { useEffect, type SubmitEvent } from 'react'
 
 import type { CashfreeCreateOptions } from '@cashfreepayments/cashfree-js'
+import { Button } from '@/app/_components/ui/button'
+
+import CashfreeInputElement from '../_components/cashfree-input-element'
+import MobileActionBar from '../_components/mobile-action-bar'
+
 import { 
     cashfreeCardNumberStyle, 
     globalCashfreeFont, 
@@ -12,13 +17,9 @@ import {
 import { useCashfreeElement } from '@/lib/hooks/use-cashfree-element'
 import { useAppDispatch, useAppSelector } from '@/lib/hooks/store-hooks'
 
-import { Button } from '@/app/_components/ui/button'
-
-import CashfreeInputElement from '../_components/cashfree-input-element'
-import MobileActionBar from '../_components/mobile-action-bar'
-
 import { cn } from '@/lib/utils'
-import { createOrder, paymentFailed } from '@/lib/features/checkout/payment-slice'
+
+import { createOrder, setPaymentError, setStatus } from '@/lib/features/checkout/payment-slice'
 import { selectCheckoutPayload } from '@/lib/features/checkout/checkout-selector'
 
 const cardNumberOptions: CashfreeCreateOptions<'cardNumber'> = {
@@ -27,7 +28,6 @@ const cardNumberOptions: CashfreeCreateOptions<'cardNumber'> = {
     },
     style: cashfreeCardNumberStyle,
     fonts: [globalCashfreeFont],
-
 }
 
 const cardCvvOptions: CashfreeCreateOptions<'cardCvv'> = {
@@ -112,16 +112,22 @@ const PaymentForm = ({ className }: { className?: string }) => {
             })
 
             if('error' in result) {
-                dispatch(paymentFailed(result.error?.message || 'Payment failed unconditionally'))
+                dispatch(setPaymentError(result.error?.message || 'An unknown error occurred during payment.'))
             }
             else if(result.redirect) {
+                dispatch(setStatus('pending'))
                 return;
             }
         }
         catch(error: unknown) {
-            // The failure message is stored in payment state by the thunk.
+            console.error('Payment error:', error);
         }
     }
+
+    const isAllCompleted = cardNumber.isComplete && 
+        cardCvv.isComplete && 
+        cardExpiry.isComplete && 
+        cardHolderName.isComplete
 
     return (
         <section
@@ -175,7 +181,7 @@ const PaymentForm = ({ className }: { className?: string }) => {
                     type="submit"
                     form="card-details-form"
                     size="lg"
-                    disabled={isPaying}
+                    disabled={isPaying || !isAllCompleted}
                     className="min-w-40"
                 >
                     {isPaying ? "Processing" : "Pay Now"}
@@ -185,7 +191,7 @@ const PaymentForm = ({ className }: { className?: string }) => {
             <MobileActionBar 
                 formId="card-details-form" 
                 isSaving={isPaying}
-                disabled={isPaying}
+                disabled={isPaying || !isAllCompleted}
             />
         </section>
     )

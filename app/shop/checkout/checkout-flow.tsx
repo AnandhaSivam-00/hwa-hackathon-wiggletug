@@ -6,9 +6,10 @@ import { useRouter } from 'next/navigation'
 import { SectionHeader } from '@/app/_components/section-header'
 import BillingAddress from './_sections/billing-address'
 import CartPreview from './_sections/cart-preview'
-import OrderConfirmation from './_sections/order-confirmation'
-import PaymentDetails from './_sections/payment-details'
-import PaymentMethods from './_sections/payment-methods'
+import PaymentForm from './_sections/payment-form'
+// import OrderConfirmation from './_sections/order-confirmation'
+// import PaymentDetails from './_sections/payment-details'
+// import PaymentMethods from './_sections/payment-methods'
 import MobileActionBar from './_components/mobile-action-bar'
 
 import { useMediaQuery } from '@/lib/hooks/use-media-query'
@@ -26,7 +27,7 @@ const PAYMENT_DETAILS_FORM_ID = 'payment-details-form'
 export function CheckoutFlow({ step }: { step: CheckoutFlowStep }) {
     const router = useRouter()
     const isDesktop = useMediaQuery('(min-width: 48rem)')
-    const [method, setMethod] = useState<CheckoutPaymentMethod>('upi')
+    // const [method, setMethod] = useState<CheckoutPaymentMethod>('upi')
 
     /**
      * Sends the shopper to another checkout step through the URL flow parameter.
@@ -43,7 +44,7 @@ export function CheckoutFlow({ step }: { step: CheckoutFlowStep }) {
      * @returns Nothing; updates the selected method and may navigate
      */
     const handleSelectMethod = (nextMethod: CheckoutPaymentMethod) => {
-        setMethod(nextMethod)
+        // setMethod(nextMethod)
 
         // Mobile lists payment methods on their own step, so picking one moves to its fields
         if(!isDesktop) {
@@ -54,7 +55,7 @@ export function CheckoutFlow({ step }: { step: CheckoutFlowStep }) {
     if(step === 4) {
         return (
             <>
-                <OrderConfirmation method={method} />
+                {/* <OrderConfirmation method={method} /> */}
                 <MobileActionBar label="Continue Shopping" href="/shop/product" />
             </>
         )
@@ -71,7 +72,8 @@ export function CheckoutFlow({ step }: { step: CheckoutFlowStep }) {
                             step === 2 && 'hidden md:flex'
                         )}
                     >
-                        <PaymentDetails method={method} onPay={() => goToStep(4)} />
+                        {/* <PaymentDetails method={method} onPay={() => goToStep(4)} /> */}
+                        <PaymentForm />
                     </div>
 
                     <div
@@ -80,7 +82,7 @@ export function CheckoutFlow({ step }: { step: CheckoutFlowStep }) {
                             step === 3 && 'hidden md:flex'
                         )}
                     >
-                        <PaymentMethods selected={method} onSelect={handleSelectMethod} />
+                        {/* <PaymentMethods selected={method} onSelect={handleSelectMethod} /> */}
                     </div>
                 </div>
 
