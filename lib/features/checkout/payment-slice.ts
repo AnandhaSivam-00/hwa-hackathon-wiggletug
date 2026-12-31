@@ -5,7 +5,8 @@ import {
     CheckoutResponseType, 
     PaymentMethod, 
     PaymentState, 
-    PaymentStatus 
+    PaymentStatus, 
+    VerifyOrderResponseType
 } from "@/lib/types";
 
 const initialState: PaymentState = {
@@ -52,6 +53,35 @@ export const createOrder = createAsyncThunk<
     }
 )
 
+export const verifyOrder = createAsyncThunk<
+    VerifyOrderResponseType,
+    { orderId: string },
+    { rejectValue: string }
+>(
+    'payment/verifyOrder',
+    async (orderId, { rejectWithValue }) => {
+        try {
+            const response = await fetch(`/api/payments/checkout/${orderId}`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            })
+
+            const data = await response.json()
+
+            if(!response.ok) {
+                return rejectWithValue(data.message ?? 'Request Failed');
+            }
+
+            return data;
+        } 
+        catch(error: unknown) {
+            return rejectWithValue(error instanceof Error ? error.message : 'An unknown error occured');
+        }
+    }
+)
+
 export const paymentSlice = createSlice({
     name: 'payment',
     initialState,
@@ -69,15 +99,6 @@ export const paymentSlice = createSlice({
         selectPaymentMethod: (state, action: PayloadAction<PaymentMethod>) => {
             state.method = action.payload;
         },
-        setCardDetails: (state, action: PayloadAction<{ holderName: string; lastFour: string; brand: CardBrand }>) => {
-            state.cardHolderName = action.payload.holderName;
-            state.lastFourDigits = action.payload.lastFour;
-            state.cardBrand = action.payload.brand;
-        },
-        setUpiDetails: (state, action: PayloadAction<{ upiId: string; bank: string }>) => {
-            state.upiId = action.payload.upiId;
-            state.selectedBank = action.payload.bank;
-        },
         setOtpExpiresAt: (state, action: PayloadAction<number>) => {
             state.otpExpiresAt = action.payload;
         },
@@ -94,7 +115,7 @@ export const paymentSlice = createSlice({
                 state.orderId = null;
                 state.status = 'creating_order';
             })
-            .addCase(createOrder.fulfilled, (state, action) => {
+            .addCase(createOrder.fulfilled, (state, action: PayloadAction<CheckoutResponseType>) => {
                 state.status = 'processing';
                 state.paymentSessionId = action.payload.paymentSessionId;
                 state.orderId = action.payload.orderId;
@@ -103,7 +124,17 @@ export const paymentSlice = createSlice({
             .addCase(createOrder.rejected, (state, action) => {
                 state.status = 'failed';
                 state.error = action.payload ?? action.error.message ?? 'An unknown error occurred';
-            });
+            })
+            .addCase(verifyOrder.pending, (state) => {
+                state.error = null;
+                state.status = 'processing';
+            })
+            .addCase(verifyOrder.fulfilled, (state, action: PayloadAction<VerifyOrderResponseType>) => {
+                state.status = action.payload.currentOrderStatus;
+            })
+            .addCase(verifyOrder.rejected, (state, action) => {
+                state.error = action.payload ?? action.error.message ?? 'An unknown error occurred';
+            })
     }
 })
 
@@ -111,9 +142,7 @@ export const {
     setStatus, 
     resetSession, 
     clearPaymentError, 
-    selectPaymentMethod, 
-    setCardDetails, 
-    setUpiDetails, 
+    selectPaymentMethod,  
     setOtpExpiresAt,
     paymentFailed
 } = paymentSlice.actions;

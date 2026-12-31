@@ -100,11 +100,8 @@ export interface PaymentState {
     status: PaymentStatus;
     error: string | null;
     message?: string;
-    // PCI-safe card details
-    cardHolderName?: string;
-    lastFourDigits?: string;
-    cardBrand?: CardBrand;
-    upiId?: string;
+    paymentSessionId: string | null;
+    orderId: string | null;
     selectedBank?: string;
     otpExpiresAt?: number;
 }
@@ -161,4 +158,9 @@ export type CheckoutRequestType = z.infer<typeof checkoutRequestSchema>
 export type CheckoutResponseType = {
     paymentSessionId: string;
     orderId: string;
+}
+export type VerifyOrderResponseType = {
+    cfOrderId: string;
+    currentOrderStatus: PaymentStatus;
+    orderExpiredAt: string;
 }

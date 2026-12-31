@@ -12,6 +12,8 @@ import { calculateCartSummary } from "@/lib/utils";
 import { PROMO_CODES } from "@/data/checkout";
 import { PRODUCTS } from "@/data/product";
 
+import { getCashfreeBaseUrl } from "../../_services/getBaseUrl";
+
 export async function POST(request: NextRequest): Promise<NextResponse> {
     try {
         const body = await request.json().catch(() => null);
@@ -61,7 +63,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         }
 
 
-        const result = await fetch('https://sandbox.cashfree.com/pg/orders', {
+        const result = await fetch(`${getCashfreeBaseUrl()}/pg/orders`, {
             method: 'POST',
             headers: {
                 "x-client-id": process.env.CASHFREE_APP_ID!,
