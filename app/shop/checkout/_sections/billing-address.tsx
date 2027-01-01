@@ -14,26 +14,29 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/app/_components/ui/select'
+import { Checkbox } from '@/app/_components/ui/checkbox'
+import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel } from '@/app/_components/ui/field'
 
-import BillingTextField from '../_components/billing-text-field'
 import MobileActionBar from '../_components/mobile-action-bar'
 
-import { saveBillingAddress } from '@/lib/features/checkout/checkout-slice'
+import { saveBillingAddress, setSameAsBilling } from '@/lib/features/checkout/checkout-slice'
 import { RootState } from '@/lib/store'
 import { useAppDispatch, useAppSelector } from '@/lib/hooks/store-hooks'
 import { cn } from '@/lib/utils'
 import { billingAddressSchema } from '@/lib/validations'
 import type { 
-    BillingAddressField, 
-    BillingAddressFormState, 
-    BillingAddressValues, 
-    BillingState 
+    AddressField, 
+    AddressFormState, 
+    AddressValues
 } from '@/lib/types'
 
-import { BILLING_COUNTRY, BILLING_STATES } from '@/data/checkout'
+import { ADDRESS_COUNTRY, ADDRESS_STATES, type AddressState } from '@/data/checkout'
+import AddressTextField from '../_components/address-text-field'
+import { ArrowRightIcon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/react'
 
 
-type BillingFieldErrors = Partial<Record<BillingAddressField, string>>
+type AddressFieldErrors = Partial<Record<AddressField, string>>
 
 /**
  * Reads a trimmed string value from the submitted billing form data.
@@ -41,7 +44,7 @@ type BillingFieldErrors = Partial<Record<BillingAddressField, string>>
  * @param field - The billing field to read
  * @returns The trimmed field value, or an empty string when absent
  */
-const readFormValue = (formData: FormData, field: BillingAddressField): string => {
+const readFormValue = (formData: FormData, field: AddressField): string => {
     const value = formData.get(field)
 
     return typeof value === 'string' ? value.trim() : ''
@@ -52,28 +55,29 @@ const readFormValue = (formData: FormData, field: BillingAddressField): string =
  * @returns The next billing form state rendered by the section
  */
 const submitBillingAddress = (
-    _previousState: BillingAddressFormState,
+    _previousState: AddressFormState,
     formData: FormData
-): BillingAddressFormState => {
-    const values: BillingAddressValues = {
-        country: BILLING_COUNTRY,
+): AddressFormState => {
+    const values: AddressValues = {
+        country: ADDRESS_COUNTRY,
         firstName: readFormValue(formData, 'firstName'),
         lastName: readFormValue(formData, 'lastName'),
         address: readFormValue(formData, 'address'),
         city: readFormValue(formData, 'city'),
-        state: (readFormValue(formData, 'state') as BillingAddressValues['state']),
+        state: (readFormValue(formData, 'state') as AddressValues['state']),
         zipCode: readFormValue(formData, 'zipCode'),
         phoneNumber: readFormValue(formData, 'phoneNumber'),
         email: readFormValue(formData, 'email'),
+        sameAsBilling: formData.get('sameAsBilling') === 'true'
     }
 
     const result = billingAddressSchema.safeParse(values)
 
     if(!result.success) {
         const fieldErrors = z.flattenError(result.error).fieldErrors
-        const errors: BillingFieldErrors = {}
+        const errors: AddressFieldErrors = {}
 
-        for(const field of Object.keys(values) as BillingAddressField[]) {
+        for(const field of Object.keys(values) as AddressField[]) {
             const message = fieldErrors[field]?.[0]
 
             if(message) {
@@ -94,7 +98,7 @@ const submitBillingAddress = (
         errors: {},
         values: { 
             ...result.data, 
-            country: result.data.country ?? BILLING_COUNTRY,
+            country: result.data.country ?? ADDRESS_COUNTRY,
             email: result.data.email ?? ''
         },
         message: 'Billing address saved.',
@@ -107,8 +111,8 @@ const submitBillingAddress = (
  * @param value - The current field value
  * @returns The first validation error message, or null when the value is valid
  */
-const validateBillingField = (field: BillingAddressField, value: string): string | null => {
-    if(field === 'country') {
+const validateBillingField = (field: AddressField, value: string): string | null => {
+    if(field === 'country' || field === 'sameAsBilling') {
         return null
     }
 
@@ -118,7 +122,7 @@ const validateBillingField = (field: BillingAddressField, value: string): string
 }
 
 /**
- * Billing address section with Zod-validated country, name, address, city, state, PIN code, and phone fields.
+ * Billing address section with Zod-validated country, name, address, city, state, PIN code, and contact fields.
  * @param props - Optional wrapper class overrides
  * @returns The required-fields billing address form with inline validation errors
  */
@@ -126,19 +130,24 @@ const BillingAddress = ({ className }: { className?: string }) => {
     const router = useRouter()
     const dispatch = useAppDispatch()
     const storedBillingAddress = useAppSelector((state: RootState) => state.checkout.billingAddress)
-    
+    const storedSameAsBilling = useAppSelector((state: RootState) => state.checkout.sameAsBilling)
+    const initialValues: AddressValues = {
+        ...storedBillingAddress,
+        sameAsBilling: storedSameAsBilling,
+    }
+
     const [billingState, submitBillingAddressForm, isSaving] = useActionState(
         submitBillingAddress,
         {
             status: 'idle',
             errors: {},
-            values: storedBillingAddress,
+            values: initialValues,
             message: '',
-        } as BillingAddressFormState
+        } as AddressFormState
     )
 
-    const [values, setValues] = useState<BillingAddressValues>(storedBillingAddress)
-    const [fieldErrors, setFieldErrors] = useState<BillingFieldErrors>({})
+    const [values, setValues] = useState<AddressValues>(initialValues)
+    const [fieldErrors, setFieldErrors] = useState<AddressFieldErrors>({})
     // Syncs the trimmed values and submit errors back into the controlled fields when the action state changes
     const [previousBillingState, setPreviousBillingState] = useState(billingState)
 
@@ -152,11 +161,14 @@ const BillingAddress = ({ className }: { className?: string }) => {
         }
     }, [billingState.status, billingState.message])
 
-    // Saves a valid billing address and moves the checkout to the payment step
+    // Saves a valid billing address and skips shipping when it matches billing
     useEffect(() => {
         if(billingState.status === 'success') {
             dispatch(saveBillingAddress(billingState.values))
-            router.push('/shop/checkout?step=2')
+            dispatch(setSameAsBilling(billingState.values.sameAsBilling))
+            router.push(billingState.values.sameAsBilling
+                ? '/shop/checkout?step=3'
+                : '/shop/checkout?step=2')
         }
     }, [billingState.status, billingState.values, dispatch, router])
 
@@ -178,7 +190,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
      * @param value - The new field value
      * @returns Nothing; updates the controlled billing values
      */
-    const handleFieldChange = (field: BillingAddressField, value: string) => {
+    const handleFieldChange = (field: AddressField, value: string | boolean) => {
         setValues((current) => ({ ...current, [field]: value }))
 
         setFieldErrors((current) => {
@@ -198,7 +210,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
      * @param field - The billing field that lost focus
      * @returns Nothing; updates the field error state
      */
-    const handleFieldBlur = (field: BillingAddressField) => {
+    const handleFieldBlur = (field: AddressField) => {
         const message = validateBillingField(field, String(values[field]))
 
         setFieldErrors((current) => {
@@ -243,7 +255,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
                 className="mt-4 flex flex-col gap-2"
             >
                 <div className="grid grid-cols-2 gap-4">
-                    <BillingTextField
+                    <AddressTextField
                         id="billing-first-name"
                         name="firstName"
                         label="First Name"
@@ -256,7 +268,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
                         onChange={(value) => handleFieldChange('firstName', value)}
                         onBlur={() => handleFieldBlur('firstName')}
                     />
-                    <BillingTextField
+                    <AddressTextField
                         id="billing-last-name"
                         name="lastName"
                         label="Last Name"
@@ -271,7 +283,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
                     />
                 </div>
 
-                <BillingTextField
+                <AddressTextField
                     id="billing-address"
                     name="address"
                     label="Address"
@@ -291,7 +303,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
                         <Label id="billing-country-label" htmlFor="billing-country" className="font-semibold text-foreground">
                             Country/Region
                         </Label>
-                        <Select value={BILLING_COUNTRY} disabled>
+                        <Select value={ADDRESS_COUNTRY} disabled>
                             <SelectTrigger
                                 id="billing-country"
                                 aria-labelledby="billing-country-label"
@@ -300,10 +312,10 @@ const BillingAddress = ({ className }: { className?: string }) => {
                                 <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value={BILLING_COUNTRY}>{BILLING_COUNTRY}</SelectItem>
+                                <SelectItem value={ADDRESS_COUNTRY}>{ADDRESS_COUNTRY}</SelectItem>
                             </SelectContent>
                         </Select>
-                        <input type="hidden" name="country" value={BILLING_COUNTRY} />
+                        <input type="hidden" name="country" value={ADDRESS_COUNTRY} />
                     </div>
 
                     <div className="flex flex-col gap-1.5">
@@ -316,7 +328,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
                         <Select
                             required
                             value={values.state}
-                            onValueChange={(value) => handleFieldChange('state', value as BillingState)}
+                            onValueChange={(value) => handleFieldChange('state', value as AddressState)}
                             disabled={isSaving}
                         >
                             <SelectTrigger
@@ -331,7 +343,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
                                 <SelectValue placeholder="Select state" />
                             </SelectTrigger>
                             <SelectContent position='popper'>
-                                {BILLING_STATES.map((state) => (
+                                {ADDRESS_STATES.map((state) => (
                                     <SelectItem key={state} value={state}>
                                         {state}
                                     </SelectItem>
@@ -347,7 +359,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
-                    <BillingTextField
+                    <AddressTextField
                         id="billing-city"
                         name="city"
                         label="City"
@@ -361,7 +373,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
                         onChange={(value) => handleFieldChange('city', value)}
                         onBlur={() => handleFieldBlur('city')}
                     />
-                    <BillingTextField
+                    <AddressTextField
                         id="billing-zip-code"
                         name="zipCode"
                         label="ZIP Code"
@@ -379,11 +391,12 @@ const BillingAddress = ({ className }: { className?: string }) => {
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
-                    <BillingTextField
+                    <AddressTextField
                         id="billing-email-id"
                         name="email"
                         label="Email"
                         hint="Valid email id (currently in use)"
+                        required={true}
                         error={fieldErrors.email}
                         value={values.email}
                         placeholder="example@gmail.com"
@@ -394,7 +407,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
                         onChange={(value) => handleFieldChange('email', value)}
                         onBlur={() => handleFieldBlur('email')}
                     />
-                    <BillingTextField
+                    <AddressTextField
                         id="billing-phone-number"
                         name="phoneNumber"
                         label="Phone Number"
@@ -411,21 +424,60 @@ const BillingAddress = ({ className }: { className?: string }) => {
                         onBlur={() => handleFieldBlur('phoneNumber')}
                     />
                 </div>
+
+                <div className="mt-1 flex flex-col gap-4 md:mt-4 md:flex-row md:items-center md:justify-between">
+                    <FieldGroup>
+                        <Field orientation="horizontal">
+                            <Checkbox
+                                id="billing-same-as-shipping"
+                                checked={values.sameAsBilling}
+                                onCheckedChange={(checked) => handleFieldChange('sameAsBilling', checked === true)}
+                                disabled={isSaving}
+                            />
+                            <FieldContent>
+                                <FieldLabel htmlFor="billing-same-as-shipping">
+                                    Shipping address same as billing address.
+                                </FieldLabel>
+                                <FieldDescription>Skip the shipping address step and continue to payment.</FieldDescription>
+                            </FieldContent>
+                        </Field>
+                        <input
+                            type="hidden"
+                            name="sameAsBilling"
+                            value={String(values.sameAsBilling)}
+                        />
+                    </FieldGroup>
+
+                    <div className="hidden items-center justify-end gap-3 md:flex">
+                        <Button
+                            type="submit"
+                            form="billing-address-form"
+                            size="lg"
+                            disabled={isSaving}
+                            className="w-auto px-4"
+                        >
+                            {isSaving ? 'Proceeding...' : values.sameAsBilling ? 'Pay Now' : (
+                                <>
+                                    Next
+                                    <HugeiconsIcon
+                                        icon={ArrowRightIcon}
+                                        size={20}
+                                        strokeWidth={2.5}
+                                        className="-me-2"
+                                    />
+                                </>
+                            )}
+                        </Button>
+                    </div>
+                </div>
             </form>
 
-            <div className="mt-4 hidden items-center justify-end gap-3 md:flex">
-                <Button
-                    type="submit"
-                    form="billing-address-form"
-                    size="lg"
-                    disabled={isSaving}
-                    className="min-w-40"
-                >
-                    {isSaving ? 'Proceeding...' : 'Proceed to Pay'}
-                </Button>
-            </div>
 
-            <MobileActionBar formId="billing-address-form" isSaving={isSaving} />
+            <MobileActionBar
+                formId="billing-address-form"
+                label={values.sameAsBilling ? 'Proceed to Pay' : 'Continue'}
+                isSaving={isSaving}
+            />
         </section>
     )
 }

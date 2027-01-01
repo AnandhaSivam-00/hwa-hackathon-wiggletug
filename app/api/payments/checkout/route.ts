@@ -9,7 +9,7 @@ import { createHmac } from "node:crypto";
 import { checkoutRequestSchema } from "@/lib/validations";
 import { calculateCartSummary } from "@/lib/utils";
 
-import { PROMO_CODES } from "@/data/checkout";
+import { ADDRESS_COUNTRY, PROMO_CODES } from "@/data/checkout";
 import { PRODUCTS } from "@/data/product";
 
 import { getCashfreeBaseUrl } from "../../_services/getBaseUrl";
@@ -55,10 +55,10 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
                 };
             });
         }
-        catch(error: any) {
+        catch(error: unknown) {
             return NextResponse.json({ 
                 type: 'not_found_error',
-                error: error.message
+                error: error instanceof Error ? error.message : 'Product not found'
             }, { status: 404 });
         }
 
@@ -81,16 +81,16 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
                 },
                 cart_details: {
                     customer_shipping_address: {
-                        full_name: !shippingAddress ? contactInfo.name : shippingAddress.firstName + " " + shippingAddress.lastName,
-                        country: !shippingAddress ? billingAddress.country : shippingAddress.country,
-                        city: !shippingAddress ? billingAddress.city : shippingAddress.city,
-                        state: !shippingAddress ? billingAddress.state : shippingAddress.state,
-                        pincode: !shippingAddress ? billingAddress.zipCode : shippingAddress.zipCode,
-                        address_1: !shippingAddress ? billingAddress.address : shippingAddress.address
+                        full_name: `${shippingAddress?.firstName} ${shippingAddress?.lastName}`,
+                        country: shippingAddress?.country ?? ADDRESS_COUNTRY,
+                        city: shippingAddress?.city,
+                        state: shippingAddress?.state,
+                        pincode: shippingAddress?.zipCode,
+                        address_1: shippingAddress?.address
                     },
                     customer_billing_address: {
                         full_name: contactInfo.name,
-                        country: billingAddress.country,
+                        country: billingAddress.country ?? ADDRESS_COUNTRY,
                         city: billingAddress.city,
                         state: billingAddress.state,
                         pincode: billingAddress.zipCode,
@@ -120,6 +120,10 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
                 order_currency: "INR",
                 order_meta: {
                     return_url: "http://localhost:3000/shop/checkout/confirmed"
+                },
+                order_tags: {
+                    ...(shippingAddress?.email ? { shipping_email: shippingAddress.email } : {}),
+                    ...(shippingAddress?.phoneNumber ? { shipping_phone: shippingAddress.phoneNumber } : {}),
                 },
                 // order_expiry_time: "2025-10-15T10:30:00Z"
             })

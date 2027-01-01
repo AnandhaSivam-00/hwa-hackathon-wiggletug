@@ -18,7 +18,27 @@ export const selectCheckoutPayload = createSelector(
             return null;
         }
 
-        const { billingAddress, shippingAddress, sameAsShipping, promo } = checkout;
+        const { 
+            billingAddress, 
+            shippingAddress, 
+            sameAsBilling, 
+            promo 
+        } = checkout;
+
+        // Uses the billing address when marked as same, otherwise the saved shipping address
+        const shippingSource = sameAsBilling ? billingAddress : shippingAddress ?? billingAddress;
+
+        const resolvedShippingAddress = {
+            country: shippingSource.country ?? billingAddress.country,
+            firstName: shippingSource.firstName,
+            lastName: shippingSource.lastName,
+            address: shippingSource.address,
+            city: shippingSource.city,
+            state: shippingSource.state,
+            zipCode: shippingSource.zipCode,
+            ...(shippingSource.phoneNumber ? { phoneNumber: shippingSource.phoneNumber } : {}),
+            ...(shippingSource.email ? { email: shippingSource.email } : {}),
+        };
 
         return {
             cartItems: cartItems.map((item) => ({
@@ -28,7 +48,7 @@ export const selectCheckoutPayload = createSelector(
             contactInfo: {
                 name: `${billingAddress.firstName} ${billingAddress.lastName}`,
                 phoneNumber: billingAddress.phoneNumber,
-                ...(billingAddress.email ? { email: billingAddress.email } : {}),
+                email: billingAddress.email,
             },
             billingAddress: {
                 address: billingAddress.address,
@@ -37,7 +57,7 @@ export const selectCheckoutPayload = createSelector(
                 zipCode: billingAddress.zipCode,
                 country: billingAddress.country,
             },
-            ...(!sameAsShipping && shippingAddress ? { shippingAddress } : {}),
+            shippingAddress: resolvedShippingAddress,
             ...(promo.code ? { promo: { code: promo.code } } : {}),
         };
     }

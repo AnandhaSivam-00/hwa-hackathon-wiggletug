@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type {
-    BillingAddressValues,
+    AddressValues,
     CheckoutState,
     ShippingAddress,
 } from "@/lib/types";
@@ -11,7 +11,7 @@ const initialState: CheckoutState = {
     promo: emptyPromoState,
     billingAddress: emptyBillingAddress,
     // contact: emptyContactInfo,
-    sameAsShipping: true,
+    sameAsBilling: false,
     shippingAddress: null,
     orderId: null,
     payment: null,
@@ -32,10 +32,13 @@ export const checkoutSlice = createSlice({
         setStage: (state, action: { payload: CheckoutState['stage'] }) => { // used for the save button
             state.stage = action.payload;
         },
-        toggleSameAsShipping: (state) => {
-            state.sameAsShipping = !state.sameAsShipping;
+        toggleSameAsBilling: (state) => {
+            state.sameAsBilling = !state.sameAsBilling;
         },
-        saveBillingAddress: (state, action: { payload: BillingAddressValues }) => {
+        setSameAsBilling: (state, action: { payload: boolean }) => {
+            state.sameAsBilling = action.payload;
+        },
+        saveBillingAddress: (state, action: { payload: AddressValues }) => {
             return {
                 ...state,
                 billingAddress: action.payload,
@@ -51,7 +54,8 @@ export const {
     clearPromo,
     resetCheckout,
     setStage,
-    toggleSameAsShipping,
+    toggleSameAsBilling,
+    setSameAsBilling,
     saveBillingAddress,
     saveShippingAddress
 } = checkoutSlice.actions;

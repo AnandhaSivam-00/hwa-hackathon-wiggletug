@@ -1,12 +1,12 @@
 import { Input } from "@/app/_components/ui/input"
 import { Label } from "@/app/_components/ui/label"
 
-import { BillingAddressField } from "@/lib/types"
+import { AddressField } from "@/lib/types"
 import { useFormStatus } from "react-dom"
 
-interface BillingTextFieldProps {
+interface AddressTextFieldProps {
     id: string  /** Unique field id linking the label, input, hint, and error */
-    name: BillingAddressField  /** Form field name submitted with the billing form */
+    name: AddressField  /** Form field name submitted with the billing form */
     label: string  /** Visible field label */
     hint?: string  /** Optional hint shown beside the label */
     error?: string  /** Current validation error for the field */
@@ -22,11 +22,11 @@ interface BillingTextFieldProps {
 }
 
 /**
- * Labelled billing text input with its hint and inline validation error.
+ * Labelled address text input with its hint and inline validation error.
  * @param props - The field identity, value, handlers, and error message
- * @returns The billing text field row
+ * @returns The address text field row
  */
-const BillingTextField = ({
+const AddressTextField = ({
     id,
     name,
     label,
@@ -41,7 +41,7 @@ const BillingTextField = ({
     maxLength,
     onChange,
     onBlur,
-}: BillingTextFieldProps) => {
+}: AddressTextFieldProps) => {
     const hintId = hint ? `${id}-hint` : undefined
     const errorId = `${id}-error`
 
@@ -66,8 +66,8 @@ const BillingTextField = ({
                 id={id}
                 name={name}
                 type={type}
-                required
-                aria-required={true}
+                required={required}
+                aria-required={required}
                 aria-invalid={Boolean(error)}
                 aria-describedby={[hintId, errorId].filter(Boolean).join(' ') || undefined}
                 placeholder={placeholder}
@@ -88,4 +88,4 @@ const BillingTextField = ({
     )
 }
 
-export default BillingTextField
+export default AddressTextField

@@ -7,12 +7,12 @@ import {
     StrengthId, 
     RopeId, 
     PromoState, 
-    BillingAddressValues, 
+    AddressValues, 
     ContactInfo 
 } from "./types";
 
 import { BASE_PRICE, STRENGTH_OPTIONS, ROPE_OPTIONS } from "@/data/product";
-import { BILLING_COUNTRY } from "@/data/checkout";
+import { ADDRESS_COUNTRY } from "@/data/checkout";
 
 
 
@@ -75,8 +75,8 @@ export const emptyPromoState: PromoState = {
     message: '',
 }
 
-export const emptyBillingAddress: BillingAddressValues = {
-    country: BILLING_COUNTRY,
+export const emptyBillingAddress: AddressValues = {
+    country: ADDRESS_COUNTRY,
     firstName: '',
     lastName: '',
     address: '',
@@ -84,7 +84,8 @@ export const emptyBillingAddress: BillingAddressValues = {
     state: 'Tamilnadu',
     zipCode: '',
     phoneNumber: '',
-    email: ''
+    email: '',
+    sameAsBilling: false
 }
 
 export const emptyContactInfo: ContactInfo = {

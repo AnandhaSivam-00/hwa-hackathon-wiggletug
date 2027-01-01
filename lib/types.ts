@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { z } from "zod";
 
-import type { BILLING_COUNTRY, BillingState } from "@/data/checkout";
+import type { ADDRESS_COUNTRY, AddressState } from "@/data/checkout";
 
 import type {
     checkoutRequestSchema,
@@ -9,7 +9,6 @@ import type {
     shippingAddressPayloadSchema,
 } from "./validations";
 
-export type { BillingState } from "@/data/checkout";
 
 export interface ContextProviderProps {
     children: ReactNode
@@ -106,8 +105,8 @@ export interface PaymentState {
     otpExpiresAt?: number;
 }
 
-/** Billing address form */
-export type BillingAddressField =
+/** Address form types */
+export type AddressField =
     | 'country'
     | 'firstName'
     | 'lastName'
@@ -117,25 +116,27 @@ export type BillingAddressField =
     | 'zipCode'
     | 'phoneNumber'
     | 'email'
+    | 'sameAsBilling'
 
 /** Editable billing address values, with `state` empty until a state is picked. */
-export interface BillingAddressValues {
-    country: typeof BILLING_COUNTRY;
+export interface AddressValues {
+    country: typeof ADDRESS_COUNTRY;
     firstName: string;
     lastName: string;
     address: string;
     city: string;
-    state: BillingState;
+    state: AddressState;
     zipCode: string;
     phoneNumber: string;
     email: string;
+    sameAsBilling: boolean;
 }
 
 /** Billing address form outcome reported by the submit action. */
-export interface BillingAddressFormState {
+export interface AddressFormState {
     status: 'idle' | 'success' | 'error'
-    errors: Partial<Record<BillingAddressField, string>>
-    values: BillingAddressValues
+    errors: Partial<Record<AddressField, string>>
+    values: AddressValues
     message: string
 }
 
@@ -145,8 +146,8 @@ export type ShippingAddress = z.infer<typeof shippingAddressPayloadSchema>;
 export interface CheckoutState {
     stage: 'address' | 'review' | 'payment-method' | 'payment-details' | 'success' | 'failed';
     promo: PromoState;
-    billingAddress: BillingAddressValues;
-    sameAsShipping: boolean;
+    billingAddress: AddressValues;
+    sameAsBilling: boolean;
     shippingAddress: ShippingAddress | null;
     orderId: string | null;
     payment: null;

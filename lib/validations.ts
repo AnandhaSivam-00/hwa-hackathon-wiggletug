@@ -1,6 +1,6 @@
 
 import { z } from "zod";
-import { BILLING_COUNTRY, BILLING_STATES } from "@/data/checkout";
+import { ADDRESS_COUNTRY, ADDRESS_STATES } from "@/data/checkout";
 import { PRODUCTS } from "@/data/product";
 
 /**
@@ -50,6 +50,18 @@ export const phoneNumberFieldSchema = z.string({ error: 'Please enter your phone
 
 export const emailFieldSchema = z.email({ error: 'Please enter a valid email address.' })
 
+/** Treats an empty shipping contact field as omitted while still validating non-empty values. */
+const optionalShippingPhoneFieldSchema = z.preprocess(
+    (value) => (typeof value === 'string' && value.trim() === '' ? undefined : value),
+    phoneNumberFieldSchema.optional()
+)
+
+/** Treats an empty shipping email as omitted while still validating non-empty values. */
+const optionalShippingEmailFieldSchema = z.preprocess(
+    (value) => (typeof value === 'string' && value.trim() === '' ? undefined : value),
+    emailFieldSchema.optional()
+)
+
 export const streetAddressFieldSchema = z
     .string({ error: 'Please enter your address.' })
     .trim()
@@ -64,12 +76,12 @@ export const zipCodeFieldSchema = z
     .regex(/^[1-9][0-9]{5}$/, { error: 'Enter a valid 6-digit PIN code.' })
 
 export const addressFieldSchema = z.object({
-    country: z.literal(BILLING_COUNTRY, { error: 'Please select your country/region.' }).optional(),
+    country: z.literal(ADDRESS_COUNTRY, { error: 'Please select your country/region.' }).optional(),
     firstName: nameFieldSchema('first name'),
     lastName: nameFieldSchema('last name'),
     address: streetAddressFieldSchema,
     city: nameFieldSchema('city'),
-    state: z.enum(BILLING_STATES, { error: 'Please select your state.' }),
+    state: z.enum(ADDRESS_STATES, { error: 'Please select your state.' }),
     zipCode: zipCodeFieldSchema,
     phoneNumber: phoneNumberFieldSchema,
     email: emailFieldSchema
@@ -77,7 +89,7 @@ export const addressFieldSchema = z.object({
 
 export const billingAddressSchema = z.object({
     ...addressFieldSchema.shape,
-    email: emailFieldSchema.optional(),
+    sameAsBilling: z.boolean(),
 })
 
 export const billingAddressPayloadSchema = z.strictObject({
@@ -90,7 +102,17 @@ export const billingAddressPayloadSchema = z.strictObject({
 })
 
 export const shippingAddressPayloadSchema = z.strictObject({
-    ...addressFieldSchema.omit({ phoneNumber: true, email: true }).shape,
+    ...addressFieldSchema.omit({
+        phoneNumber: true,
+        email: true,
+    }).shape,
+    phoneNumber: optionalShippingPhoneFieldSchema,
+    email: optionalShippingEmailFieldSchema,
+})
+
+export const shippingAddressSchema = z.object({
+    ...shippingAddressPayloadSchema.shape,
+    sameAsBilling: z.boolean(),
 })
 
 // Customer contact details attached to the order.
@@ -132,7 +154,7 @@ export const checkoutRequestSchema = z.strictObject({
     cartItems: cartItemPayloadSchema,
     contactInfo: contactInfoSchema,
     billingAddress: billingAddressPayloadSchema,
-    shippingAddress: shippingAddressPayloadSchema.optional(),
+    shippingAddress: shippingAddressPayloadSchema,
     promo: z.strictObject({
         code: z.string().trim().min(1).max(32),
     }).optional(),
