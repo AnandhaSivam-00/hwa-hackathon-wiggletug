@@ -156,16 +156,26 @@ const BillingAddress = ({ className }: { className?: string }) => {
         if(billingState.status === 'error') {
             toast.error(billingState.message)
         }
-        else if(billingState.status === 'success') {
+        else if(billingState.status === 'success' && (
+            billingState.values.firstName !== storedBillingAddress.firstName ||
+            billingState.values.lastName !== storedBillingAddress.lastName ||
+            billingState.values.address !== storedBillingAddress.address ||
+            billingState.values.city !== storedBillingAddress.city ||
+            billingState.values.state !== storedBillingAddress.state ||
+            billingState.values.zipCode !== storedBillingAddress.zipCode ||
+            billingState.values.phoneNumber !== storedBillingAddress.phoneNumber ||
+            billingState.values.email !== storedBillingAddress.email ||
+            billingState.values.sameAsBilling !== storedSameAsBilling
+        )) {
             toast.success(billingState.message)
         }
-    }, [billingState.status, billingState.message])
+    }, [billingState.status, billingState.message, billingState.values, storedBillingAddress, storedSameAsBilling])
 
     // Saves a valid billing address and skips shipping when it matches billing
     useEffect(() => {
         if(billingState.status === 'success') {
             dispatch(saveBillingAddress(billingState.values))
-            dispatch(setSameAsBilling(billingState.values.sameAsBilling))
+            dispatch(setSameAsBilling(billingState.values.sameAsBilling || false))
             router.push(billingState.values.sameAsBilling
                 ? '/shop/checkout?step=3'
                 : '/shop/checkout?step=2')
@@ -436,7 +446,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
                             />
                             <FieldContent>
                                 <FieldLabel htmlFor="billing-same-as-shipping">
-                                    Shipping address same as billing address.
+                                    Use as shipping address also
                                 </FieldLabel>
                                 <FieldDescription>Skip the shipping address step and continue to payment.</FieldDescription>
                             </FieldContent>
@@ -456,7 +466,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
                             disabled={isSaving}
                             className="w-auto px-4"
                         >
-                            {isSaving ? 'Proceeding...' : values.sameAsBilling ? 'Pay Now' : (
+                            {values.sameAsBilling ? 'Pay Now' : (
                                 <>
                                     Next
                                     <HugeiconsIcon
@@ -475,8 +485,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
 
             <MobileActionBar
                 formId="billing-address-form"
-                label={values.sameAsBilling ? 'Proceed to Pay' : 'Continue'}
-                isSaving={isSaving}
+                label={values.sameAsBilling ? 'Proceed to Pay' : 'Next'}
             />
         </section>
     )

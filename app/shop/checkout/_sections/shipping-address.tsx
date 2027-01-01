@@ -1,6 +1,6 @@
 'use client'
 
-import { startTransition, useActionState, useEffect, useState } from 'react'
+import { startTransition, useActionState, useEffect, useState, SubmitEvent, MouseEvent } from 'react'
 import { useRouter } from 'next/navigation'
 import { z } from 'zod'
 import { toast } from 'sonner'
@@ -24,7 +24,7 @@ import {
 } from '@/lib/features/checkout/checkout-slice'
 import { RootState } from '@/lib/store'
 import { useAppDispatch, useAppSelector } from '@/lib/hooks/store-hooks'
-import { cn } from '@/lib/utils'
+import { cn, emptyBillingAddress } from '@/lib/utils'
 import { shippingAddressSchema } from '@/lib/validations'
 import type {
     AddressField,
@@ -138,14 +138,12 @@ const validateShippingField = (field: AddressField, value: string): string | nul
 const ShippingAddress = ({ className }: { className?: string }) => {
     const router = useRouter()
     const dispatch = useAppDispatch()
-    const storedBillingAddress = useAppSelector((state: RootState) => state.checkout.billingAddress)
     const storedShippingAddress = useAppSelector((state: RootState) => state.checkout.shippingAddress)
-    const storedSameAsBilling = useAppSelector((state: RootState) => state.checkout.sameAsBilling)
 
     const initialValues: AddressValues = {
-        ...storedBillingAddress,
-        ...(storedSameAsBilling ? {} : storedShippingAddress ? {
-            country: storedShippingAddress.country ?? storedBillingAddress.country,
+        ...emptyBillingAddress,
+        ...(storedShippingAddress ? {
+            country: storedShippingAddress.country ?? ADDRESS_COUNTRY,
             firstName: storedShippingAddress.firstName,
             lastName: storedShippingAddress.lastName,
             address: storedShippingAddress.address,
@@ -155,7 +153,6 @@ const ShippingAddress = ({ className }: { className?: string }) => {
             phoneNumber: storedShippingAddress.phoneNumber ?? '',
             email: storedShippingAddress.email ?? '',
         } : {}),
-        sameAsBilling: storedSameAsBilling,
     }
 
     const [shippingState, submitShippingAddressForm, isSaving] = useActionState(
@@ -199,7 +196,6 @@ const ShippingAddress = ({ className }: { className?: string }) => {
                 ...(savedValues.phoneNumber ? { phoneNumber: savedValues.phoneNumber } : {}),
                 ...(savedValues.email ? { email: savedValues.email } : {}),
             }))
-            dispatch(setSameAsBilling(savedValues.sameAsBilling))
             router.push('/shop/checkout?step=3')
         }
     }, [shippingState.status, shippingState.values, dispatch, router])
@@ -266,13 +262,57 @@ const ShippingAddress = ({ className }: { className?: string }) => {
      * Redirecting the flow to the form submission action hook
      * @param e Submit event
      */
-    const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+    const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault()
         const formData = new FormData(e.currentTarget)
 
         startTransition(() => {
             submitShippingAddressForm(formData)
         })
+    }
+
+    const handleBack = (e: MouseEvent<HTMLButtonElement>) => {
+        e.preventDefault()
+
+        const draft: AddressValues = {
+            country: ADDRESS_COUNTRY,
+            firstName: values.firstName.trim(),
+            lastName: values.lastName.trim(),
+            address: values.address.trim(),
+            city: values.city.trim(),
+            state: values.state,
+            zipCode: values.zipCode.trim(),
+            phoneNumber: values.phoneNumber.trim(),
+            email: values.email.trim(),
+        }
+
+        const hasInput = [
+            draft.firstName,
+            draft.lastName,
+            draft.address,
+            draft.city,
+            draft.zipCode,
+            draft.phoneNumber,
+            draft.email,
+        ].some((field) => field.trim().length > 0)
+
+        const hasChanges = !storedShippingAddress || (
+            draft.firstName !== storedShippingAddress.firstName ||
+            draft.lastName !== storedShippingAddress.lastName ||
+            draft.address !== storedShippingAddress.address ||
+            draft.city !== storedShippingAddress.city ||
+            draft.state !== storedShippingAddress.state ||
+            draft.zipCode !== storedShippingAddress.zipCode ||
+            draft.phoneNumber !== (storedShippingAddress.phoneNumber ?? '') ||
+            draft.email !== (storedShippingAddress.email ?? '')
+        )
+
+        if(hasInput && hasChanges) {
+            dispatch(saveShippingAddress(draft))
+            toast.success('Saved!')
+        }
+
+        router.push('/shop/checkout?step=1')
     }
 
     return (
@@ -427,7 +467,7 @@ const ShippingAddress = ({ className }: { className?: string }) => {
                         id="shipping-email-id"
                         name="email"
                         label="Email"
-                        hint="Optional email id"
+                        hint="Valid email id (currently in use)"
                         required={false}
                         error={fieldErrors.email}
                         value={values.email}
@@ -443,7 +483,7 @@ const ShippingAddress = ({ className }: { className?: string }) => {
                         id="shipping-phone-number"
                         name="phoneNumber"
                         label="Phone Number"
-                        hint="Optional 10-digit mobile number"
+                        hint="10-digit mobile number"
                         required={false}
                         error={fieldErrors.phoneNumber}
                         value={values.phoneNumber}
@@ -461,7 +501,7 @@ const ShippingAddress = ({ className }: { className?: string }) => {
                     <Button
                         type="button"
                         variant="secondary"
-                        onClick={() => router.push('/shop/checkout?step=1')}
+                        onClick={(e: MouseEvent<HTMLButtonElement>) => handleBack(e)}
                         size="lg"
                         disabled={isSaving}
                         className="w-auto px-4 h-12"
@@ -486,7 +526,12 @@ const ShippingAddress = ({ className }: { className?: string }) => {
             </form>
 
 
-            <MobileActionBar formId="shipping-address-form" label="Pay Now" isSaving={isSaving} />
+            <MobileActionBar 
+                formId="shipping-address-form" 
+                label="Pay Now" 
+                isSaving={isSaving} 
+                extraAction={handleBack}
+            />
         </section>
     )
 }

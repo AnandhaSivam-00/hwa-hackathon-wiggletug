@@ -25,7 +25,7 @@ export default function CheckoutLayout({ children }: { children: ReactNode }) {
             
             {children}
 
-            <Toaster />
+            <Toaster position="top-right" />
         </main>
     )
 }

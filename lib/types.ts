@@ -129,7 +129,7 @@ export interface AddressValues {
     zipCode: string;
     phoneNumber: string;
     email: string;
-    sameAsBilling: boolean;
+    sameAsBilling?: boolean;
 }
 
 /** Billing address form outcome reported by the submit action. */

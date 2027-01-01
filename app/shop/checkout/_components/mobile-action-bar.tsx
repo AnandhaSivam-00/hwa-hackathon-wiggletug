@@ -1,8 +1,9 @@
 'use client'
 
 import Link from 'next/link'
-import { useActionState, useEffect, useMemo, useState } from 'react'
-import { ChevronUp, ShoppingBag01Icon } from '@hugeicons/core-free-icons'
+import { useSearchParams } from 'next/navigation'
+import { useActionState, useEffect, useMemo, useState, MouseEvent } from 'react'
+import { ArrowLeftIcon, ChevronUp, ShoppingBag01Icon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 
 import { Button } from '@/app/_components/ui/button'
@@ -41,6 +42,7 @@ interface MobileActionBarProps {
     /** Destination for link actions such as the confirmation step */
     href?: string
     className?: string
+    extraAction?: (e: MouseEvent<HTMLButtonElement>) => void
 }
 
 /**
@@ -56,12 +58,16 @@ const MobileActionBar = ({
     onAction,
     href,
     className,
+    extraAction,
 }: MobileActionBarProps) => {
     const [isCartOpen, setIsCartOpen] = useState(false)
     const isDesktop = useMediaQuery('(min-width: 48rem)')
     const [previousIsDesktop, setPreviousIsDesktop] = useState(isDesktop)
     const cart = useAppSelector(cartSelectors.selectAll)
     const isMounted = useMounted()
+
+    const searchParams = useSearchParams()
+    const step = searchParams.get('step')
 
     // Closes the mobile drawer when the viewport grows into the desktop layout
     if(isDesktop !== previousIsDesktop) {
@@ -196,16 +202,34 @@ const MobileActionBar = ({
                             <Link href={href}>{label}</Link>
                         </Button>
                     ) : (
-                        <Button
-                            type={onAction ? 'button' : 'submit'}
-                            form={onAction ? undefined : formId}
-                            onClick={onAction}
-                            size="lg"
-                            disabled={isSaving || disabled}
-                            className="min-w-28 shrink-0 px-6 active:scale-100"
-                        >
-                            {isSaving ? pendingLabel : label}
-                        </Button>
+                            <>
+                                {extraAction && Number(step) > 1 && (
+                                    <Button
+                                        type="button"
+                                        variant="secondary"
+                                        onClick={extraAction}
+                                        size="lg"
+                                        disabled={isSaving}
+                                        className="w-auto px-3 h-12"
+                                    >
+                                        <HugeiconsIcon
+                                            icon={ArrowLeftIcon}
+                                            size={20}
+                                            strokeWidth={2.5}
+                                        />
+                                    </Button>
+                                )}
+                                <Button
+                                    type={onAction ? 'button' : 'submit'}
+                                    form={onAction ? undefined : formId}
+                                    onClick={onAction}
+                                    size="lg"
+                                    disabled={isSaving || disabled}
+                                    className="w-auto shrink-0 px-6 active:scale-100 transition-all duration-500 ease-in-out"
+                                >
+                                    {isSaving ? pendingLabel : label}
+                                </Button>
+                            </>
                     )}
                 </div>
             </nav>
