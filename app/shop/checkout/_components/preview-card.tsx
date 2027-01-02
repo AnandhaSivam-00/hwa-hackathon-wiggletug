@@ -20,7 +20,7 @@ interface PreviewCardProps {
  */
 const PreviewCard = ({ item, className }: PreviewCardProps) => {
     const [isImageBroken, setIsImageBroken] = useState(false)
-    const lineTotal = item.price * item.itemCount
+    const lineTotal = item.price * item.quantity
 
     return (
         <li
@@ -54,9 +54,9 @@ const PreviewCard = ({ item, className }: PreviewCardProps) => {
                 </div>
 
                 <Badge variant="forest" className='absolute -right-1.5 -top-1.5 grid min-w-6 place-items-center rounded-md border-2 border-background px-1 py-0.5 font-semibold tabular-nums text-background sm:min-w-7 group-hover:border-secondary'>
-                    {item.itemCount}
+                    {item.quantity}
                 </Badge>
-                <span className="sr-only">Quantity: {item.itemCount}</span>
+                <span className="sr-only">Quantity: {item.quantity}</span>
             </div>
 
             <div className="min-w-0 flex-1">

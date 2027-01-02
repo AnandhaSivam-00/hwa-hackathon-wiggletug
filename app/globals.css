@@ -601,6 +601,25 @@
     }
 }
 
+@utility scrollbar-subtle {
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) transparent;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: var(--accent);
+        border-radius: 9999px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background-color: transparent;
+    }
+}
+
 @supports (animation-timeline: scroll()) {
     .scroll-fade {
         animation-name: scroll-fade-reveal-t, scroll-fade-reveal-b;
@@ -654,7 +673,7 @@
 }
 
 @utility select-trigger-billing {
-    @apply h-11! w-full! text-foreground shadow-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/35 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/25 disabled:cursor-not-allowed disabled:bg-secondary disabled:text-muted-foreground disabled:opacity-100;
+    @apply h-11! w-full! text-foreground shadow-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/35 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/25 disabled:cursor-not-allowed disabled:bg-secondary disabled:text-muted-foreground disabled:opacity-100 md:h-10! lg:h-9!;
 }
 
 /** Sonner styles **/

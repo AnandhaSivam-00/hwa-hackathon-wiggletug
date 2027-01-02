@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useActionState, useEffect, useMemo, useState, MouseEvent } from 'react'
-import { ArrowLeftIcon, ChevronUp, ShoppingBag01Icon } from '@hugeicons/core-free-icons'
+import { ArrowLeftIcon, ChevronUp, CreditCardIcon, ShoppingBag01Icon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 
 import { Button } from '@/app/_components/ui/button'
@@ -17,8 +17,10 @@ import {
 } from '@/app/_components/ui/drawer'
 
 import CartPreview, { applyPromoCode } from '../_sections/cart-preview'
+import PaymentMethodSelection from '../_sections/payment-method'
 
 import { cartSelectors } from '@/lib/features/cart/cart-slice'
+import { selectSelectedPaymentMethod } from '@/lib/features/checkout/payment-slice'
 import { useAppSelector } from '@/lib/hooks/store-hooks'
 
 import { useMediaQuery } from '@/lib/hooks/use-media-query'
@@ -27,6 +29,8 @@ import { useMounted } from '@/lib/hooks/use-mounted'
 import type { CartItem } from '@/lib/types'
 import { getLenis } from '@/lib/lenis'
 import { calculateCartSummary, cn, emptyPromoState, formatPrice } from '@/lib/utils'
+
+import { PAYMENT_METHODS } from '@/data/checkout'
 
 interface MobileActionBarProps {
     /** Form submitted by the action button when it acts as a submit button */
@@ -41,12 +45,14 @@ interface MobileActionBarProps {
     onAction?: () => void
     /** Destination for link actions such as the confirmation step */
     href?: string
+    /** Controls which checkout panel is shown inside the mobile drawer */
+    drawerPanel?: 'order-summary' | 'payment-method'
     className?: string
     extraAction?: (e: MouseEvent<HTMLButtonElement>) => void
 }
 
 /**
- * Fixed mobile checkout bar with the order total drawer trigger and the current step action.
+ * Fixed mobile checkout bar with the order total or payment method drawer trigger and the current step action.
  * Hidden from the md breakpoint upward where each step renders its own desktop button.
  */
 const MobileActionBar = ({
@@ -57,13 +63,15 @@ const MobileActionBar = ({
     disabled = false,
     onAction,
     href,
+    drawerPanel = 'order-summary',
     className,
     extraAction,
 }: MobileActionBarProps) => {
-    const [isCartOpen, setIsCartOpen] = useState(false)
+    const [isDrawerOpen, setIsDrawerOpen] = useState(false)
     const isDesktop = useMediaQuery('(min-width: 48rem)')
     const [previousIsDesktop, setPreviousIsDesktop] = useState(isDesktop)
     const cart = useAppSelector(cartSelectors.selectAll)
+    const selectedMethod = useAppSelector(selectSelectedPaymentMethod)
     const isMounted = useMounted()
 
     const searchParams = useSearchParams()
@@ -74,7 +82,7 @@ const MobileActionBar = ({
         setPreviousIsDesktop(isDesktop)
 
         if(isDesktop) {
-            setIsCartOpen(false)
+            setIsDrawerOpen(false)
         }
     }
 
@@ -93,7 +101,7 @@ const MobileActionBar = ({
             return
         }
 
-        if(isCartOpen) {
+        if(isDrawerOpen) {
             lenis.stop()
         }
         else {
@@ -101,13 +109,25 @@ const MobileActionBar = ({
         }
 
         return () => lenis.start()
-    }, [isCartOpen])
+    }, [isDrawerOpen])
 
     if(isDesktop) {
         return null
     }
 
+    const isPaymentPanel = drawerPanel === 'payment-method'
+    const selectedMethodLabel = selectedMethod
+        ? PAYMENT_METHODS[selectedMethod].heading
+        : 'Select method'
+    const drawerId = isPaymentPanel ? 'mobile-payment-method-drawer' : 'mobile-cart-drawer'
+    const drawerTitle = isPaymentPanel ? 'Payment Method' : 'Order Summary'
+    const drawerDescription = isPaymentPanel
+        ? 'Choose how you would like to pay.'
+        : 'Review your items, discounts and total.'
     const totalLabel = `Open order summary. Total ${formatPrice(total)}${quantity > 0 ? ` for ${quantity} ${quantity === 1 ? 'item' : 'items'}` : ''}`
+    const triggerLabel = isPaymentPanel
+        ? `Open payment methods. ${selectedMethod ? `Selected ${selectedMethodLabel}` : 'No method selected yet'}`
+        : totalLabel
 
     return (
         <>
@@ -120,20 +140,20 @@ const MobileActionBar = ({
                 )}
             >
                 <div className="mx-auto flex w-full max-w-2xl items-center justify-between gap-3 transition-all duration-300 ease-in-out">
-                    <Drawer open={isCartOpen} onOpenChange={setIsCartOpen}>
+                    <Drawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
                         <DrawerTrigger asChild>
                             <Button
                                 type="button"
                                 variant="secondary"
-                                aria-label={totalLabel}
+                                aria-label={triggerLabel}
                                 aria-haspopup="dialog"
-                                aria-controls="mobile-cart-drawer"
+                                aria-controls={drawerId}
                                 className="h-auto min-h-12 min-w-0 flex-1 justify-between gap-2 rounded-lg px-2 py-1.5 text-left active:scale-100"
                             >
                                 <span className="flex min-w-0 items-center gap-2.5">
                                     <span className="grid size-9 shrink-0 place-items-center rounded-md bg-accent-soft text-foreground">
                                         <HugeiconsIcon
-                                            icon={ShoppingBag01Icon}
+                                            icon={isPaymentPanel ? CreditCardIcon : ShoppingBag01Icon}
                                             size={18}
                                             strokeWidth={1.8}
                                             aria-hidden={true}
@@ -141,10 +161,10 @@ const MobileActionBar = ({
                                     </span>
                                     <span className="flex min-w-0 flex-col gap-0.5">
                                         <span className="text-label leading-none text-muted-foreground capitalize">
-                                            Total Payable
+                                            {isPaymentPanel ? 'Payment Method' : 'Total Payable'}
                                         </span>
                                         <span className="truncate text-xx-small font-bold leading-tight tabular-nums text-foreground">
-                                            {formatPrice(total)}
+                                            {isPaymentPanel ? selectedMethodLabel : formatPrice(total)}
                                         </span>
                                     </span>
                                 </span>
@@ -159,11 +179,11 @@ const MobileActionBar = ({
                             </Button>
                         </DrawerTrigger>
 
-                        <DrawerContent id="mobile-cart-drawer" className="bg-background">
+                        <DrawerContent id={drawerId} className="bg-background">
                             <DrawerHeader className="gap-0.5 px-14 pb-4 pt-5">
-                                <DrawerTitle className="text-heading!">Order Summary</DrawerTitle>
+                                <DrawerTitle className="text-heading!">{drawerTitle}</DrawerTitle>
                                 <DrawerDescription>
-                                    Review your items, discounts and total.
+                                    {drawerDescription}
                                 </DrawerDescription>
                             </DrawerHeader>
 
@@ -188,11 +208,19 @@ const MobileActionBar = ({
                                 data-lenis-prevent
                                 className="min-h-0 flex-1 overflow-y-auto overscroll-contain scrollbar-thin"
                             >
-                                <CartPreview
-                                    promoState={promo}
-                                    promoAction={applyPromo}
-                                    isPromoPending={isApplyingPromo}
-                                />
+                                {isPaymentPanel ? (
+                                    <PaymentMethodSelection
+                                        idPrefix="mobile-payment-method"
+                                        onSelect={() => setIsDrawerOpen(false)}
+                                        className="px-5 pb-6"
+                                    />
+                                ) : (
+                                    <CartPreview
+                                        promoState={promo}
+                                        promoAction={applyPromo}
+                                        isPromoPending={isApplyingPromo}
+                                    />
+                                )}
                             </div>
                         </DrawerContent>
                     </Drawer>

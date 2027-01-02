@@ -23,17 +23,21 @@ import { toast } from 'sonner'
 export interface PaymentMethodSelectionProps {
     value?: PaymentMethod | null
     className?: string
+    idPrefix?: string
+    onSelect?: (method: PaymentMethod) => void
 }
 
 /**
  * Renders the checkout payment methods as a responsive radio grid of illustrated cards.
  * The chosen method is stored in the payment slice so other checkout sections can read it.
- * @param props - Optional controlled value, change handler, and wrapper class overrides
+ * @param props - Optional controlled value, id prefix, select callback, and wrapper class overrides
  * @returns The radio group of selectable payment method cards
  */
 export function PaymentMethodSelection({
     value,
     className,
+    idPrefix = 'payment-method',
+    onSelect,
 }: PaymentMethodSelectionProps) {
     const dispatch = useAppDispatch()
     const storedMethod = useAppSelector(selectSelectedPaymentMethod)
@@ -42,37 +46,40 @@ export function PaymentMethodSelection({
     const handleValueChange = (nextValue: string) => {
         const nextMethod = nextValue as PaymentMethod
         dispatch(selectPaymentMethod(nextMethod))
-        toast.info(`Payment method selected: ${nextMethod}`)
+        onSelect?.(nextMethod)
     }
 
     return (
-        <section className={cn('w-full flex flex-row flex-wrap justify-center items-center gap-4 ', className)}>
+        <section className={cn('w-full scroll-fade py-2', className)}>
             <RadioGroup
                 aria-label="Payment method"
                 value={selectedMethod ?? ''}
                 onValueChange={handleValueChange}
-                className="grid grid-flow-row-dense grid-cols-2 grid-rows-3 gap-4"
+                className="grid grid-cols-2 xs:grid-cols-3 md:grid-cols-2 gap-4 scrollbar-thin"
             >
                 {Object.entries(PAYMENT_METHODS).map(([key, method]) => {
-                    const radioId = `payment-method-${key}`
-                    const isSelected = selectedMethod === key;
+                    const radioId = `${idPrefix}-${key}`
+                    const isSelected = selectedMethod === key
 
                     return (
                         <Label
                             key={key}
                             htmlFor={radioId}
-                            className={`relative block w-full cursor-pointer select-none p-1.5 rounded-md group ${isSelected ? 'border border-border bg-secondary/40' : 'border-transparent hover:bg-secondary/30'}`}
+                            className={cn(
+                                'relative block w-full cursor-pointer select-none rounded-md border p-1.5 transition-colors duration-300 group has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background',
+                                isSelected ? 'border-border bg-secondary/40' : 'border-transparent hover:bg-secondary/30'
+                            )}
                         >
                             {isSelected && (
                                 <HugeiconsIcon
                                     icon={CheckmarkBadge01Icon}
                                     size={25}
                                     strokeWidth={1.7}
-                                    className="absolute -top-2 -right-2 text-forest-400 bg-background rounded-full p-0.5" 
+                                    className="absolute -top-2 -right-2 text-forest-400 bg-background rounded-full p-0.5"
                                 />
                             )}
 
-                            <span className="flex aspect-5/6 md:aspect-5/6 w-full flex-col rounded-md bg-transparent tracking-normal overflow-hidden">
+                            <span className="flex aspect-5/6 w-full flex-col rounded-md bg-transparent tracking-normal overflow-hidden">
                                 <span className="relative block min-h-0 flex-1 w-full bg-transparent">
                                     <span className={`${isSelected ? 'translate-y-1/10' : 'translate-y-3/10 group-hover:translate-y-1/10'} absolute left-1/2 w-2/3 -translate-x-1/2 transition-all duration-700 ease-out`}>
                                         <Image
@@ -89,13 +96,13 @@ export function PaymentMethodSelection({
                                     <RadioGroupItem
                                         id={radioId}
                                         value={key}
-                                        className="hidden"
+                                        className="sr-only"
                                     />
                                     <span className="flex min-w-0 flex-1 flex-col mt-auto gap-1 z-1">
                                         <span className="text-xxx-small font-semibold leading-tight text-foreground">
                                             {method.heading}
                                         </span>
-                                        <span className="text-xs font-normal leading-snug text-foreground/80">
+                                        <span className="text-[11px] xs:text-xs font-normal leading-snug text-foreground/80 ">
                                             {method.hint}
                                         </span>
                                     </span>
