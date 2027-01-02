@@ -21,7 +21,6 @@ import CheckoutSectionHeader from '../_components/section-header'
 
 import {
     saveShippingAddress,
-    setSameAsBilling,
 } from '@/lib/features/checkout/checkout-slice'
 import { RootState } from '@/lib/store'
 import { useAppDispatch, useAppSelector } from '@/lib/hooks/store-hooks'
@@ -319,7 +318,7 @@ const ShippingAddress = ({ className }: { className?: string }) => {
     return (
         <section
             aria-labelledby="shipping-address"
-            className={cn('w-full', className)}
+            className={cn('w-full h-full flex flex-col justify-between', className)}
         >
             <CheckoutSectionHeader
                 heading="Shipping Address"
@@ -330,7 +329,7 @@ const ShippingAddress = ({ className }: { className?: string }) => {
                 id="shipping-address-form"
                 onSubmit={handleSubmit}
                 noValidate
-                className="mt-4 flex flex-col gap-2"
+                className="mt-3 flex flex-col gap-2 md:mt-2 md:gap-0.5 lg:gap-1"
             >
                 <div className="grid grid-cols-2 gap-4">
                     <AddressTextField
@@ -377,7 +376,7 @@ const ShippingAddress = ({ className }: { className?: string }) => {
                 />
 
                 <div className="grid grid-cols-1 gap-4 xs:grid-cols-2">
-                    <div className="flex flex-col gap-1.5 mb-2">
+                    <div className="mb-2 flex flex-col gap-1.5 md:mb-0">
                         <Label id="shipping-country-label" htmlFor="shipping-country" className="font-semibold text-foreground">
                             Country/Region
                         </Label>
@@ -430,7 +429,7 @@ const ShippingAddress = ({ className }: { className?: string }) => {
                         </Select>
                         {/* Submits the controlled state value so form resets cannot clear it */}
                         <input type="hidden" name="state" value={values.state} />
-                        <p id="shipping-state-error" role="alert" className="min-h-5 text-xs font-medium leading-4 text-destructive">
+                        <p id="shipping-state-error" role="alert" className="min-h-5 text-xs font-medium leading-4 text-destructive md:min-h-4 lg:min-h-3">
                             {fieldErrors.state}
                         </p>
                     </div>
@@ -503,34 +502,34 @@ const ShippingAddress = ({ className }: { className?: string }) => {
                     />
                 </div>
 
-                <div className="mt-1 hidden items-center justify-end gap-3 md:mt-0.5 md:flex">
-                    <Button
-                        type="button"
-                        variant="secondary"
-                        onClick={(e: MouseEvent<HTMLButtonElement>) => handleBack(e)}
-                        size="lg"
-                        disabled={isSaving}
-                        className="w-auto px-4 h-12"
-                    >
-                        <HugeiconsIcon
-                            icon={ArrowLeftIcon}
-                            size={20}
-                            strokeWidth={2.5}
-                        />
-                        Previous
-                    </Button>
-                    <Button
-                        type="submit"
-                        form="shipping-address-form"
-                        size="lg"
-                        disabled={isSaving}
-                        className="w-auto px-4"
-                    >
-                        {isSaving ? 'Proceeding...' : 'Pay Now'}
-                    </Button>
-                </div>
             </form>
 
+            <div className="mt-1 hidden items-center justify-end gap-3 md:mt-0.5 md:flex">
+                <Button
+                    type="button"
+                    variant="secondary"
+                    onClick={(e: MouseEvent<HTMLButtonElement>) => handleBack(e)}
+                    size="lg"
+                    disabled={isSaving}
+                    className="h-12 w-auto px-4 md:h-11"
+                >
+                    <HugeiconsIcon
+                        icon={ArrowLeftIcon}
+                        size={20}
+                        strokeWidth={2.5}
+                    />
+                    Previous
+                </Button>
+                <Button
+                    type="submit"
+                    form="shipping-address-form"
+                    size="lg"
+                    disabled={isSaving}
+                    className="h-12 w-auto px-4 md:h-11"
+                >
+                    Pay Now
+                </Button>
+            </div>
 
             <MobileActionBar 
                 formId="shipping-address-form" 

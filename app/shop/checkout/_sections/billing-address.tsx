@@ -257,7 +257,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
     return (
         <section 
             aria-labelledby="billing-address" 
-            className={cn('w-full', className)}
+            className={cn('w-full h-full flex flex-col justify-between', className)}
         >
             <CheckoutSectionHeader
                 heading="Billing Address"
@@ -268,7 +268,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
                 id="billing-address-form"
                 onSubmit={handleSubmit}
                 noValidate 
-                className="mt-4 flex flex-col gap-2"
+                className="mt-3 flex flex-col gap-2 md:mt-2 md:gap-0.5 lg:gap-1"
             >
                 <div className="grid grid-cols-2 gap-4">
                     <AddressTextField
@@ -315,7 +315,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
                 />
 
                 <div className="grid grid-cols-1 gap-4 xs:grid-cols-2">
-                    <div className="flex flex-col gap-1.5 mb-2">
+                    <div className="mb-2 flex flex-col gap-1.5 md:mb-0">
                         <Label id="billing-country-label" htmlFor="billing-country" className="font-semibold text-foreground">
                             Country/Region
                         </Label>
@@ -368,7 +368,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
                         </Select>
                         {/* Submits the controlled state value so form resets cannot clear it */}
                         <input type="hidden" name="state" value={values.state} />
-                        <p id="billing-state-error" role="alert" className="min-h-5 text-xs font-medium leading-4 text-destructive">
+                        <p id="billing-state-error" role="alert" className="min-h-5 text-xs font-medium leading-4 text-destructive md:min-h-4 lg:min-h-3">
                             {fieldErrors.state}
                         </p>
                     </div>
@@ -454,7 +454,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
                                 <FieldLabel htmlFor="billing-same-as-shipping">
                                     Use as shipping address also
                                 </FieldLabel>
-                                <FieldDescription>Skip the shipping address step and continue to payment.</FieldDescription>
+                                <FieldDescription className="md:hidden">Skip the shipping address step and continue to payment.</FieldDescription>
                             </FieldContent>
                         </Field>
                         <input
@@ -470,7 +470,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
                             form="billing-address-form"
                             size="lg"
                             disabled={isSaving}
-                            className="w-auto px-4"
+                            className="h-12 w-auto px-4 md:h-11"
                         >
                             {values.sameAsBilling ? 'Pay Now' : (
                                 <>

@@ -59,7 +59,7 @@ const CheckoutStepContent = async ({ searchParams }: { searchParams: CheckoutSea
 
 export default function CheckoutPage({ searchParams }: { searchParams: CheckoutSearchParams }) {
     return (
-        <section className="h-full container-hd px-5 pb-28 md:pb-4 lg:px-10 lg:pb-2 xl:px-20 flex grow flex-col justify-center">
+        <section className="flex h-full min-h-0 grow flex-col justify-center container-hd px-5 pb-28 md:overflow-hidden md:pb-3 lg:px-10 lg:pb-2 xl:px-20">
             <Suspense fallback={<CheckoutFlowFallback />}>
                 <CheckoutStepContent searchParams={searchParams} />
             </Suspense>

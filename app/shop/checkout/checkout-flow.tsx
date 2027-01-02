@@ -27,11 +27,17 @@ export function CheckoutFlow({ step }: { step: CheckoutFlowStep }) {
 
     if(step === 3) {
         return (
-            <div className="grid grid-cols-1 items-end gap-6 md:grid-cols-12 md:gap-10 lg:gap-15 xl:gap-20">
-                <div className="flex min-w-0 flex-col gap-5 md:col-span-6 lg:col-span-7 xl:col-span-8">
+            <div className="grid grid-cols-1 items-start gap-6 h-full md:grid-cols-12 md:gap-10 lg:gap-15 xl:gap-20 py-2">
+                <div
+                    data-lenis-prevent
+                    className="scrollbar-subtle flex min-w-0 flex-col gap-5 md:col-span-6 h-full md:overflow-y-auto md:overscroll-contain lg:col-span-7 xl:col-span-8"
+                >
                     <PaymentForm />
                 </div>
-                <div className="hidden min-w-0 flex-col gap-5 md:col-span-6 lg:col-span-5 xl:col-span-4 md:flex">
+                <div
+                    data-lenis-prevent
+                    className="scrollbar-subtle hidden min-w-0 flex-col gap-5 md:col-span-6 md:flex h-full md:overflow-y-auto md:overscroll-contain lg:col-span-5 xl:col-span-4"
+                >
                     <PaymentMethodSelection />
                 </div>
             </div>
@@ -39,11 +45,17 @@ export function CheckoutFlow({ step }: { step: CheckoutFlowStep }) {
     }
 
     return (
-        <div className="grid grid-cols-1 items-end gap-6 md:grid-cols-12 md:gap-5 xl:gap-10">
-            <div className="flex min-w-0 flex-col gap-5 md:col-span-8">
+        <div className="h-full grid grid-cols-1 items-end gap-6 md:grid-cols-12 md:gap-5 xl:gap-10 py-2">
+            <div
+                data-lenis-prevent
+                className="scrollbar-subtle flex min-w-0 h-full flex-col gap-5 md:col-span-8 md:overflow-y-auto md:overscroll-contain"
+            >
                 {step === 1 ? <BillingAddress /> : <ShippingAddress />}
             </div>
-            <div className="hidden min-w-0 flex-col gap-5 md:col-span-4 md:flex">
+            <div
+                data-lenis-prevent
+                className="scrollbar-subtle hidden min-w-0 flex-col gap-5 md:col-span-4 md:flex h-full md:overflow-y-auto md:overscroll-contain"
+            >
                 <CartPreview />
             </div>
         </div>

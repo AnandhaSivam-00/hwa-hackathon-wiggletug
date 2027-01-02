@@ -104,7 +104,7 @@ const CartPreview = ({
         <section
             id="cart-preview"
             aria-labelledby="cart-preview-title"
-            className={cn('w-full lg:sticky lg:top-24', className)}
+            className={cn('w-full lg:sticky lg:top-24 mt-auto', className)}
         >
             <h2 id="cart-preview-title" className="sr-only">Order summary</h2>
 
