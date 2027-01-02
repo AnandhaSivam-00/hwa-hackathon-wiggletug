@@ -148,3 +148,11 @@ export const {
     setPaymentError
 } = paymentSlice.actions;
 export const paymentReducer = paymentSlice.reducer;
+
+/**
+ * Selects the payment method currently chosen on the checkout payment step.
+ * @param state - The Redux root state containing the payment slice
+ * @returns The selected payment method, or null when none has been chosen
+ */
+export const selectSelectedPaymentMethod = (state: { payment: PaymentState }): PaymentMethod | null =>
+    state.payment.method;

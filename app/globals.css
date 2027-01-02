@@ -50,7 +50,6 @@
     --radius-payment-card: 2.4375rem;
     --radius-payment-ambient: 2.125rem;
     --blur-payment-ambient: 6.25rem;
-    --aspect-payment-card: 5 / 6;
 
     /* Shadows */
     --shadow-soft: 0 10px 30px -8px rgb(40 54 24 / 0.1);

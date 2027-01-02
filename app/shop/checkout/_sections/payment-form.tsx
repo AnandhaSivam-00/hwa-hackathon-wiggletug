@@ -7,6 +7,7 @@ import { Button } from '@/app/_components/ui/button'
 
 import CashfreeInputElement from '../_components/cashfree-input-element'
 import MobileActionBar from '../_components/mobile-action-bar'
+import CheckoutSectionHeader from '../_components/section-header'
 
 import { 
     cashfreeCardNumberStyle, 
@@ -136,39 +137,18 @@ const PaymentForm = ({ className }: { className?: string }) => {
     return (
         <section
             aria-labelledby="payment-form"
-            className={cn('w-full', className)}
+            className={cn('w-full flex flex-col gap-4', className)}
         >
+            <CheckoutSectionHeader 
+                heading="Payments" 
+                description="Select a convenient payment method"
+            />
+
             <form
                 id="card-details-form"
                 onSubmit={handleSubmitCardDetailsForm}
+                className="mt-4 flex flex-col gap-8"
             >
-                <CashfreeInputElement
-                    inputRef={cardNumber.containerRef}
-                    id="card-number"
-                    label="Card Number"
-                    description="Enter your card number"
-                    required
-                    {...cardNumber.errorMessage ? { error: cardNumber.errorMessage } : {}}
-                />
-
-                <CashfreeInputElement
-                    inputRef={cardExpiry.containerRef}
-                    id="card-expiry"
-                    label="Expiry Date"
-                    description="Enter your expiry date"
-                    required
-                    {...cardExpiry.errorMessage ? { error: cardExpiry.errorMessage } : {}}
-                />
-
-                <CashfreeInputElement
-                    inputRef={cardCvv.containerRef}
-                    id="card-cvv"
-                    label="CVV"
-                    description="Enter your CVV"
-                    required
-                    {...cardCvv.errorMessage ? { error: cardCvv.errorMessage } : {}}
-                />
-
                 <CashfreeInputElement
                     inputRef={cardHolderName.containerRef}
                     id="card-holder-name"
@@ -178,6 +158,34 @@ const PaymentForm = ({ className }: { className?: string }) => {
                     {...cardHolderName.errorMessage ? { error: cardHolderName.errorMessage } : {}}
                 />
 
+                <CashfreeInputElement
+                    inputRef={cardNumber.containerRef}
+                    id="card-number"
+                    label="Card Number"
+                    description="Enter your card number"
+                    required
+                    {...cardNumber.errorMessage ? { error: cardNumber.errorMessage } : {}}
+                />
+                
+                <div className="grid grid-cols-2 gap-8">
+                    <CashfreeInputElement
+                        inputRef={cardExpiry.containerRef}
+                        id="card-expiry"
+                        label="Expiry Date"
+                        description="Enter your expiry date"
+                        required
+                        {...cardExpiry.errorMessage ? { error: cardExpiry.errorMessage } : {}}
+                    />
+
+                    <CashfreeInputElement
+                        inputRef={cardCvv.containerRef}
+                        id="card-cvv"
+                        label="CVV"
+                        description="Enter your CVV"
+                        required
+                        {...cardCvv.errorMessage ? { error: cardCvv.errorMessage } : {}}
+                    />
+                </div>
             </form>
             
             <div className="mt-4 hidden items-center justify-end gap-3 md:flex">

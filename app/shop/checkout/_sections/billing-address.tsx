@@ -18,6 +18,7 @@ import { Checkbox } from '@/app/_components/ui/checkbox'
 import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel } from '@/app/_components/ui/field'
 
 import MobileActionBar from '../_components/mobile-action-bar'
+import CheckoutSectionHeader from '../_components/section-header'
 
 import { saveBillingAddress, setSameAsBilling } from '@/lib/features/checkout/checkout-slice'
 import { RootState } from '@/lib/store'
@@ -258,6 +259,11 @@ const BillingAddress = ({ className }: { className?: string }) => {
             aria-labelledby="billing-address" 
             className={cn('w-full', className)}
         >
+            <CheckoutSectionHeader
+                heading="Billing Address"
+                description="Fill the address that matches your card or payment method." 
+            />
+
             <form 
                 id="billing-address-form"
                 onSubmit={handleSubmit}
@@ -435,7 +441,7 @@ const BillingAddress = ({ className }: { className?: string }) => {
                     />
                 </div>
 
-                <div className="mt-1 flex flex-col gap-4 md:mt-4 md:flex-row md:items-center md:justify-between">
+                <div className="mt-1 flex flex-col gap-4 md:mt-0.5 md:flex-row md:items-center md:justify-between">
                     <FieldGroup>
                         <Field orientation="horizontal">
                             <Checkbox

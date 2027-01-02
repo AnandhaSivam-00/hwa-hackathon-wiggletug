@@ -54,7 +54,7 @@ const CashfreeInputElement = ({
                 )}
             ></div>
 
-            <FieldError id={errorId} role="alert" className="min-h-5 text-xs font-medium leading-4 text-destructive">
+            <FieldError id={errorId} role="alert" className="min-h-5 text-[10px] md:text-xs font-medium leading-4 text-destructive">
                 {error}
             </FieldError>
         </Field>

@@ -17,6 +17,7 @@ import {
 
 import AddressTextField from '../_components/address-text-field'
 import MobileActionBar from '../_components/mobile-action-bar'
+import CheckoutSectionHeader from '../_components/section-header'
 
 import {
     saveShippingAddress,
@@ -320,6 +321,11 @@ const ShippingAddress = ({ className }: { className?: string }) => {
             aria-labelledby="shipping-address"
             className={cn('w-full', className)}
         >
+            <CheckoutSectionHeader
+                heading="Shipping Address"
+                description="Fill the address you are willing to receive"
+            />
+            
             <form
                 id="shipping-address-form"
                 onSubmit={handleSubmit}
@@ -497,7 +503,7 @@ const ShippingAddress = ({ className }: { className?: string }) => {
                     />
                 </div>
 
-                <div className="mt-1 hidden items-center justify-end gap-3 md:mt-4 md:flex">
+                <div className="mt-1 hidden items-center justify-end gap-3 md:mt-0.5 md:flex">
                     <Button
                         type="button"
                         variant="secondary"
