@@ -168,8 +168,8 @@ const PaymentForm = ({ className }: { className?: string }) => {
                 <CashfreeInputElement
                     inputRef={cardHolderName.containerRef}
                     id="card-holder-name"
-                    label="Card Holder Name"
-                    description="Enter your card holder name"
+                    label="Holder Name"
+                    description="Enter the card holder name (refer the card)"
                     required
                     {...cardHolderName.errorMessage ? { error: cardHolderName.errorMessage } : {}}
                 />
@@ -178,7 +178,7 @@ const PaymentForm = ({ className }: { className?: string }) => {
                     inputRef={cardNumber.containerRef}
                     id="card-number"
                     label="Card Number"
-                    description="Enter your card number"
+                    description="Enter the 16-digit card number on the card"
                     required
                     {...cardNumber.errorMessage ? { error: cardNumber.errorMessage } : {}}
                 />
@@ -188,7 +188,7 @@ const PaymentForm = ({ className }: { className?: string }) => {
                         inputRef={cardExpiry.containerRef}
                         id="card-expiry"
                         label="Expiry Date"
-                        description="Enter your expiry date"
+                        description="Enter your expiration date of the card"
                         required
                         {...cardExpiry.errorMessage ? { error: cardExpiry.errorMessage } : {}}
                     />
@@ -197,7 +197,7 @@ const PaymentForm = ({ className }: { className?: string }) => {
                         inputRef={cardCvv.containerRef}
                         id="card-cvv"
                         label="CVV"
-                        description="Enter your CVV"
+                        description="Enter the 3 or 4 digit number on the card"
                         required
                         {...cardCvv.errorMessage ? { error: cardCvv.errorMessage } : {}}
                     />

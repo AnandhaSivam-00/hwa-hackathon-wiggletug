@@ -18,7 +18,6 @@ import type { PaymentMethod } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 import { PAYMENT_METHODS } from '@/data/checkout'
-import { toast } from 'sonner'
 
 export interface PaymentMethodSelectionProps {
     value?: PaymentMethod | null
@@ -50,12 +49,12 @@ export function PaymentMethodSelection({
     }
 
     return (
-        <section className={cn('w-full scroll-fade py-2', className)}>
+        <section className={cn('flex w-full flex-col py-2 md:h-full md:min-h-0 md:justify-center', className)}>
             <RadioGroup
                 aria-label="Payment method"
                 value={selectedMethod ?? ''}
                 onValueChange={handleValueChange}
-                className="grid grid-cols-2 xs:grid-cols-3 md:grid-cols-2 gap-4 scrollbar-thin"
+                className="grid grid-cols-2 gap-4 md:max-h-full md:min-h-0 md:grid-rows-3 md:pe-2"
             >
                 {Object.entries(PAYMENT_METHODS).map(([key, method]) => {
                     const radioId = `${idPrefix}-${key}`
@@ -66,7 +65,7 @@ export function PaymentMethodSelection({
                             key={key}
                             htmlFor={radioId}
                             className={cn(
-                                'relative block w-full cursor-pointer select-none rounded-md border p-1.5 transition-colors duration-300 group has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background',
+                                'relative flex min-h-0 min-w-0 cursor-pointer select-none flex-col rounded-md border p-1.5 transition-colors duration-300 group has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background md:h-full',
                                 isSelected ? 'border-border bg-secondary/40' : 'border-transparent hover:bg-secondary/30'
                             )}
                         >
@@ -79,7 +78,7 @@ export function PaymentMethodSelection({
                                 />
                             )}
 
-                            <span className="flex aspect-5/6 w-full flex-col rounded-md bg-transparent tracking-normal overflow-hidden">
+                            <span className="flex aspect-5.5/6 w-full flex-col rounded-md bg-transparent tracking-normal overflow-hidden md:h-full md:min-h-0">
                                 <span className="relative block min-h-0 flex-1 w-full bg-transparent">
                                     <span className={`${isSelected ? 'translate-y-1/10' : 'translate-y-3/10 group-hover:translate-y-1/10'} absolute left-1/2 w-2/3 -translate-x-1/2 transition-all duration-700 ease-out`}>
                                         <Image
@@ -90,7 +89,7 @@ export function PaymentMethodSelection({
                                         />
                                     </span>
                                 </span>
-                                <span className="relative flex h-10/20 shrink-0 items-center gap-3 p-2 rounded-t-md bg-transparent">
+                                <span className="relative flex h-10/20 shrink-0 items-center gap-3 p-2 rounded-t-md bg-transparent md:h-auto">
                                     <div className="absolute inset-0 pointer-events-none h-full w-full bg-linear-to-t from-secondary from-50% via-transparent via-80% to-transparent"></div>
 
                                     <RadioGroupItem
@@ -102,7 +101,7 @@ export function PaymentMethodSelection({
                                         <span className="text-xxx-small font-semibold leading-tight text-foreground">
                                             {method.heading}
                                         </span>
-                                        <span className="text-[11px] xs:text-xs font-normal leading-snug text-foreground/80 ">
+                                        <span className="text-2xs xs:text-xs font-normal leading-snug text-foreground/80">
                                             {method.hint}
                                         </span>
                                     </span>

@@ -10,7 +10,7 @@ import {
 } from "@/lib/types";
 
 const initialState: PaymentState = {
-    method: null,
+    method: 'credit-card',
     status: 'idle',
     error: null,
     paymentSessionId: null,
